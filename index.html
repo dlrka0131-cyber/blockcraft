@@ -177,6 +177,16 @@ canvas#game{display:block;width:100%;height:100%;}
 .ibtn.day.on{border-color:#ffd34a;background:linear-gradient(#5a4610,#3a2c08);box-shadow:0 5px 0 #1e1604,0 0 26px rgba(255,211,74,.45);}
 .ibtn.day.on .svgi{filter:none;opacity:1;}
 .ibtn.day.on small{background:#ffd34a;color:#3a2a00;}
+#craftrow{position:relative;}
+#trashwrap{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;opacity:.85;}
+#invp #trash{width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-color:rgba(255,120,120,.35);background:rgba(120,30,30,.3);}
+#invp #trash:hover{border-color:#ff8a8a;background:rgba(200,50,50,.4);}
+#invp #trash svg{width:34px;height:34px;}
+#invp #trash.gulp svg{animation:gulp .25s;}
+@keyframes gulp{50%{transform:scale(1.25) rotate(-8deg);}}
+#panel h1{margin-bottom:26px;}
+#footer{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:rgba(255,255,255,.72);font-size:14px;font-weight:600;letter-spacing:.3px;text-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none;}
+#footer span{margin:0 10px;opacity:.6;}
 </style>
 <script type="text/plain" id="three-src">/**
  * @license
@@ -53242,7 +53252,7 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
 <div id="inv"><div id="invp">
   <div>
     <h3 id="invtitle">가방</h3>
-    <div id="craftrow"><div class="grid" id="craft"></div><div class="arrow">➜</div><div class="slot" id="result"></div></div>
+    <div id="craftrow"><div class="grid" id="craft"></div><div class="arrow">➜</div><div class="slot" id="result"></div><div id="trashwrap"><div class="slot" id="trash"><svg viewBox="0 0 32 32"><path d="M8 11h16l-1.4 16a2 2 0 0 1-2 1.8h-9.2a2 2 0 0 1-2-1.8z" fill="#9aa5b8" stroke="#e8edf5" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 8h20M13 8V5.5h6V8" stroke="#e8edf5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 14v10M16 14v10M19 14v10" stroke="#5a6478" stroke-width="1.6" stroke-linecap="round"/></svg></div><span>휴지통</span></div></div>
     <div id="palwrap"><div class="lbl">모든 블록과 아이템 (자유 모드)</div><div id="palette"></div></div>
     <div class="lbl">가방</div>
     <div class="grid" id="main" style="grid-template-columns:repeat(9,56px)"></div>
@@ -53255,7 +53265,6 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
 <div id="tip"></div>
 <div id="menu"><div id="panel">
   <h1><span>블</span><span>록</span><span>크</span><span>래</span><span>프</span><span>트</span></h1>
-  <div class="sub">끝없이 펼쳐진 네모난 세상</div>
   <button id="play">클릭해서 시작</button>
   <div class="keys">
     <div class="kg"><h4>움직이기</h4>
@@ -53284,7 +53293,7 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
   <div class="opts">새 세계 만들기
     <button id="modebtn" class="mode">모험 모드</button><button id="newworld">자연 세계</button><button id="newflat">평지 세계</button>
   </div>
-</div></div>
+</div><div id="footer">제작 : 김정이 선생님<span>·</span>© 2026 lalaclass</div></div>
 <div id="guide"><div id="gbox">
   <div id="gtabs">
     <h2>설명서</h2>
@@ -54233,6 +54242,12 @@ function fitInv(){const p=document.getElementById('invp');p.style.transform='';c
 addEventListener('resize',()=>{if(invOpen)fitInv();});
 function closeInv(relock){if(!invOpen)return;invOpen=false;returnCraft();if(cursor){const left=addItem(cursor.id,cursor.n);if(left)dropItem(cursor.id,left,player.pos.x,player.pos.y+1,player.pos.z);cursor=null;}
   invEl.style.display='none';curEl.style.display='none';tipEl.style.display='none';refreshInv();if(relock)canvas.requestPointerLock();else menu.style.display='flex';}
+// 휴지통: 집은 아이템을 넣으면 사라짐
+const trashEl=document.getElementById('trash');
+trashEl.onmousedown=e=>{e.preventDefault();if(!cursor)return;
+  if(e.button===2){cursor.n--;if(!cursor.n)cursor=null;}else cursor=null;
+  noiseSound(0.18,'lowpass',500,0.25,2);trashEl.classList.remove('gulp');void trashEl.offsetWidth;trashEl.classList.add('gulp');refreshInv();};
+trashEl.oncontextmenu=e=>e.preventDefault();
 addEventListener('mousemove',e=>{curEl.style.left=(e.clientX-28)+'px';curEl.style.top=(e.clientY-28)+'px';tipEl.style.left=(e.clientX+16)+'px';tipEl.style.top=(e.clientY+12)+'px';});
 invEl.addEventListener('mousedown',e=>{if(e.target===invEl&&cursor){dropItem(cursor.id,cursor.n,eyePos.x,eyePos.y-0.3,eyePos.z,lookDir.clone().multiplyScalar(5));cursor=null;refreshInv();}});
 
@@ -54271,7 +54286,6 @@ modeBtn.onclick=()=>{newCreative=!newCreative;showMode();};
 function newWorld(flat){if(confirm(`지금 세계를 지우고 새 ${flat?'평지':'자연'} 세계를 ${newCreative?'자유':'모험'} 모드로 만들까요?`)){localStorage.setItem(SAVE_KEY,JSON.stringify({flat,creative:newCreative,rd:RD}));noSave=true;location.reload();}}
 document.getElementById('newworld').onclick=()=>newWorld(false);
 document.getElementById('newflat').onclick=()=>newWorld(true);
-document.querySelector('#panel .sub').textContent=(FLAT?'끝없이 펼쳐진 평평한 세상':'끝없이 펼쳐진 네모난 세상')+' · '+(CREATIVE?'자유 모드':'모험 모드');
 
 // ================= 소리 =================
 let actxA=null;

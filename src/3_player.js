@@ -157,6 +157,12 @@ function fitInv(){const p=document.getElementById('invp');p.style.transform='';c
 addEventListener('resize',()=>{if(invOpen)fitInv();});
 function closeInv(relock){if(!invOpen)return;invOpen=false;returnCraft();if(cursor){const left=addItem(cursor.id,cursor.n);if(left)dropItem(cursor.id,left,player.pos.x,player.pos.y+1,player.pos.z);cursor=null;}
   invEl.style.display='none';curEl.style.display='none';tipEl.style.display='none';refreshInv();if(relock)canvas.requestPointerLock();else menu.style.display='flex';}
+// 휴지통: 집은 아이템을 넣으면 사라짐
+const trashEl=document.getElementById('trash');
+trashEl.onmousedown=e=>{e.preventDefault();if(!cursor)return;
+  if(e.button===2){cursor.n--;if(!cursor.n)cursor=null;}else cursor=null;
+  noiseSound(0.18,'lowpass',500,0.25,2);trashEl.classList.remove('gulp');void trashEl.offsetWidth;trashEl.classList.add('gulp');refreshInv();};
+trashEl.oncontextmenu=e=>e.preventDefault();
 addEventListener('mousemove',e=>{curEl.style.left=(e.clientX-28)+'px';curEl.style.top=(e.clientY-28)+'px';tipEl.style.left=(e.clientX+16)+'px';tipEl.style.top=(e.clientY+12)+'px';});
 invEl.addEventListener('mousedown',e=>{if(e.target===invEl&&cursor){dropItem(cursor.id,cursor.n,eyePos.x,eyePos.y-0.3,eyePos.z,lookDir.clone().multiplyScalar(5));cursor=null;refreshInv();}});
 
@@ -195,7 +201,6 @@ modeBtn.onclick=()=>{newCreative=!newCreative;showMode();};
 function newWorld(flat){if(confirm(`지금 세계를 지우고 새 ${flat?'평지':'자연'} 세계를 ${newCreative?'자유':'모험'} 모드로 만들까요?`)){localStorage.setItem(SAVE_KEY,JSON.stringify({flat,creative:newCreative,rd:RD}));noSave=true;location.reload();}}
 document.getElementById('newworld').onclick=()=>newWorld(false);
 document.getElementById('newflat').onclick=()=>newWorld(true);
-document.querySelector('#panel .sub').textContent=(FLAT?'끝없이 펼쳐진 평평한 세상':'끝없이 펼쳐진 네모난 세상')+' · '+(CREATIVE?'자유 모드':'모험 모드');
 
 // ================= 소리 =================
 let actxA=null;

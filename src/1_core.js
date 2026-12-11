@@ -7,7 +7,7 @@ let save = null;
 try { save = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) {}
 const seed = save?.seed ?? Math.floor(Math.random() * 1e9);
 let RD = save?.rd ?? 8;
-const FLAT = !!save?.flat, FLAT_H = SEA+6;
+const FLAT = save ? !!save.flat : true, FLAT_H = SEA+6; // 처음 시작하면 평지 세계
 const CREATIVE = !!save?.creative;
 let dirtySave=false,noSave=false;
 

@@ -164,7 +164,7 @@ function updateMob(e,dt){
   if(inL)e.burnT=Math.max(e.burnT,4);
   if(inW||rainAmt>0.5&&e.burnT>0&&!e.sunlit&&underSky(e.pos.x,e.pos.y+e.h,e.pos.z))e.burnT=0;
   // 불 타기
-  if(e.burnT>0&&e.type!=='wisp'){e.burnT-=dt;e.burnDmgT-=dt;if(e.burnDmgT<=0){e.burnDmgT=0.8;e.hp-=e.type==='dokkaebi'?2:1;e.hurtT=0.3;if(e.hp<=0){killMob(e,false);setOnFire(e,false);puffAt(e.pos.x,e.pos.y+1,e.pos.z,14,smokeMat);return;}}setOnFire(e,true);}
+  if(e.burnT>0&&e.hostile&&e.type!=='wisp'){e.burnT-=dt;e.burnDmgT-=dt;if(e.burnDmgT<=0){e.burnDmgT=0.8;e.hp-=e.type==='dokkaebi'?2:1;e.hurtT=0.3;if(e.hp<=0){killMob(e,false);setOnFire(e,false);puffAt(e.pos.x,e.pos.y+1,e.pos.z,14,smokeMat);return;}}setOnFire(e,true);}
   else setOnFire(e,false);
   const dx=player.pos.x-e.pos.x,dz=player.pos.z-e.pos.z,dist=Math.hypot(dx,dz);const dy3=player.pos.y+0.9-(e.pos.y+e.h*0.5);
   let speed=e.speed;
@@ -230,6 +230,12 @@ function entityRay(o,d,maxD){
   return best?{e:best,t:bt}:null;
 }
 function hitMob(e,dmg){
+  if(!e.hostile){ // 동물은 다치지 않고 놀라서 도망만 감. 양·닭·오리는 가끔 털·깃털을 떨어뜨림
+    e.fleeT=4;e.vel.x+=lookDir.x*3;e.vel.z+=lookDir.z*3;e.vel.y=Math.max(e.vel.y,4);
+    blip(e.type==='chicken'||e.type==='duck'?900:e.type==='rabbit'?1100:e.type==='pig'?320:480,0.12,'sine',0.08);
+    if(e.age-(e.giftAt??-99)>25){const g=e.type==='sheep'?B.WOOL:(e.type==='chicken'||e.type==='duck')?I.FEATHER:0;if(g){e.giftAt=e.age;dropItem(g,1,e.pos.x,e.pos.y+e.h*0.7,e.pos.z);}}
+    return;
+  }
   e.hp-=dmg;e.hurtT=0.4;e.fleeT=e.hostile?0:5;
   e.vel.x+=lookDir.x*(dmg>6?10:6);e.vel.z+=lookDir.z*(dmg>6?10:6);e.vel.y=e.fly?2:5;
   blip(e.type==='dokkaebi'?140:e.type==='wisp'?520:e.type==='chicken'||e.type==='duck'?700:e.type==='pig'?260:e.type==='rabbit'?900:380,0.18);

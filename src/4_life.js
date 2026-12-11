@@ -406,6 +406,11 @@ function lightning(){
 
 // ================= 낮과 밤 =================
 let dayTime=save?.time??0.3;const DAY_LEN=400;
+// 항상 낮: 켜면 아침이 빨리 와서 낮 12시에 멈춤 (세계가 바뀌어도 기억)
+let alwaysDay=localStorage.getItem('blockcraft-day')==='1';
+const dayBtn=document.getElementById('daybtn');
+const showDay=()=>{dayBtn.textContent='항상 낮: '+(alwaysDay?'켜짐':'꺼짐');dayBtn.classList.toggle('on',alwaysDay);};showDay();
+dayBtn.onclick=()=>{alwaysDay=!alwaysDay;try{localStorage.setItem('blockcraft-day',alwaysDay?'1':'0');}catch(e){}showDay();};
 const C=(h)=>new THREE.Color(h);
 const dayTop=C('#3f7fe0'),dayHor=C('#a8cdf3'),nightTop=C('#0a1430'),nightHor=C('#1c2c52'),setHor=C('#f19a58'),setTop=C('#4a5f9e'),rainTop=C('#5d6676'),rainHor=C('#8a93a0');
 const sunDay=C('#fff1d6'),sunSet=C('#ffa860'),moonCol=C('#9fb4ff');
@@ -482,7 +487,8 @@ function frame(now){
   requestAnimationFrame(frame);
   let dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;
   fpsN++;fpsT+=dt;if(fpsT>0.5){fps=Math.round(fpsN/fpsT);fpsN=0;fpsT=0;}
-  dayTime=(dayTime+dt*timeSpeed/DAY_LEN)%1;
+  if(alwaysDay){if(Math.abs(dayTime-0.5)>0.004)dayTime=(dayTime+dt*0.12)%1;else dayTime=0.5;}
+  else dayTime=(dayTime+dt*timeSpeed/DAY_LEN)%1;
   updateChunks();
   physics(dt);
   updateEntities(dt);updateHearts(dt);updateHealth(dt);updateFluids(dt);updateDrops(dt);

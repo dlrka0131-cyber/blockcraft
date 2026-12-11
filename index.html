@@ -24,14 +24,24 @@ canvas#game{display:block;width:100%;height:100%;}
 #menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,10,25,.45);backdrop-filter:blur(3px);}
 #panel{text-align:center;color:#fff;}
 #panel h1{font-family:'OnePop',sans-serif;font-size:84px;margin:0;letter-spacing:2px;background:linear-gradient(#fff 30%,#bfe3ff);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(0,30,80,.55));}
-#panel .sub{font-size:16px;opacity:.85;margin:6px 0 28px;}
+#panel .sub{font-size:17px;opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.6);margin:6px 0 28px;}
 #play{font-family:'OnePop',sans-serif;font-size:26px;padding:14px 46px;border-radius:14px;border:none;cursor:pointer;background:linear-gradient(#7fd36b,#4a9c3c);color:#fff;box-shadow:0 6px 0 #2f6d25,0 10px 24px rgba(0,0,0,.35);}
 #play:hover{filter:brightness(1.08);}
 #play:active{transform:translateY(3px);box-shadow:0 3px 0 #2f6d25;}
-.keys{margin:26px auto 0;display:grid;grid-template-columns:auto auto;gap:6px 22px;font-size:14px;text-align:left;width:max-content;background:rgba(0,0,0,.3);padding:14px 22px;border-radius:12px;}
-.keys b{color:#ffe38a;font-weight:700;}
-.opts{margin-top:18px;font-size:14px;display:flex;gap:8px;justify-content:center;align-items:center;}
-.opts button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px;}
+.keys{margin:26px auto 0;display:flex;gap:14px;text-align:left;width:max-content;}
+.keys .kg{background:rgba(12,18,32,.82);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 18px 10px;box-shadow:0 8px 24px rgba(0,0,0,.3);}
+.keys h4{margin:0 0 10px;font-size:13px;font-weight:700;color:#9fd0ff;letter-spacing:1px;}
+.keys p{margin:0 0 9px;display:flex;align-items:center;gap:10px;font-size:15px;color:#f4f6fa;white-space:nowrap;}
+.keys .k{display:inline-flex;align-items:center;gap:3px;min-width:112px;}
+.keys .kg:nth-child(2) .k{min-width:96px;}
+.keys .kg:nth-child(3) .k{min-width:30px;}
+.keys kbd{font-family:inherit;font-size:13px;font-weight:800;color:#1c2333;background:linear-gradient(#fff,#dfe5ee);border-radius:6px;padding:3px 0;min-width:24px;text-align:center;box-shadow:0 2px 0 #8d99ad;display:inline-block;}
+.keys kbd.w{padding:3px 10px;}
+.keys kbd.m{padding:3px 9px;background:linear-gradient(#ffe9a6,#f3cf6a);box-shadow:0 2px 0 #b08c2e;}
+.keys i{font-style:normal;font-size:12px;color:#ffd77a;font-weight:700;margin-left:3px;}
+.keys small{font-size:12px;color:#aab4c4;}
+.opts{margin-top:18px;font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,.6);display:flex;gap:8px;justify-content:center;align-items:center;}
+.opts button{background:rgba(12,18,32,.7);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px;}
 .opts button.on{background:#fff;color:#123;}
 #hearts{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);display:flex;gap:2px;pointer-events:none;}
 .heart{width:22px;height:20px;image-rendering:pixelated;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5));}
@@ -53165,12 +53175,24 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
   <div class="sub">끝없이 펼쳐진 네모난 세상</div>
   <button id="play">클릭해서 시작</button>
   <div class="keys">
-    <span><b>W A S D</b> 이동</span><span><b>스페이스</b> 점프 · 헤엄</span>
-    <span><b>W 두 번 · Ctrl</b> 달리기</span><span><b>스페이스 두 번</b> 날기 켜기/끄기</span>
-    <span><b>왼쪽 클릭</b> 부수기 · 공격</span><span><b>오른쪽 클릭</b> 놓기 · 쓰기 · 먹기</span>
-    <span><b>E</b> 가방 · 만들기</span><span><b>Q</b> 손에 든 것 버리기</span>
-    <span><b>1~9 · 휠</b> 고르기</span><span><b>R</b> 날씨 바꾸기</span>
-    <span><b>F5</b> 시점 바꾸기</span><span><b>T</b> 시간 빨리 감기</span>
+    <div class="kg"><h4>움직이기</h4>
+      <p><span class="k"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>걷기</p>
+      <p><span class="k"><kbd>W</kbd><i>두 번</i></span>달리기 <small>Ctrl도 돼요</small></p>
+      <p><span class="k"><kbd class="w">스페이스</kbd></span>점프 · 헤엄</p>
+      <p><span class="k"><kbd class="w">스페이스</kbd><i>두 번</i></span>날기 켜기 · 끄기</p>
+    </div>
+    <div class="kg"><h4>손으로 하기</h4>
+      <p><span class="k"><kbd class="m">왼쪽 클릭</kbd></span>부수기 · 공격 · 쓰다듬기</p>
+      <p><span class="k"><kbd class="m">오른쪽 클릭</kbd></span>놓기 · 먹기 · 먹이 주기</p>
+      <p><span class="k"><kbd>1</kbd><i>~</i><kbd>9</kbd></span>들 것 고르기 <small>휠도 돼요</small></p>
+      <p><span class="k"><kbd>Q</kbd></span>손에 든 것 버리기</p>
+    </div>
+    <div class="kg"><h4>그 밖에</h4>
+      <p><span class="k"><kbd>E</kbd></span>가방 · 만들기</p>
+      <p><span class="k"><kbd>F5</kbd></span>시점 바꾸기</p>
+      <p><span class="k"><kbd>R</kbd></span>날씨 바꾸기</p>
+      <p><span class="k"><kbd>T</kbd></span>시간 빨리 감기</p>
+    </div>
   </div>
   <div class="opts"><button id="charbtn" class="charbtn">캐릭터: 모루</button></div>
   <div class="opts">보이는 거리

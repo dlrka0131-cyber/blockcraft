@@ -46,15 +46,15 @@ const ridged=(n,x,z,o)=>{let a=1,f=1,s=0,m=0;for(let i=0;i<o;i++){s+=a*(1-Math.a
 
 // ================= 블록 =================
 const TN=['grass_top','grass_side','dirt','stone','sand','log_side','log_top','leaves','planks','glass','cobble','snow','snow_side','brick','tallgrass','rose','dandelion','coal','gravel','birch_side','birch_top','birch_leaves','fern',
-  'bedrock','iron_ore','gold_ore','gem_ore','sandstone_top','sandstone_side','stonebrick','mossy','birch_planks','wool','bookshelf','table_top','table_side','obsidian','ice','lava','torch','pumpkin_side','pumpkin_top','iron_block','gold_block','gem_block','water'];
+  'bedrock','iron_ore','gold_ore','gem_ore','sandstone_top','sandstone_side','stonebrick','mossy','birch_planks','wool','bookshelf','table_top','table_side','obsidian','ice','lava','torch','pumpkin_side','pumpkin_top','iron_block','gold_block','gem_block','water','carrot_plant','wheat_plant'];
 const T={}; TN.forEach((n,i)=>T[n]=i);
 const NT=64;
 const B={AIR:0,GRASS:1,DIRT:2,STONE:3,SAND:4,WATER:5,LOG:6,LEAVES:7,PLANKS:8,GLASS:9,COBBLE:10,SNOW:11,BRICK:12,TALLGRASS:13,ROSE:14,DANDELION:15,COAL:16,GRAVEL:17,BIRCH:18,BIRCH_LEAVES:19,FERN:20,
   BEDROCK:21,IRON_ORE:22,GOLD_ORE:23,GEM_ORE:24,SANDSTONE:25,STONE_BRICK:26,MOSSY:27,BIRCH_PLANKS:28,WOOL:29,BOOKSHELF:30,TABLE:31,OBSIDIAN:32,ICE:33,LAVA:34,TORCH:35,TORCH_E:36,TORCH_W:37,TORCH_S:38,TORCH_N:39,
-  PUMPKIN:40,IRON_BLOCK:41,GOLD_BLOCK:42,GEM_BLOCK:43};
+  PUMPKIN:40,IRON_BLOCK:41,GOLD_BLOCK:42,GEM_BLOCK:43,CARROT_PLANT:44,WHEAT_PLANT:45};
 const WFLOW=50, LFLOW=60; // 흐르는 물 50~56(세기 1~7), 흐르는 용암 60~66
 // 아이템 (블록이 아닌 것)
-const I={STICK:200,COAL:201,IRON:202,GOLD:203,GEM:204,BUCKET:205,WATER_BUCKET:206,LAVA_BUCKET:207,CLUB:208,PORK:209,CHICKEN:210,FEATHER:211,RABBIT:212,APPLE:213,FRAME:214,HORN:215,WISP:216};
+const I={STICK:200,COAL:201,IRON:202,GOLD:203,GEM:204,BUCKET:205,WATER_BUCKET:206,LAVA_BUCKET:207,CLUB:208,PORK:209,CHICKEN:210,FEATHER:211,RABBIT:212,APPLE:213,FRAME:214,HORN:215,WISP:216,CARROT:217,WHEAT:218,BREAD:219};
 const BL=[];
 const def=(id,o)=>{BL[id]=Object.assign({solid:1,opaque:1,cross:0,water:0,lava:0,fluid:0,lvl:0,tint:0,leaves:0,glass:0,torch:0,light:0},o);};
 def(0,{name:'공기',solid:0,opaque:0});
@@ -72,6 +72,8 @@ def(B.SNOW,{name:'눈 덮인 흙',t:[T.snow,T.snow_side,T.dirt]});
 def(B.BRICK,{name:'벽돌',t:[T.brick,T.brick,T.brick]});
 def(B.TALLGRASS,{name:'풀',t:[T.tallgrass,T.tallgrass,T.tallgrass],solid:0,opaque:0,cross:1,tint:1});
 def(B.ROSE,{name:'빨간 꽃',t:[T.rose,T.rose,T.rose],solid:0,opaque:0,cross:1});
+def(B.CARROT_PLANT,{name:'당근 풀',t:[T.carrot_plant,T.carrot_plant,T.carrot_plant],solid:0,opaque:0,cross:1});
+def(B.WHEAT_PLANT,{name:'밀 풀',t:[T.wheat_plant,T.wheat_plant,T.wheat_plant],solid:0,opaque:0,cross:1});
 def(B.DANDELION,{name:'노란 꽃',t:[T.dandelion,T.dandelion,T.dandelion],solid:0,opaque:0,cross:1});
 def(B.COAL,{name:'석탄 광석',t:[T.coal,T.coal,T.coal]});
 def(B.GRAVEL,{name:'자갈',t:[T.gravel,T.gravel,T.gravel]});
@@ -106,7 +108,7 @@ const ITEM={
   [I.STICK]:{name:'막대기'},[I.COAL]:{name:'석탄'},[I.IRON]:{name:'철 조각'},[I.GOLD]:{name:'금 조각'},[I.GEM]:{name:'푸른 보석'},
   [I.BUCKET]:{name:'양동이',stack:16},[I.WATER_BUCKET]:{name:'물 양동이',stack:1},[I.LAVA_BUCKET]:{name:'용암 양동이',stack:1},
   [I.CLUB]:{name:'도깨비 방망이',stack:1,dmg:10},[I.PORK]:{name:'돼지고기',food:5},[I.CHICKEN]:{name:'닭고기',food:4},[I.FEATHER]:{name:'깃털'},
-  [I.RABBIT]:{name:'토끼고기',food:4},[I.APPLE]:{name:'사과',food:3},[I.FRAME]:{name:'액자',stack:16},[I.HORN]:{name:'도깨비 뿔'},[I.WISP]:{name:'도깨비불 조각'},
+  [I.RABBIT]:{name:'토끼고기',food:4},[I.APPLE]:{name:'사과',food:3},[I.FRAME]:{name:'액자',stack:16},[I.HORN]:{name:'도깨비 뿔'},[I.WISP]:{name:'도깨비불 조각'},[I.CARROT]:{name:'당근',food:3},[I.WHEAT]:{name:'밀'},[I.BREAD]:{name:'빵',food:6},
 };
 const isBlock=id=>id<200;
 const nameOf=id=>isBlock(id)?BL[id].name:ITEM[id].name;
@@ -115,7 +117,9 @@ const maxStack=id=>isBlock(id)?64:(ITEM[id].stack||64);
 function dropsOf(b){
   const bl=BL[b];if(!bl||bl.fluid)return [];
   if(bl.torch)return [[B.TORCH,1]];
-  if(b===B.TALLGRASS||b===B.FERN)return [];
+  if(b===B.TALLGRASS||b===B.FERN)return Math.random()<0.1?[[I.WHEAT,1]]:[];
+  if(b===B.CARROT_PLANT)return [[I.CARROT,1+(Math.random()<0.5?1:0)]];
+  if(b===B.WHEAT_PLANT)return [[I.WHEAT,1+(Math.random()<0.6?1:0)]];
   if(b===B.LEAVES||b===B.BIRCH_LEAVES)return Math.random()<0.08?[[I.APPLE,1]]:Math.random()<0.1?[[I.STICK,1]]:[];
   if(b===B.COAL)return [[I.COAL,1]];
   if(b===B.IRON_ORE)return [[I.IRON,1]];
@@ -163,6 +167,9 @@ function pSnowSide(t){pDirt(t);for(let x=0;x<16;x++){const len=3+Math.floor(R()*
 function pBrick(t){each((x,y)=>{const row=y>>2;const off=row%2?0:4;if(y%4===3||((x+off)&7)===0){const v=175+j(10);P(t,x,y,v,v*0.97,v*0.92);}else{const v=0.9+j(0.08);P(t,x,y,152*v,72*v,56*v);}});}
 function clear(t){each((x,y)=>P(t,x,y,0,0,0,0));}
 function pTallGrass(t,fern){clear(t);for(let k=0;k<(fern?6:9);k++){let x=1+R()*14,h=6+R()*9,lean=(R()-0.5)*0.5;for(let i=0;i<h;i++){const v=0.7+(i/h)*0.5;P(t,Math.round(x+lean*i),15-i,(fern?70:96)*v,(fern?140:166)*v,(fern?58:62)*v);if(fern&&i>2&&i%2===0){P(t,Math.round(x+lean*i)-1,15-i,64*v,128*v,52*v);P(t,Math.round(x+lean*i)+1,15-i,64*v,128*v,52*v);}}}}
+function pCarrotPlant(t){clear(t);for(const [x,h,l] of [[4,8,-0.3],[7,10,0],[10,8,0.3],[6,7,-0.15],[9,9,0.15]])for(let i=0;i<h;i++){const v=0.7+i/h*0.45;const xx=Math.round(x+l*i);P(t,xx,13-i,70*v,150*v,52*v);if(i>3&&i%2)P(t,xx+(l<0?-1:1),13-i,60*v,135*v,46*v);}
+  for(const [x,y] of [[6,14],[7,14],[8,14],[9,14],[7,15],[8,15]])P(t,x,y,232+j(10),122+j(10),30);}
+function pWheatPlant(t){clear(t);for(const x of [2,5,8,11,14]){const h=11+(R()*3|0);for(let i=0;i<h;i++)P(t,x,15-i,i<h-5?150:210,i<h-5?170:180,i<h-5?70:90);for(let i=h-5;i<h;i+=1){P(t,x-1,15-i,224+j(8),190+j(8),96);if(i%2)P(t,x+1,15-i,214+j(8),178+j(8),84);}P(t,x,15-h,230,200,110);}}
 function pFlower(t,col){clear(t);for(let y=8;y<16;y++)P(t,7,y,64,130,44);P(t,6,12,70,140,48);P(t,5,11,70,140,48);P(t,8,13,70,140,48);P(t,9,12,70,140,48);
   const pet=[[7,3],[6,4],[8,4],[5,5],[6,5],[7,5],[8,5],[9,5],[6,6],[7,6],[8,6],[7,7],[6,3],[8,3]];pet.forEach(([x,y])=>P(t,x,y,col[0]+j(15),col[1]+j(15),col[2]+j(10)));P(t,7,5,col[3],col[4],col[5]);}
 function pOre(t,c,dark){pStone(t);for(let k=0;k<6;k++){const cx=1+R()*13|0,cy=1+R()*13|0;for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++)if(R()<0.85){const v=0.85+j(0.15);P(t,cx+dx,cy+dy,c[0]*v,c[1]*v,c[2]*v);}if(dark)P(t,cx+1,cy+1,dark[0],dark[1],dark[2]);}}
@@ -190,6 +197,7 @@ function pMetal(t,c){each((x,y)=>{let v=0.92+j(0.04);if(x===0||y===0)v*=1.15;if(
 pGrassTop(T.grass_top);pGrassSide(T.grass_side);pDirt(T.dirt);pStone(T.stone);pSand(T.sand);pLogSide(T.log_side);pLogTop(T.log_top);
 pLeaves(T.leaves,[62,128,40]);pPlanks(T.planks);pGlass(T.glass);pCobble(T.cobble);pSnow(T.snow);pSnowSide(T.snow_side);pBrick(T.brick);
 pTallGrass(T.tallgrass,false);pFlower(T.rose,[205,32,40,80,20,20]);pFlower(T.dandelion,[245,212,40,220,140,20]);pOre(T.coal,[34,34,34]);pGravel(T.gravel);
+pCarrotPlant(T.carrot_plant);pWheatPlant(T.wheat_plant);
 pBirchSide(T.birch_side);pBirchTop(T.birch_top);pLeaves(T.birch_leaves,[96,150,60]);pTallGrass(T.fern,true);
 pBedrock(T.bedrock);pOre(T.iron_ore,[216,175,147],[160,110,80]);pOre(T.gold_ore,[246,214,70],[200,150,20]);pOre(T.gem_ore,[100,230,235],[30,160,170]);
 pSandstoneTop(T.sandstone_top);pSandstoneSide(T.sandstone_side);pStoneBrick(T.stonebrick);pMossy(T.mossy);pPlanks(T.birch_planks,[206,186,130]);pWool(T.wool);
@@ -234,6 +242,10 @@ const ITEM_ART={
   [I.FRAME]:()=>draw16(p=>{for(let y=2;y<14;y++)for(let x=2;x<14;x++){const e=x<4||x>11||y<4||y>11;p(x,y,e?((x+y)%3?'#9a6a3a':'#7a5028'):'#d9c49a');}for(let x=5;x<11;x++)p(x,9,'#6aa04a');p(7,6,'#e85a5a');p(8,7,'#e85a5a');}),
   [I.HORN]:()=>draw16(p=>{for(let i=0;i<10;i++){const w=Math.max(1,4-Math.floor(i/3));for(let k=0;k<w;k++)p(5+k+Math.floor(i/4),13-i,i>7?'#fff8d0':'#efd98a');}p(6,13,'#c9b060');p(7,13,'#c9b060');}),
   [I.WISP]:()=>draw16(p=>{for(let y=3;y<14;y++){const w=Math.max(0,Math.round(Math.sin((y-3)/11*Math.PI)*4));for(let x=8-w;x<=8+w-1;x++){const c=Math.abs(x-7.5)<w*0.4&&y>7?'#e8fbff':Math.abs(x-7.5)<w*0.75?'#6ad8ff':'#2a72e8';p(x,y,c);}}}),
+  [I.CARROT]:()=>draw16(p=>{for(let i=0;i<10;i++){const w=i<2?1:i<5?2:3;for(let k=-w;k<=w-1;k++){const x=4+i*0.75+k*0.7|0,y=14-i*0.75+k*0.7|0;p(x,y,k===-w?'#f0a040':'#e07818');}}[[11,5],[10,6],[12,6]].forEach(([x,y])=>p(x,y,'#c06010'));
+    for(const [x,y] of [[11,4],[12,3],[13,2],[12,4],[13,4],[14,4],[11,3],[10,2],[10,3],[14,3]])p(x,y,'#4aa040');p(12,2,'#3a8030');p(14,2,'#3a8030');}),
+  [I.WHEAT]:()=>draw16(p=>{for(const [x0,l] of [[5,-0.25],[8,0],[11,0.25]]){for(let i=0;i<13;i++){const x=Math.round(x0+l*(i-6)),y=15-i;p(x,y,i<6?'#b8a050':'#e0c060');if(i>=6&&i%2===0){p(x-1,y,'#f0d070');p(x+1,y-1,'#c8a848');}}}}),
+  [I.BREAD]:()=>draw16(p=>{for(let y=5;y<13;y++)for(let x=1;x<15;x++){const d=((x-7.5)/7)**2+((y-9)/4)**2;if(d<1)p(x,y,y<8?'#d08a3a':d>0.7?'#8a5020':'#b87030');}for(const x of [4,7,10])for(let k=0;k<2;k++)p(x+k,6+k,'#f0c070');}),
 };
 function bucketArt(fill){return draw16(p=>{for(let y=4;y<14;y++){const w=y<5?6:Math.max(3,6-Math.floor((y-5)/3));for(let x=8-w;x<8+w;x++){const e=x===8-w||x===7+w||y===13;p(x,y,e?'#5a5f66':'#b8bec6');}}
   for(let x=2;x<14;x++)p(x,4,'#d8dde2');if(fill)for(let x=3;x<13;x++)p(x,5,fill),p(x,6,fill);for(let x=4;x<12;x++)p(x,2,'#8a9098');p(3,3,'#8a9098');p(12,3,'#8a9098');});}

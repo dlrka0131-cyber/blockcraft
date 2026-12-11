@@ -57,6 +57,7 @@ const RECIPES=[
   {out:[B.PLANKS,4],pat:['L'],key:{L:B.LOG}},
   {out:[B.BIRCH_PLANKS,4],pat:['L'],key:{L:B.BIRCH}},
   {out:[I.STICK,4],pat:['P','P'],key:{P:PL}},
+  {out:[I.BREAD,1],pat:['WWW'],key:{W:I.WHEAT}},
   {out:[B.TABLE,1],pat:['PP','PP'],key:{P:PL}},
   {out:[B.TORCH,4],pat:['C','S'],key:{C:I.COAL,S:I.STICK}},
   {out:[I.FRAME,1],pat:['SSS','SPS','SSS'],key:{S:I.STICK,P:PL},big:1},
@@ -314,6 +315,8 @@ function act(btn){
   if(btn!==2)return;
   // 액자에 걸기 / 돌리기
   if(fh&&tf<=tb){const f=fh.f;if(!f.item&&h){setFrameItem(f,hid);useHeld();}else if(f.item){f.rot=(f.rot+1)%8;setFrameItem(f,f.item);}sound('wood');swing();return;}
+  // 동물에게 먹이 주기 / 앉아·따라와
+  if(eh&&te<=tb&&te<=tf&&!eh.e.hostile&&!eh.e.dying&&interactAnimal(eh.e,hid)){swing();return;}
   // 제작대 열기
   if(target&&target.b===B.TABLE&&!keys.ShiftLeft){openInv(3);return;}
   // 먹기

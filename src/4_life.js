@@ -134,13 +134,13 @@ function underSky(x,y,z){for(let yy=Math.floor(y);yy<H;yy++){const b=getBlock(Ma
 function updateEntities(dt){
   spawnT-=dt;
   if(spawnT<=0){spawnT=1;
-    const nA=ents.filter(e=>!e.hostile).length,nH=ents.length-nA;
+    const nA=ents.filter(e=>!e.hostile&&!e.friend).length,nH=ents.filter(e=>e.hostile).length;
     if(nA<16&&Math.random()<0.6)trySpawn(Math.random()<0.12?'duck':ANIMALS[Math.floor(Math.random()*4)],22,56,2+Math.floor(Math.random()*3));
     if(dayF<0.3&&nH<8&&Math.random()<0.5)trySpawn(Math.random()<0.25?'wisp':'dokkaebi',16,38,1);
     const caveH=ents.filter(e=>e.hostile&&e.cave).length;
     if(caveH<6&&Math.random()<0.45){const t=Math.random()<0.3?'wisp':'dokkaebi';if(trySpawnCave(t))ents[ents.length-1].cave=true;}
     for(const e of [...ents]){const dd=Math.hypot(e.pos.x-player.pos.x,e.pos.z-player.pos.z);
-      if(dd>110||(e.cave&&dd>70))removeMob(e,false);
+      if(!e.friend&&(dd>110||(e.cave&&dd>70)))removeMob(e,false);
       else if(e.type==='wisp'&&dayF>0.55&&underSky(e.pos.x,e.pos.y+0.5,e.pos.z)&&Math.random()<0.3)removeMob(e,true);
       else if(e.type==='dokkaebi'){ // 해가 뜨면 불이 붙음 (비가 오면 괜찮음)
         e.sunlit=dayF>0.55&&rainAmt<0.3&&!BL[getBlock(Math.floor(e.pos.x),Math.floor(e.pos.y+0.5),Math.floor(e.pos.z))].water&&underSky(e.pos.x,e.pos.y+e.h,e.pos.z);
@@ -183,6 +183,16 @@ function updateMob(e,dt){
   if(e.hostile&&dist<26&&!dead&&!player.fly){
     e.goalYaw=Math.atan2(-dx,-dz);e.moving=dist>1.1;speed=e.speed;
     if(dist<1.7&&Math.abs(player.pos.y-e.pos.y)<1.6&&e.atkCd<=0){e.atkCd=1.1;e.swingT=1;hurtPlayer(e.dmg,e.pos,'dokkaebi');}
+  }else if(e.friend&&!e.hostile){
+    if(e.sit)e.moving=false;
+    else if(dist>26&&!dead){ // 너무 멀어지면 옆으로 옴
+      for(let k=0;k<8;k++){const a=Math.random()*6.28;const x=Math.floor(player.pos.x+Math.cos(a)*2)+0.5,z=Math.floor(player.pos.z+Math.sin(a)*2)+0.5;const y=Math.floor(player.pos.y);
+        if(solidAt(Math.floor(x),y-1,Math.floor(z))&&!eCollides(new THREE.Vector3(x,y,z),e.w,e.h)){e.pos.set(x,y,z);e.vel.set(0,0,0);puffAt(x,y+0.4,z,6);break;}}
+    }
+    else if(dist>3.2){e.goalYaw=Math.atan2(-dx,-dz);e.moving=true;speed=e.speed*(dist>8?2.6:1.6);e.aiT=0.8;}
+    else if(e.aiT<=0){e.aiT=2+Math.random()*3;e.moving=false;e.goalYaw=Math.atan2(-dx,-dz)+(Math.random()-0.5);if(Math.random()<0.25)heartsAt(e,1);}
+  }else if(!e.hostile&&e.fleeT<=0&&dist<9&&dist>1.8&&likes(e,held()?.id)&&!dead){ // 좋아하는 먹이를 들면 다가옴
+    e.goalYaw=Math.atan2(-dx,-dz);e.moving=true;speed=e.speed;e.aiT=0.5;
   }else if(e.fleeT>0){
     e.goalYaw=Math.atan2(dx,dz)+Math.sin(e.age*3)*0.4;e.moving=true;speed=e.speed*(e.hop?1.6:3.2);
   }else if(e.aiT<=0){e.aiT=2+Math.random()*5;e.moving=Math.random()<0.55;e.goalYaw=e.yaw+(Math.random()-0.5)*3;}
@@ -191,7 +201,7 @@ function updateMob(e,dt){
   let tvx=0,tvz=0;
   if(e.moving){
     const ax=Math.floor(e.pos.x+fwdE.x*(e.w+0.4)),az=Math.floor(e.pos.z+fwdE.z*(e.w+0.4)),fy=Math.floor(e.pos.y+0.01);
-    if(!e.hostile&&e.fleeT<=0){ // 동물은 물·용암·낭떠러지를 피함 (오리는 물 좋아함)
+    if(!e.hostile&&e.fleeT<=0&&!(e.friend&&dist>3.2)){ // 동물은 물·용암·낭떠러지를 피함 (오리는 물 좋아함)
       let drop=0;while(drop<4&&!solidAt(ax,fy-1-drop,az))drop++;
       const wet=BL[getBlock(ax,fy,az)].fluid||BL[getBlock(ax,fy-1,az)].fluid;
       if((drop>=3&&!inW)||(wet&&!e.swim)||BL[getBlock(ax,fy,az)].lava||BL[getBlock(ax,fy-1,az)].lava){e.moving=false;e.aiT=0.3;e.goalYaw=e.yaw+Math.PI*(0.5+Math.random());}
@@ -211,12 +221,13 @@ function updateMob(e,dt){
   else{e.vel.y-=26*dt;if((e.type==='chicken'||e.type==='duck')&&e.vel.y<-2.5)e.vel.y=-2.5;}
   const steps=Math.max(1,Math.ceil(Math.max(Math.abs(e.vel.x),Math.abs(e.vel.y),Math.abs(e.vel.z))*dt/0.35));e.onGround=false;e.hitWall=false;
   for(let i=0;i<steps;i++){eMove(e,'y',e.vel.y*dt/steps);eMove(e,'x',e.vel.x*dt/steps);eMove(e,'z',e.vel.z*dt/steps);}
-  if(e.pos.y<-10){removeMob(e,false);return;}
+  if(e.pos.y<-10){if(e.friend){e.pos.set(player.pos.x,player.pos.y+1,player.pos.z);e.vel.set(0,0,0);}else{removeMob(e,false);return;}}
   // 모습
   const hs=Math.hypot(e.vel.x,e.vel.z);e.walkT+=dt*hs*(e.type==='chicken'||e.type==='duck'?9:e.hostile?3.2:5);
   const sw=Math.sin(e.walkT)*Math.min(1,hs/1.2)*(e.hostile?0.7:0.6);
-  e.root.position.copy(e.pos);e.root.rotation.y=e.yaw;
+  e.root.position.copy(e.pos);e.root.rotation.y=e.yaw;if(e.sit){e.root.position.y-=e.h*0.18;}
   if(e.hop){const air=!e.onGround?1:0;e.legs.forEach((l,i)=>l.rotation.x=i<2?-air*0.6:air*0.9);}
+  else if(e.sit)e.legs.forEach((l,i)=>l.rotation.x=e.legs.length===4?(i<2?-0.5:1.2):1.1);
   else e.legs.forEach((l,i)=>l.rotation.x=(e.legs.length===4?(i===0||i===3):i===0)?sw:-sw);
   if(e.arms.length){e.arms[0].rotation.x=-sw*0.8;e.arms[1].rotation.x=sw*0.8+e.swingT*1.8+(dist<6?0.5:0.15);}
   e.wings.forEach((w,i)=>w.rotation.z=(i?-1:1)*(e.onGround||inW?0.05:Math.abs(Math.sin(e.age*25))*0.9));
@@ -224,12 +235,54 @@ function updateMob(e,dt){
   e.ltT-=dt;if(e.ltT<=0){e.ltT=0.35;e.lf=lightFactor(e.pos.x,e.pos.y+e.h*0.6,e.pos.z);}
   const red=e.hurtT>0?0.7:e.fireG?0.25:0;for(const m of e.mats){m.emissive.setRGB(red,e.fireG?red*0.4:0,0);m.color.copy(m.userData.base).multiplyScalar(e.lf??1);}
 }
+// ================= 동물 친구 =================
+const LIKES={sheep:[I.WHEAT,I.APPLE],pig:[I.CARROT,I.APPLE],chicken:[I.WHEAT],duck:[I.WHEAT],rabbit:[I.CARROT,B.ROSE,B.DANDELION]};
+const NEED={sheep:3,pig:3,chicken:2,duck:2,rabbit:4};
+const RIBBON_COLS=[0xe84a6a,0x4a8ae8,0xf0b030,0x8a5ad0,0x3ab070,0xff7a3a];
+const likes=(e,id)=>!!LIKES[e.type]?.includes(id);
+const hasB=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c%28!==0;};
+const ga=w=>w+(hasB(w)?'이':'가'),wa=w=>w+(hasB(w)?'과':'와');
+const heartTex=(()=>{const c=document.createElement('canvas');c.width=c.height=16;const g=c.getContext('2d');g.fillStyle='#ff4a7a';
+  for(const [x,y,w] of [[2,3,4],[10,3,4],[1,4,6],[9,4,6],[1,5,14],[1,6,14],[2,7,12],[3,8,10],[4,9,8],[5,10,6],[6,11,4],[7,12,2]])g.fillRect(x,y,w,1);
+  g.fillStyle='#ffb0c8';g.fillRect(3,4,2,2);const t=new THREE.CanvasTexture(c);t.magFilter=t.minFilter=THREE.NearestFilter;t.colorSpace=THREE.SRGBColorSpace;return t;})();
+const heartMat=new THREE.SpriteMaterial({map:heartTex,transparent:true,depthWrite:false});
+const hearts=[];
+function heartsAt(e,n){for(let k=0;k<n;k++){const s=new THREE.Sprite(heartMat);s.scale.setScalar(0.28);s.position.set(e.pos.x+(Math.random()-0.5)*e.w*2.5,e.pos.y+e.h+0.1+Math.random()*0.3,e.pos.z+(Math.random()-0.5)*e.w*2.5);
+  s.userData={life:1+Math.random()*0.6,vy:0.6+Math.random()*0.5,max:1.6};scene.add(s);hearts.push(s);}}
+function updateHearts(dt){for(let i=hearts.length-1;i>=0;i--){const s=hearts[i],u=s.userData;u.life-=dt;s.position.y+=u.vy*dt;s.material.opacity=1;s.scale.setScalar(0.28*Math.min(1,u.life*2));if(u.life<=0){scene.remove(s);hearts.splice(i,1);}}}
+function addBow(e){
+  if(e.bow)return;const part=e.head||e.root;
+  const r0=e.root.position.clone(),y0=e.root.rotation.y;e.root.position.set(0,0,0);e.root.rotation.y=0;e.root.updateMatrixWorld(true);
+  const bb=new THREE.Box3().setFromObject(part);const top=new THREE.Vector3((bb.min.x+bb.max.x)/2,bb.max.y,(bb.min.z+bb.max.z)/2);part.worldToLocal(top);
+  e.root.position.copy(r0);e.root.rotation.y=y0;
+  const m=new THREE.MeshLambertMaterial({color:RIBBON_COLS[e.col??0]});m.userData.base=m.color.clone();e.mats.push(m);
+  const g=new THREE.Group(),S=1/16;const bx=(w,h,d,x,y)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w*S,h*S,d*S),m);b.position.set(x*S,y*S,0);g.add(b);return b;};
+  bx(1.6,1.6,1.6,0,0);const a=bx(2.6,2.2,1,-1.9,0.3);a.rotation.z=0.35;const b=bx(2.6,2.2,1,1.9,0.3);b.rotation.z=-0.35;
+  g.position.copy(top);g.position.y+=0.8*S;part.add(g);e.bow=g;
+}
+function makeFriend(e,col){e.friend=true;e.sit=false;e.trust=NEED[e.type];e.col=col??Math.floor(Math.random()*RIBBON_COLS.length);e.fleeT=0;addBow(e);}
+function interactAnimal(e,hid){
+  const nm=MOB[e.type].name;
+  if(likes(e,hid)){
+    useHeld();e.fleeT=0;e.moving=false;e.aiT=1.5;e.goalYaw=Math.atan2(player.pos.x-e.pos.x,player.pos.z-e.pos.z)+Math.PI;
+    noiseSound(0.12,'lowpass',900,0.25,1);setTimeout(()=>noiseSound(0.12,'lowpass',800,0.25,1),160);
+    if(e.friend){heartsAt(e,3);showName(ga(nm)+' 맛있게 먹어요');return true;}
+    e.trust=(e.trust||0)+1;
+    if(e.trust>=NEED[e.type]){makeFriend(e);heartsAt(e,10);showName(wa(nm)+' 친구가 되었어요!');[660,830,990].forEach((f,i)=>setTimeout(()=>blip(f,0.18,'sine',0.07),i*110));}
+    else{heartsAt(e,1);showName(`${ga(nm)} 조금 친해졌어요 (${e.trust}/${NEED[e.type]})`);}
+    return true;
+  }
+  if(e.friend){e.sit=!e.sit;e.moving=false;showName(e.sit?`${nm}: 여기서 기다릴게요`:`${nm}: 같이 갈래요!`);blip(e.sit?500:760,0.1,'sine',0.07);heartsAt(e,2);return true;}
+  if(hid){showName(`${ga(nm)} 좋아하는 먹이: `+LIKES[e.type].map(nameOf).join(', '));return true;}
+  return false;
+}
 function entityRay(o,d,maxD){
   let best=null,bt=maxD;
   for(const e of ents){if(e.dying)continue;const t=rayBox(o,d,[e.pos.x-e.w,e.pos.y,e.pos.z-e.w],[e.pos.x+e.w,e.pos.y+e.h,e.pos.z+e.w],bt);if(t>=0&&t<bt){bt=t;best=e;}}
   return best?{e:best,t:bt}:null;
 }
 function hitMob(e,dmg){
+  if(e.friend){heartsAt(e,3);blip(880,0.1,'sine',0.06);e.fleeT=0;return;}
   if(!e.hostile){ // 동물은 다치지 않고 놀라서 도망만 감. 양·닭·오리는 가끔 털·깃털을 떨어뜨림
     e.fleeT=4;e.vel.x+=lookDir.x*3;e.vel.z+=lookDir.z*3;e.vel.y=Math.max(e.vel.y,4);
     blip(e.type==='chicken'||e.type==='duck'?900:e.type==='rabbit'?1100:e.type==='pig'?320:480,0.12,'sine',0.08);
@@ -290,6 +343,7 @@ document.getElementById('respawn').onclick=()=>{
 };
 const spawnPt=new THREE.Vector3();
 if(save?.spawn)spawnPt.set(save.spawn[0],save.spawn[1],save.spawn[2]);
+if(save?.pets)for(const p of save.pets)if(MOB[p.t]){const e=spawnMob(p.t,p.x,p.y,p.z);makeFriend(e,p.col);e.sit=p.sit;}
 
 // ================= 날씨 =================
 const WNAME={clear:'맑음',rain:'비',snow:'눈',storm:'천둥번개'};
@@ -387,7 +441,7 @@ function updateSky(){
 // ================= 저장 =================
 function doSave(){if(noSave)return;const e={};for(const [k,m] of editsByChunk)e[k]=[...m];
   try{localStorage.setItem(SAVE_KEY,JSON.stringify({seed,flat:FLAT,creative:CREATIVE,rd:RD,time:dayTime,weather,hp,edits:e,
-    inv:inv.map(s=>s?[s.id,s.n]:null),frames:frames.map(f=>({x:f.x,y:f.y,z:f.z,n:f.n,item:f.item,rot:f.rot})),spawn:[spawnPt.x,spawnPt.y,spawnPt.z],
+    inv:inv.map(s=>s?[s.id,s.n]:null),frames:frames.map(f=>({x:f.x,y:f.y,z:f.z,n:f.n,item:f.item,rot:f.rot})),spawn:[spawnPt.x,spawnPt.y,spawnPt.z],pets:ents.filter(e=>e.friend&&!e.dying).map(e=>({t:e.type,x:+e.pos.x.toFixed(2),y:+e.pos.y.toFixed(2),z:+e.pos.z.toFixed(2),sit:!!e.sit,col:e.col})),
     player:{x:player.pos.x,y:player.pos.y,z:player.pos.z,yaw:player.yaw,pitch:player.pitch}}));}catch(err){}}
 setInterval(doSave,10000);addEventListener('beforeunload',doSave);
 
@@ -431,7 +485,7 @@ function frame(now){
   dayTime=(dayTime+dt*timeSpeed/DAY_LEN)%1;
   updateChunks();
   physics(dt);
-  updateEntities(dt);updateHealth(dt);updateFluids(dt);updateDrops(dt);
+  updateEntities(dt);updateHearts(dt);updateHealth(dt);updateFluids(dt);updateDrops(dt);
   const sprint=player.sprint&&Math.hypot(player.vel.x,player.vel.z)>4.5;
   camera.fov+=((sprint?84:75)-camera.fov)*Math.min(1,dt*8);camera.updateProjectionMatrix();
   const bobA=Math.sin(walkT)*0.05,bobB=Math.abs(Math.cos(walkT))*0.06;
@@ -481,5 +535,5 @@ for(let i=0;i<8;i++)trySpawn(ANIMALS[i%4],10,40,3);
 select(0);refreshInv();bnameEl.style.opacity=0;
 document.getElementById('loading').style.display='none';
 window.__game={ents,spawnMob,trySpawn,trySpawnCave,hurtPlayer,setView:v=>viewMode=v,player,getBlock,setBlock,chunks,camera,renderer,setTime:t=>dayTime=t,inv,addItem,dropItem,drops,frames,makeFrame,setWeather,openInv,closeInv,act,select,
-  setTarget:t=>target=t,get target(){return target;},craft,RECIPES,autoFill,matchRecipe,get hp(){return hp;},B,I,skyAt,killMob,hitMob,updateDrops,breakAt,fq,get rainAmt(){return rainAmt;},lookDir,eyePos,buildChunk,getChunk,forceLock:v=>locked=v,removeMob,get weather(){return weather;},get air(){return air;},get dead(){return dead;}};
+  setTarget:t=>target=t,get target(){return target;},craft,RECIPES,autoFill,matchRecipe,get hp(){return hp;},B,I,skyAt,killMob,hitMob,updateDrops,breakAt,fq,get rainAmt(){return rainAmt;},lookDir,eyePos,buildChunk,getChunk,forceLock:v=>locked=v,removeMob,interactAnimal,makeFriend,get weather(){return weather;},get air(){return air;},get dead(){return dead;}};
 requestAnimationFrame(frame);

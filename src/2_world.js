@@ -143,8 +143,9 @@ function generateChunk(cx,cz){
       const r=hash2(wx,wz,21);const fo=forestAt(wx,wz);
       if(r<0.16+fo*0.1)data[idx(x,h+1,z)]=fo>0.2&&r<0.05?B.FERN:B.TALLGRASS;
       else if(r<0.175)data[idx(x,h+1,z)]=hash2(wx,wz,22)<0.5?B.ROSE:B.DANDELION;
+      else if(r<0.181&&fo<0.15)data[idx(x,h+1,z)]=hash2(wx,wz,24)<0.5?B.CARROT_PLANT:B.WHEAT_PLANT;
       else if(r>0.9985&&fo<0.1)data[idx(x,h+1,z)]=B.PUMPKIN;
-    }
+    }else if(FLAT&&h+1<H){const r=hash2(wx,wz,21);if(r<0.012){const q=hash2(wx,wz,22);data[idx(x,h+1,z)]=q<0.3?B.ROSE:q<0.55?B.DANDELION:q<0.8?B.CARROT_PLANT:B.WHEAT_PLANT;}}
   }
   // 나무 (경계 넘어가는 것도 포함)
   if(!FLAT)for(let tz=z0-3;tz<z0+CS+3;tz++)for(let tx=x0-3;tx<x0+CS+3;tx++){

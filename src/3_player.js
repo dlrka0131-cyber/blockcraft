@@ -195,12 +195,28 @@ document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockEl
 document.querySelectorAll('[data-rd]').forEach(b=>{b.onclick=()=>{RD=+b.dataset.rd;buildOffsets();applyRD();doSave();};});
 function applyRD(){document.querySelectorAll('[data-rd]').forEach(b=>b.classList.toggle('on',+b.dataset.rd===RD));cloudUni.fadeR.value=Math.max(220,RD*16*1.6);}
 applyRD();
-let newCreative=CREATIVE;const modeBtn=document.getElementById('modebtn');
-const showMode=()=>modeBtn.textContent=newCreative?'자유 모드':'모험 모드';showMode();
-modeBtn.onclick=()=>{newCreative=!newCreative;showMode();};
-function newWorld(flat){if(confirm(`지금 세계를 지우고 새 ${flat?'평지':'자연'} 세계를 ${newCreative?'자유':'모험'} 모드로 만들까요?`)){localStorage.setItem(SAVE_KEY,JSON.stringify({flat,creative:newCreative,rd:RD}));noSave=true;location.reload();}}
-document.getElementById('newworld').onclick=()=>newWorld(false);
-document.getElementById('newflat').onclick=()=>newWorld(true);
+// 새 세계 고르기: 모드 카드(서바이벌/크리에이티브)·세계 카드(자연/평지)를 눌러 바꾸고, 새 세계 만들기로 적용
+let newCreative=CREATIVE,newFlat=FLAT;
+const modeBtn=document.getElementById('modebtn'),worldBtn=document.getElementById('worldbtn');
+const modeName=c=>c?'크리에이티브':'서바이벌',worldName=f=>f?'평지 세계':'자연 세계';
+function showNew(){
+  modeBtn.querySelector('b').textContent=modeName(newCreative);modeBtn.classList.toggle('on',newCreative);
+  drawIconTo(modeBtn.querySelector('canvas'),newCreative?B.PLANKS:I.CLUB);
+  worldBtn.querySelector('b').textContent=worldName(newFlat);worldBtn.classList.toggle('on',newFlat);
+}
+showNew();
+modeBtn.onclick=()=>{newCreative=!newCreative;showNew();};
+worldBtn.onclick=()=>{newFlat=!newFlat;showNew();};
+// 새로 만들기 확인 창 (나무 판자)
+const woodAsk=document.getElementById('woodask');
+const closeAsk=()=>woodAsk.classList.remove('show');
+document.getElementById('newworld').onclick=()=>{
+  document.getElementById('woodmsg').innerHTML=`<em>${worldName(newFlat)}</em> · <em>${modeName(newCreative)}</em> 모드`;
+  woodAsk.classList.add('show');};
+document.getElementById('woodyes').onclick=()=>{localStorage.setItem(SAVE_KEY,JSON.stringify({flat:newFlat,creative:newCreative,rd:RD}));noSave=true;location.reload();};
+document.getElementById('woodno').onclick=closeAsk;
+woodAsk.onclick=e=>{if(e.target===woodAsk)closeAsk();};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&woodAsk.classList.contains('show')){closeAsk();e.stopPropagation();}},true);
 
 // ================= 소리 =================
 let actxA=null;
@@ -459,7 +475,7 @@ function useChar(i){
   if(ME.root)scene.remove(ME.root);
   const P=buildChar(CHARS[i]);Object.assign(ME,P);ME.root.visible=false;scene.add(ME.root);
   sleeveMat.color.set(P.sleeve);armMat.color.set(CHARS[i].skin);
-  document.querySelector('#charbtn b').textContent=CHARS[i].name;drawFace(CHARS[i]);
+  document.getElementById('charname').textContent=CHARS[i].name;drawFace(CHARS[i]);
   updateHand();
 }
 // 캐릭터 고르기 창

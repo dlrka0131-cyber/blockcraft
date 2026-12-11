@@ -190,3 +190,55 @@ canvas#game{display:block;width:100%;height:100%;}
 #footer{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:rgba(255,255,255,.72);font-size:14px;font-weight:600;letter-spacing:.3px;text-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none;}
 #footer span{margin:0 10px;opacity:.6;}
 #footer{font-family:'Maple','OnePop',sans-serif;font-weight:400;font-size:18px;color:rgba(255,236,200,.85);letter-spacing:.5px;}
+.ibtn canvas.wi{width:50px;height:50px;image-rendering:pixelated;}
+.ibtn.mode{border-color:#7a5a9a;background:linear-gradient(#33244a,#221834);}
+.ibtn.mode.on{border-color:#5ac07a;background:linear-gradient(#1f4a2c,#14321e);}
+.ibtn.mode small,.ibtn.world small,.ibtn.char small{background:#2a3246;z-index:2;}
+.ibtn.mode b,.ibtn.world b{font-size:15px;white-space:nowrap;}
+.ibtn.world{padding:0;overflow:visible;border-color:#8ac0ff;justify-content:flex-end;}
+.ibtn.world .wpic{position:absolute;inset:0;width:100%;height:100%;border-radius:18px;display:none;}
+.ibtn.world .wpic.nature{display:block;}
+.ibtn.world.on .wpic.nature{display:none;}
+.ibtn.world.on .wpic.flat{display:block;}
+.ibtn.world b{position:relative;z-index:1;width:100%;padding:5px 0 7px;border-radius:0 0 18px 18px;background:linear-gradient(rgba(10,15,26,0),rgba(10,15,26,.82) 40%);text-shadow:0 1px 3px #000;}
+.newset{display:flex;gap:12px;align-items:center;padding:10px 12px 14px;margin-left:6px;border-radius:24px;background:rgba(10,15,26,.35);border:2px dashed rgba(255,255,255,.22);position:relative;}
+.nslbl{position:absolute;top:-12px;left:18px;font-size:13px;font-weight:800;background:#2f7a3a;color:#fff;border-radius:10px;padding:2px 10px;}
+.nsarrow{font-size:30px;color:#ffd34a;text-shadow:0 2px 6px rgba(0,0,0,.6);animation:nsnudge 1.2s ease-in-out infinite;}
+@keyframes nsnudge{50%{transform:translateX(5px);}}
+.ibtn.make{border-color:#7fd08a;background:linear-gradient(#2f7a3a,#1e5226);box-shadow:0 5px 0 #0e2a12,0 0 22px rgba(120,220,130,.35);}
+.ibtn.make b{font-size:16px;}
+#panel h1.aititle{line-height:0;}
+#panel h1.aititle img{width:600px;max-width:80vw;height:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45));}
+/* 시작 화면 간격 */
+.keys{margin-top:44px;}
+.iconrow{margin-top:68px;}
+#distopts{color:#fff;position:absolute;left:0;right:0;bottom:50px;margin:0;}
+#menu{padding-bottom:96px;box-sizing:border-box;}
+#panel{transform-origin:50% 50%;}
+@media (max-height:960px){#panel{transform:scale(.9);}}
+@media (max-height:860px){#panel{transform:scale(.8);}}
+@media (max-height:740px){#panel{transform:scale(.72);}}
+@media (max-height:660px){#panel{transform:scale(.64);}}
+/* 새로 만들기 확인 창: 나무 판자 */
+#woodask{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(5,10,25,.55);}
+#woodask.show{display:flex;}
+#woodask .board{position:relative;min-width:440px;padding:30px 46px 28px;border-radius:14px;border:4px solid #5a3414;text-align:center;color:#fff4d6;
+  font-family:'Maple','OnePop',sans-serif;animation:woodpop .22s ease-out;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 58px,#6a3e18 58px 61px),
+    repeating-linear-gradient(0deg,rgba(90,50,18,.16) 0 2px,transparent 2px 8px),
+    repeating-linear-gradient(90deg,rgba(255,230,180,.07) 0 40px,rgba(90,50,18,.10) 40px 41px,transparent 41px 95px),
+    linear-gradient(#d39a5c,#b07238 55%,#985c28);
+  box-shadow:inset 0 3px 0 rgba(255,225,170,.5),inset 0 -4px 0 rgba(60,30,8,.35),0 9px 0 #4a2a0e,0 22px 48px rgba(0,0,0,.55);}
+@keyframes woodpop{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+#woodask .nail{position:absolute;width:9px;height:9px;border-radius:50%;background:#3a220c;box-shadow:0 0 0 2px #c9a27a;}
+#woodask .nail.a{top:12px;left:12px;}#woodask .nail.b{top:12px;right:12px;}#woodask .nail.c{bottom:12px;left:12px;}#woodask .nail.d{bottom:12px;right:12px;}
+#woodask h3{margin:0 0 14px;font-size:30px;letter-spacing:1px;text-shadow:0 2px 0 #5a3414,0 3px 6px rgba(0,0,0,.4);}
+#woodask p{margin:0 0 8px;font-size:21px;text-shadow:0 2px 0 #5a3414;}
+#woodask p em{font-style:normal;color:#ffe27a;}
+#woodask p.warn{font-size:17px;color:#ffd0c0;margin-bottom:22px;}
+#woodask .wbtns{display:flex;gap:16px;justify-content:center;}
+#woodask button{font-family:inherit;font-size:21px;padding:10px 30px 8px;border-radius:10px;cursor:pointer;color:#fff;border:3px solid #1e5226;background:linear-gradient(#4fb35a,#2f7a3a);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 #14381a;text-shadow:0 2px 0 rgba(0,0,0,.35);transition:transform .08s;}
+#woodask button#woodno{border-color:#4a2a0e;background:linear-gradient(#8e5424,#6a3e18);box-shadow:inset 0 2px 0 rgba(255,225,170,.3),0 5px 0 #3a1e08;}
+#woodask button:hover{transform:translateY(-2px);filter:brightness(1.08);}
+#woodask button:active{transform:translateY(3px);}

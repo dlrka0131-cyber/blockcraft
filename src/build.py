@@ -5,6 +5,8 @@ html=(root/'index.html').read_text(encoding='utf-8')
 src=root/'src'
 css=(src/'style.css').read_text(encoding='utf-8')
 body=(src/'body.html').read_text(encoding='utf-8')
+import base64
+body=body.replace('__TITLE_IMG__','data:image/webp;base64,'+base64.b64encode((src/'title.webp').read_bytes()).decode())  # 제미나이 제목 글씨
 js=''.join((src/f).read_text(encoding='utf-8') for f in ['1_core.js','2_world.js','3_player.js','4_life.js'])
 a=html.index('<style>')+len('<style>');b=html.index('</style>')
 html=html[:a]+'\n'+css+html[b:]

@@ -469,6 +469,24 @@ CHARS.forEach((c,i)=>{const d=document.createElement('div');d.className='card';d
 function openCharPick(){cpEl.style.display='flex';if(!previewDone){previewDone=true;drawPreviews();}markChar();}
 document.getElementById('charbtn').onclick=()=>{ensureAudio();openCharPick();};
 document.getElementById('cpclose').onclick=()=>cpEl.style.display='none';
+// 설명서 창
+const guideEl=document.getElementById('guide');let guideDrawn=false;
+const icId=k=>{const [t,n]=k.split('.');return t==='B'?B[n]:I[n];};
+function drawGuide(){
+  guideEl.querySelectorAll('.rg').forEach(r=>{const rows=r.dataset.pat.split(','),key={};r.dataset.key.split(';').forEach(p=>{const [c,k]=p.split(':');key[c]=icId(k);});
+    const g=document.createElement('div');g.className='g';g.style.gridTemplateColumns=`repeat(${rows[0].length},40px)`;
+    rows.forEach(row=>[...row].forEach(ch=>{const d=document.createElement('div');if(ch!==' '){const cv=document.createElement('canvas');cv.width=cv.height=32;drawIconTo(cv,key[ch]);d.appendChild(cv);}g.appendChild(d);}));
+    const o=document.createElement('div');o.className='o';const cv=document.createElement('canvas');cv.width=cv.height=32;cv.style.cssText='width:36px;height:36px;image-rendering:pixelated';drawIconTo(cv,icId(r.dataset.out));o.appendChild(cv);
+    const ar=document.createElement('span');ar.className='ar';ar.textContent='→';r.append(g,ar,o);});
+  guideEl.querySelectorAll('canvas.ic').forEach(cv=>{cv.width=cv.height=32;drawIconTo(cv,icId(cv.dataset.k));});
+}
+const gTabs=[...guideEl.querySelectorAll('#gtabs button[data-p]')],gPages=[...guideEl.querySelectorAll('#gpages section')];
+function showPage(i){gTabs.forEach((b,k)=>b.classList.toggle('on',k===i));gPages.forEach((p,k)=>p.classList.toggle('on',k===i));document.getElementById('gpages').scrollTop=0;}
+gTabs.forEach((b,i)=>b.onclick=()=>{showPage(i);clickSound();});
+function openGuide(){ensureAudio();guideEl.style.display='flex';if(!guideDrawn){guideDrawn=true;drawGuide();}}
+document.getElementById('guidebtn').onclick=openGuide;
+document.getElementById('gclose').onclick=()=>guideEl.style.display='none';
+showPage(0);
 useChar(charIdx);
 const camRay=new THREE.Vector3();
 function placeCamera(eye,dir){

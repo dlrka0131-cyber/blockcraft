@@ -407,7 +407,7 @@ function lightning(){
 // ================= 낮과 밤 =================
 let dayTime=save?.time??0.3;const DAY_LEN=400;
 // 항상 낮: 켜면 아침이 빨리 와서 낮 12시에 멈춤 (세계가 바뀌어도 기억)
-let alwaysDay=localStorage.getItem('blockcraft-day')==='1';
+let alwaysDay=localStorage.getItem('blockcraft-day')!=='0'; // 처음엔 켜짐
 const dayBtn=document.getElementById('daybtn');
 const showDay=()=>{dayBtn.querySelector('small').textContent=alwaysDay?'켜짐':'꺼짐';dayBtn.classList.toggle('on',alwaysDay);};showDay();
 dayBtn.onclick=()=>{alwaysDay=!alwaysDay;try{localStorage.setItem('blockcraft-day',alwaysDay?'1':'0');}catch(e){}showDay();};

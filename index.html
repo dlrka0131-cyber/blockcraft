@@ -103,48 +103,65 @@ canvas#game{display:block;width:100%;height:100%;}
 .opts button.daybtn.on{background:#ffd75e;color:#3a2a00;border-color:#ffd75e;}
 
 .opts button.guidebtn{background:#2f6fb8;border-color:#7fb6ff;color:#fff;}
-#guide{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,10,20,.8);z-index:61;}
-#gbox{display:flex;width:min(1040px,96vw);height:min(660px,94vh);background:#f7f3ea;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);color:#2a2418;}
-#gtabs{width:200px;flex:none;background:#2a2418;padding:22px 14px;display:flex;flex-direction:column;gap:6px;}
-#gtabs h2{font-family:'Maple','OnePop',sans-serif;font-weight:400;color:#f6c45a;font-size:30px;margin:0 0 14px 6px;}
-#gtabs button{text-align:left;background:transparent;border:none;color:#e9e1cf;font-size:17px;font-weight:700;padding:11px 14px;border-radius:10px;cursor:pointer;}
+#guide{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,10,20,.82);z-index:61;}
+#gbox{display:flex;width:min(1120px,96vw);height:min(740px,95vh);background:#fbf7ee;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);color:#241e12;}
+#gtabs{width:210px;flex:none;background:#2a2418;padding:22px 14px;display:flex;flex-direction:column;gap:8px;}
+#gtabs h2{font-family:'Maple','OnePop',sans-serif;font-weight:400;color:#f6c45a;font-size:32px;margin:0 0 14px 6px;}
+#gtabs button{text-align:left;background:transparent;border:none;color:#f1ead9;font-size:21px;font-weight:800;padding:12px 16px;border-radius:12px;cursor:pointer;}
 #gtabs button:hover{background:rgba(255,255,255,.08);}
 #gtabs button.on{background:#f6c45a;color:#2a2418;}
-#gtabs #gclose{margin-top:auto;background:rgba(255,255,255,.1);text-align:center;}
-#gpages{flex:1;overflow:auto;padding:28px 34px;}
+#gtabs #gclose{margin-top:auto;background:rgba(255,255,255,.12);text-align:center;}
+#gpages{flex:1;overflow:auto;padding:26px 32px;}
 #gpages section{display:none;}#gpages section.on{display:block;}
-#gpages h3{font-size:26px;margin:0 0 18px;color:#2a2418;}
-#gpages p{margin:4px 0;font-size:16px;line-height:1.55;}
-#gpages em{font-style:normal;font-weight:800;color:#b5531a;}
-.ic{width:40px;height:40px;image-rendering:pixelated;flex:none;}
-.ic.s{width:24px;height:24px;vertical-align:-6px;margin-right:3px;}
+#gpages h3{font-size:30px;margin:0 0 18px;}
+#gpages p{margin:0;font-size:21px;line-height:1.5;font-weight:600;}
+#gpages em{font-style:normal;font-weight:800;color:#c0501a;}
+#gpages strong{color:#d02a2a;}
+.ic{width:52px;height:52px;image-rendering:pixelated;flex:none;}
 .gcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-.gc{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 2px 0 #e4dccb;}
-.gc b{font-size:19px;display:inline-block;margin:0 0 6px 10px;vertical-align:12px;}
-.gc .tip,.tip{color:#6c6250;font-size:14.5px!important;}
-.gnote{margin-top:16px;background:#fff4d6;border-radius:12px;padding:14px 18px;font-size:16px;line-height:1.6;}
-.gnote b{margin-right:8px;color:#8a4a12;}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
-.chips span{background:#fff;border-radius:8px;padding:4px 10px;font-weight:700;font-size:15px;}
+.gc{display:flex;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 3px 0 #e6dcc6;}
+.gc b{display:block;font-size:24px;margin-bottom:4px;}
+.gnote{margin-top:14px;background:#fff1c9;border-radius:14px;padding:14px 20px;font-size:21px;font-weight:600;line-height:1.55;}
+.gnote.ex{display:flex;gap:20px;align-items:center;}
+.gnote.ex b{display:block;font-size:24px;}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
-.steps li{display:flex;gap:14px;align-items:center;background:#fff;border-radius:12px;padding:12px 16px;font-size:16px;line-height:1.5;box-shadow:0 2px 0 #e4dccb;}
-.steps li b{display:block;font-size:17px;margin-bottom:2px;}
-.steps .n{width:34px;height:34px;flex:none;border-radius:50%;background:#2a2418;color:#f6c45a;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;}
-.grow{display:flex;gap:20px;align-items:center;background:#fff;border-radius:12px;padding:14px 18px;margin-bottom:10px;box-shadow:0 2px 0 #e4dccb;}
-.grow b{font-size:17px;}
-.rg{display:flex;align-items:center;gap:10px;flex:none;}
+.steps li{display:flex;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:12px 20px;box-shadow:0 3px 0 #e6dcc6;min-height:64px;}
+.steps .sb{flex:1;}
+.steps li b{display:block;font-size:24px;margin-bottom:2px;}
+.steps .n{width:44px;height:44px;flex:none;border-radius:50%;background:#2a2418;color:#f6c45a;font-weight:900;font-size:24px;display:flex;align-items:center;justify-content:center;}
+#gpages kbd{font-family:inherit;font-size:19px;font-weight:900;color:#241e12;background:linear-gradient(#fff,#e2e7ef);border:1px solid #c4ccd8;border-radius:8px;padding:2px 10px;box-shadow:0 3px 0 #8d99ad;display:inline-block;margin:0 2px;}
+#gpages kbd.big{font-size:26px;padding:8px 14px;min-width:52px;text-align:center;}
+.ms{display:inline-block;width:30px;height:40px;vertical-align:-10px;margin:0 4px;background:no-repeat center/contain;}
+.ms.l{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 40'%3E%3Crect x='2' y='2' width='26' height='36' rx='13' fill='%23fff' stroke='%23241e12' stroke-width='2.5'/%3E%3Cpath d='M15 2v14H2.5A13 13 0 0 1 15 2z' fill='%23ff9a3a' stroke='%23241e12' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M2.5 16h25' stroke='%23241e12' stroke-width='2.5'/%3E%3C/svg%3E");}
+.ms.r{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 40'%3E%3Crect x='2' y='2' width='26' height='36' rx='13' fill='%23fff' stroke='%23241e12' stroke-width='2.5'/%3E%3Cpath d='M15 2v14h12.5A13 13 0 0 0 15 2z' fill='%234a8ae8' stroke='%23241e12' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M2.5 16h25' stroke='%23241e12' stroke-width='2.5'/%3E%3C/svg%3E");}
+.rg{display:flex;align-items:center;gap:8px;flex:none;}
 .rg .g{display:grid;gap:3px;background:#5a5040;padding:4px;border-radius:8px;}
-.rg .g div{width:40px;height:40px;background:#8a7e68;border-radius:4px;display:flex;align-items:center;justify-content:center;}
-.rg .g canvas{width:32px;height:32px;image-rendering:pixelated;}
-.rg .ar{font-size:26px;color:#8a7e68;font-weight:800;}
-.rg .o{width:48px;height:48px;background:#fff4d6;border:3px solid #f6c45a;border-radius:8px;display:flex;align-items:center;justify-content:center;}
-.lead{font-size:17px!important;margin-bottom:14px!important;}
-.gt{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden;font-size:17px;margin-bottom:14px;}
-.gt th{background:#2a2418;color:#f6c45a;text-align:left;padding:10px 16px;font-size:15px;}
-.gt td{padding:10px 16px;border-top:1px solid #efe8da;}
-.glist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
-.glist li{background:#fff;border-radius:10px;padding:11px 16px;font-size:16px;line-height:1.55;box-shadow:0 2px 0 #e4dccb;}
-.glist li b{color:#8a4a12;margin-right:8px;}
+.rg .g div{width:36px;height:36px;background:#8a7e68;border-radius:4px;display:flex;align-items:center;justify-content:center;}
+.rg .g canvas{width:30px;height:30px;image-rendering:pixelated;}
+.rg .ar{font-size:26px;color:#8a7e68;font-weight:900;}
+.rg .o{width:46px;height:46px;background:#fff1c9;border:3px solid #f6c45a;border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.nine{display:grid;grid-template-columns:repeat(3,18px);gap:3px;background:#5a5040;padding:4px;border-radius:6px;}
+.nine i{width:18px;height:18px;background:#8a7e68;border-radius:3px;}
+.arrowpic{display:flex;align-items:center;gap:8px;font-size:28px;color:#8a7e68;font-weight:900;}
+.arrowpic i{width:40px;height:40px;border:3px solid #f6c45a;background:#fff1c9;border-radius:8px;}
+.pets{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.pet{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:12px 20px;box-shadow:0 3px 0 #e6dcc6;}
+.pet b{font-size:24px;min-width:92px;}
+.pet span{display:flex;gap:6px;}
+.pet .ic{width:44px;height:44px;}
+.hh{color:#ff4a7a;font-size:24px;letter-spacing:2px;margin-left:auto;}
+.hh.big{font-size:40px;}
+.cap{margin:12px 0 14px!important;text-align:center;font-size:22px!important;}
+.ms{width:34px;height:46px;vertical-align:-13px;}
+.steps li{padding:10px 20px;}
+#gpages small{font-size:17px;color:#7a6e58;}
+.mlegend{margin-top:auto;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;}
+.mlegend p{margin:4px 0;color:#f1ead9;font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;}
+.mlegend .ms{background-color:transparent;}
+#gtabs #gclose{margin-top:10px;}
+#gpages{position:relative;}
+#morehint{position:sticky;top:calc(100% - 44px);float:right;margin-right:-10px;background:#2a2418;color:#f6c45a;font-weight:800;font-size:17px;padding:8px 16px;border-radius:20px;z-index:2;pointer-events:none;display:none;}
+#morehint{float:none;width:max-content;margin:0 auto -38px;box-shadow:0 4px 12px rgba(0,0,0,.3);}
 </style>
 <script type="text/plain" id="three-src">/**
  * @license
@@ -53256,97 +53273,87 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
 <div id="guide"><div id="gbox">
   <div id="gtabs">
     <h2>설명서</h2>
-    <button data-p="0" class="on">세계와 모드</button>
-    <button data-p="1">처음 시작하기</button>
-    <button data-p="2">제작대 사용법</button>
+    <button data-p="0" class="on">어떤 세계?</button>
+    <button data-p="1">처음 해 보기</button>
+    <button data-p="2">제작대</button>
     <button data-p="3">동물 친구</button>
-    <button data-p="4">도깨비와 위험</button>
-    <button data-p="5">그 밖에</button>
+    <button data-p="4">조심해요</button>
+    <button data-p="5">더 해 보기</button>
+    <div class="mlegend"><p><span class="ms l"></span>왼쪽 클릭</p><p><span class="ms r"></span>오른쪽 클릭</p></div>
     <button id="gclose">닫기</button>
   </div>
-  <div id="gpages">
+  <div id="gpages"><div id="morehint">아래로 내려 보세요 ▼</div>
   <section>
     <h3>어떤 세계에서 놀까요?</h3>
     <div class="gcards">
-      <div class="gc"><canvas class="ic" data-k="B.PLANKS"></canvas><b>자유 모드</b><p>E로 가방을 열면 맨 위에 <em>모든 블록과 아이템</em>이 있어요. 골라서 마음껏 쓰고, 써도 줄지 않아요.</p><p class="tip">집 짓기, 마을 만들기에 좋아요.</p></div>
-      <div class="gc"><canvas class="ic" data-k="I.CLUB"></canvas><b>모험 모드</b><p>빈 가방으로 시작해요. 블록을 부숴서 모으고, 모은 재료로 도구와 블록을 만들어요.</p><p class="tip">하트가 줄면 쓰러질 수 있어요.</p></div>
-      <div class="gc"><canvas class="ic" data-k="B.GRASS"></canvas><b>평지 세계</b><p>끝없이 평평한 땅이에요. 꽃·당근·밀과 동물이 있고, 땅 밑에는 돌과 광석이 있어요.</p><p class="tip">나무가 없어요. 모험 모드라면 판자를 만들 수 없으니 짓기는 자유 모드로 해요.</p></div>
-      <div class="gc"><canvas class="ic" data-k="B.LOG"></canvas><b>자연 세계</b><p>산, 바다, 숲, 동굴이 있어요. 동굴 속에는 광석과 용암이 숨어 있어요.</p><p class="tip">모험 모드로 탐험하기 좋아요.</p></div>
+      <div class="gc "><canvas class="ic" data-k="B.PLANKS"></canvas><div><b>자유 모드</b><p>블록이 다 있어요.</p><p>마음껏 지어요!</p></div></div>
+      <div class="gc "><canvas class="ic" data-k="I.CLUB"></canvas><div><b>모험 모드</b><p>가방이 비어 있어요.</p><p>캐서 모으고 만들어요.</p></div></div>
+      <div class="gc "><canvas class="ic" data-k="B.GRASS"></canvas><div><b>평지 세계</b><p>땅이 평평해요.</p><p>집 짓기 좋아요.</p></div></div>
+      <div class="gc "><canvas class="ic" data-k="B.LOG"></canvas><div><b>자연 세계</b><p>산, 바다, 숲, 동굴!</p><p>탐험하기 좋아요.</p></div></div>
     </div>
-    <div class="gnote"><b>세계 바꾸는 법</b> 시작 화면 맨 아래 <em>새 세계 만들기</em>에서 모드 버튼을 눌러 자유·모험을 고른 뒤, <em>자연 세계</em>나 <em>평지 세계</em>를 눌러요. 지금 세계는 지워져요.</div>
+    <div class="gnote">집을 짓고 싶으면 <em>자유 모드 + 평지 세계</em>가 좋아요.<br>평지 세계에는 나무가 없어요.</div>
+    <div class="gnote">세계를 바꾸려면 시작 화면 맨 아래 <em>새 세계 만들기</em>를 눌러요.<br><strong>지금 세계는 사라져요!</strong></div>
   </section>
   <section>
-    <h3>모험 모드, 이 순서로 해 보세요</h3>
+    <h3>모험 모드, 이렇게 해 봐요</h3>
     <ol class="steps">
-      <li><canvas class="ic" data-k="B.LOG"></canvas><div><b>나무 캐기</b>나무 줄기를 보고 왼쪽 클릭을 꾹 눌러요. 떨어진 원목에 다가가면 저절로 주워져요.</div></li>
-      <li><canvas class="ic" data-k="B.PLANKS"></canvas><div><b>판자 만들기</b>E로 가방을 열고 만드는 칸에 원목 1개를 놓으면 판자 4개가 나와요.</div></li>
-      <li><canvas class="ic" data-k="B.TABLE"></canvas><div><b>제작대 만들기</b>판자 4개를 2×2로 놓아요. 더 큰 물건은 제작대에서 만들어요. (<em>제작대 사용법</em>을 보세요)</div></li>
-      <li><canvas class="ic" data-k="I.STICK"></canvas><div><b>막대기 만들기</b>판자 2개를 위아래로 놓으면 막대기 4개.</div></li>
-      <li><canvas class="ic" data-k="B.TORCH"></canvas><div><b>횃불 만들기</b>석탄 1개 위, 막대기 1개 아래. 석탄은 돌 속의 검은 점 블록을 캐면 나와요.</div></li>
-      <li><canvas class="ic" data-k="B.COBBLE"></canvas><div><b>밤이 오기 전에 집 짓기</b>해가 지면 도깨비가 나와요. 벽과 지붕을 막고 횃불을 켜 두세요.</div></li>
+      <li><span class="n">1</span><div class="sb"><b>나무를 캐요</b><p>나무를 보고 <span class="ms l"></span> 꾹!</p></div><canvas class="ic" data-k="B.LOG"></canvas></li>
+      <li><span class="n">2</span><div class="sb"><b>판자를 만들어요</b><p><kbd>E</kbd> 가방을 열고 원목을 넣어요.</p></div><div class="rg" data-pat="L" data-key="L:B.LOG" data-out="B.PLANKS"></div></li>
+      <li><span class="n">3</span><div class="sb"><b>제작대를 만들어요</b><p>판자 4개를 네모로!</p></div><div class="rg" data-pat="PP,PP" data-key="P:B.PLANKS" data-out="B.TABLE"></div></li>
+      <li><span class="n">4</span><div class="sb"><b>막대기를 만들어요</b><p>판자 2개를 위아래로!</p></div><div class="rg" data-pat="P,P" data-key="P:B.PLANKS" data-out="I.STICK"></div></li>
+      <li><span class="n">5</span><div class="sb"><b>횃불을 만들어요</b><p>석탄 위, 막대기 아래!</p></div><div class="rg" data-pat="C,S" data-key="C:I.COAL;S:I.STICK" data-out="B.TORCH"></div></li>
+      <li><span class="n">6</span><div class="sb"><b>집에 숨어요</b><p>밤에는 도깨비가 와요.</p></div><canvas class="ic" data-k="B.COBBLE"></canvas></li>
     </ol>
   </section>
   <section>
-    <h3>제작대 사용법</h3>
-    <div class="grow">
-      <div class="rg" data-pat="PP,PP" data-key="P:B.PLANKS" data-out="B.TABLE"></div>
-      <div><b>1 · 만들기</b><p>E로 가방을 열고, 만드는 칸(2×2)에 판자 4개를 채워요. 화살표 오른쪽에 제작대가 나오면 눌러서 가져가요.</p></div>
-    </div>
+    <h3>제작대 쓰는 법</h3>
     <ol class="steps">
-      <li><span class="n">2</span><div><b>놓기</b>제작대를 손에 들고 땅을 보며 오른쪽 클릭해요.</div></li>
-      <li><span class="n">3</span><div><b>열기</b>놓은 제작대를 보고 오른쪽 클릭하면 <em>3×3 만드는 칸</em>이 열려요. (제작대 옆에 블록을 놓고 싶으면 Shift를 누른 채 오른쪽 클릭)</div></li>
-      <li><span class="n">4</span><div><b>재료 놓기</b>가방 칸의 아이템을 왼쪽 클릭으로 집고, 만드는 칸을 눌러 내려놓아요. 오른쪽 클릭하면 1개씩 놓여요. 들고 있는 칸을 오른쪽 클릭하면 반만 집어요.</div></li>
-      <li><span class="n">5</span><div><b>더 쉬운 방법</b>오른쪽 <em>만드는 법</em> 목록에서 만들고 싶은 것을 누르면 재료가 저절로 놓여요. 재료가 있으면 밝게, 모자라면 흐리게 보여요.</div></li>
-      <li><span class="n">6</span><div><b>가져가기</b>화살표 오른쪽 칸을 눌러 가져가요. Shift를 누른 채 누르면 재료가 있는 만큼 한꺼번에 만들어요.</div></li>
-      <li><span class="n">7</span><div><b>닫기</b>E나 Esc. 만드는 칸에 남은 재료는 가방으로 돌아와요.</div></li>
+      <li><span class="n">1</span><div class="sb"><b>만들어요</b><p>판자 4개를 네모로 놓아요.</p></div><div class="rg" data-pat="PP,PP" data-key="P:B.PLANKS" data-out="B.TABLE"></div></li>
+      <li><span class="n">2</span><div class="sb"><b>놓아요</b><p>제작대를 들고 땅에 <span class="ms r"></span></p></div><canvas class="ic" data-k="B.TABLE"></canvas></li>
+      <li><span class="n">3</span><div class="sb"><b>열어요</b><p>제작대에 <span class="ms r"></span> 하면<br>큰 칸 9개가 열려요.</p></div><div class="nine"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
+      <li><span class="n">4</span><div class="sb"><b>골라요</b><p>오른쪽 <em>만드는 법</em>에서<br>만들 것을 눌러요. 재료가 쏙!<br><small>밝은 것만 만들 수 있어요.</small></p></div></li>
+      <li><span class="n">5</span><div class="sb"><b>가져가요</b><p>화살표 옆 칸을 눌러요.<br>다 하면 <kbd>E</kbd> 로 닫아요.</p></div><span class="arrowpic">→<i></i></span></li>
+      
     </ol>
-    <div class="grow">
-      <div class="rg" data-pat="I I, I " data-key="I:I.IRON" data-out="I.BUCKET"></div>
-      <div><b>예: 양동이</b><p>제작대의 3×3 칸 위쪽에 철 조각 3개를 V자로 놓아요. 모양이 맞아야 만들어져요.</p></div>
+    
+    <div class="gnote ex"><div class="rg" data-pat="I I, I " data-key="I:I.IRON" data-out="I.BUCKET"></div><div><b>양동이</b>철 3개를 V 모양으로!<br>제작대에서만 만들어요.</div></div>
+  </section>
+  <section>
+    <h3>동물과 친구가 돼요</h3>
+    <div class="pets">
+      <div class="pet"><b>양</b><span><canvas class="ic" data-k="I.WHEAT"></canvas><canvas class="ic" data-k="I.APPLE"></canvas></span><span class="hh">♥♥♥</span></div>
+      <div class="pet"><b>돼지</b><span><canvas class="ic" data-k="I.CARROT"></canvas><canvas class="ic" data-k="I.APPLE"></canvas></span><span class="hh">♥♥♥</span></div>
+      <div class="pet"><b>닭 · 오리</b><span><canvas class="ic" data-k="I.WHEAT"></canvas></span><span class="hh">♥♥</span></div>
+      <div class="pet"><b>토끼</b><span><canvas class="ic" data-k="I.CARROT"></canvas><canvas class="ic" data-k="B.ROSE"></canvas><canvas class="ic" data-k="B.DANDELION"></canvas></span><span class="hh">♥♥♥♥</span></div>
     </div>
-    <div class="gnote"><b>제작대가 꼭 필요한 것</b> 목록에 <em>· 제작대</em>라고 쓰인 것들이에요.
-      <span class="chips"><span><canvas class="ic s" data-k="I.FRAME"></canvas>액자</span><span><canvas class="ic s" data-k="I.BUCKET"></canvas>양동이</span><span><canvas class="ic s" data-k="B.BOOKSHELF"></canvas>책장</span><span><canvas class="ic s" data-k="B.GOLD_BLOCK"></canvas>금속·보석 블록</span></span></div>
+    <p class="cap">좋아하는 먹이를 <span class="hh">♥</span> 수만큼 주면 친구가 돼요!</p>
+    <ol class="steps">
+      <li><span class="n">1</span><div class="sb"><b>먹이 주기</b><p>먹이를 들고 동물에게 <span class="ms r"></span></p></div></li>
+      <li><span class="n">2</span><div class="sb"><b>앉아 · 따라와</b><p>빈손으로 친구에게 <span class="ms r"></span></p></div></li>
+      <li><span class="n">3</span><div class="sb"><b>쓰다듬기</b><p>친구에게 <span class="ms l"></span></p></div><span class="hh big">♥</span></li>
+    </ol>
   </section>
   <section>
-    <h3>동물과 친구가 되어요</h3>
-    <p class="lead">좋아하는 먹이를 들고 다가가면 동물이 따라와요. 오른쪽 클릭으로 먹이를 몇 번 주면 하트가 뿅! 머리에 리본을 단 친구가 돼요.</p>
-    <table class="gt">
-      <tr><th>동물</th><th>좋아하는 먹이</th><th>친구까지</th></tr>
-      <tr><td>양</td><td><canvas class="ic s" data-k="I.WHEAT"></canvas>밀 <canvas class="ic s" data-k="I.APPLE"></canvas>사과</td><td>3번</td></tr>
-      <tr><td>돼지</td><td><canvas class="ic s" data-k="I.CARROT"></canvas>당근 <canvas class="ic s" data-k="I.APPLE"></canvas>사과</td><td>3번</td></tr>
-      <tr><td>닭 · 오리</td><td><canvas class="ic s" data-k="I.WHEAT"></canvas>밀</td><td>2번</td></tr>
-      <tr><td>토끼</td><td><canvas class="ic s" data-k="I.CARROT"></canvas>당근 <canvas class="ic s" data-k="B.ROSE"></canvas><canvas class="ic s" data-k="B.DANDELION"></canvas>꽃</td><td>4번</td></tr>
-    </table>
-    <ul class="glist">
-      <li><b>먹이 구하기</b> 당근 풀·밀 풀을 부수면 나와요. 키 큰 풀에서도 가끔 밀이, 나뭇잎에서는 가끔 사과가 나와요.</li>
-      <li><b>앉아 · 따라와</b> 빈손으로 친구를 오른쪽 클릭하면 앉아서 기다리고, 한 번 더 누르면 다시 따라와요.</li>
-      <li><b>쓰다듬기</b> 친구를 왼쪽 클릭하면 하트가 나와요. 동물은 때려도 다치지 않아요.</li>
-    </ul>
+    <h3>조심해요!</h3>
+    <div class="gcards">
+      <div class="gc "><canvas class="ic" data-k="I.CLUB"></canvas><div><b>도깨비</b><p>밤과 동굴에 나와요.</p><p>집에 숨어요.</p></div></div>
+      <div class="gc "><canvas class="ic" data-k="I.WISP"></canvas><div><b>도깨비불</b><p>파란 불이 날아와요.</p><p>닿으면 뜨거워요.</p></div></div>
+      <div class="gc "><canvas class="ic" data-k="B.LAVA"></canvas><div><b>용암</b><p>주황색 물이에요.</p><p>들어가면 아파요.</p></div></div>
+      <div class="gc "><canvas class="ic" data-k="B.WATER"></canvas><div><b>물속</b><p>숨이 차요.</p><p>얼른 나와요.</p></div></div>
+      <div class="gc "><canvas class="ic" data-k="I.APPLE"></canvas><div><b>하트가 줄면</b><p>사과, 당근, 빵을 먹어요.</p><p>들고 <span class="ms r"></span></p></div></div>
+      <div class="gc "><canvas class="ic" data-k="B.GOLD_BLOCK"></canvas><div><b>밤이 무서우면</b><p>시작 화면에서</p><p><em>항상 낮</em>을 켜요.</p></div></div>
+    </div>
   </section>
   <section>
-    <h3>조심해야 할 것</h3>
-    <ul class="glist">
-      <li><b>도깨비</b> 밤이나 어두운 동굴에서 나와 쫓아와요. 잡으면 <canvas class="ic s" data-k="I.CLUB"></canvas>도깨비 방망이를 떨어뜨려요. 아침 햇빛을 받으면 불타다가 쓰러져요.</li>
-      <li><b>도깨비불</b> 밤에 날아다니는 파란 불이에요. 닿으면 몸에 불이 붙어요. 물에 들어가면 꺼져요.</li>
-      <li><b>용암</b> 동굴 바닥의 주황색 웅덩이. 빠지면 하트가 빨리 줄어요.</li>
-      <li><b>물속</b> 하트 위에 숨 방울이 줄어들어요. 다 떨어지기 전에 물 밖으로 나와요.</li>
-      <li><b>높은 곳</b> 높이서 떨어지면 하트가 줄어요.</li>
-      <li><b>하트 채우기</b> 사과·당근·빵을 들고 오른쪽 클릭해서 먹어요.</li>
-      <li><b>쓰러지면</b> 처음 시작한 곳에서 다시 일어나요.</li>
-      <li><b>무서우면</b> 시작 화면에서 <em>항상 낮</em>을 켜면 밤이 오지 않아요.</li>
-    </ul>
-  </section>
-  <section>
-    <h3>그 밖에 할 수 있는 것</h3>
-    <ul class="glist">
-      <li><canvas class="ic s" data-k="I.FRAME"></canvas><b>액자</b> 벽에 걸고 전리품을 든 채 오른쪽 클릭하면 전시돼요. 다시 오른쪽 클릭하면 돌아가요.</li>
-      <li><canvas class="ic s" data-k="I.BUCKET"></canvas><b>양동이</b> 물이나 용암을 떠서 다른 곳에 부어요. 용암에 물을 부으면 흑요석이 돼요.</li>
-      <li><canvas class="ic s" data-k="I.BREAD"></canvas><b>빵</b> 밀 3개를 가로로 놓아요.</li>
-      <li><b>날씨</b> R을 누르면 맑음 → 비 → 눈 → 천둥번개로 바뀌어요.</li>
-      <li><b>시점</b> F5를 누르면 내 캐릭터를 뒤나 앞에서 볼 수 있어요.</li>
-      <li><b>캐릭터</b> 시작 화면 <em>캐릭터</em> 버튼에서 10명 중에 골라요.</li>
-      <li><b>저장</b> 지은 것, 가방, 친구 동물은 저절로 저장돼요.</li>
-    </ul>
+    <h3>더 해 봐요</h3>
+    <div class="gcards">
+      <div class="gc "><canvas class="ic" data-k="I.FRAME"></canvas><div><b>액자</b><p>벽에 걸어요.</p><p>보물을 넣어 자랑해요.</p></div></div>
+      <div class="gc "><canvas class="ic" data-k="I.BUCKET"></canvas><div><b>양동이</b><p>물을 떠서</p><p>다른 곳에 부어요.</p></div></div>
+      <div class="gc "><canvas class="ic" data-k="I.BREAD"></canvas><div><b>빵</b><p>밀 3개를 옆으로 놓아요.</p><p>먹으면 하트가 차요.</p></div></div>
+      <div class="gc "><kbd class="big">R</kbd><div><b>날씨</b><p>비, 눈, 천둥이 와요.</p></div></div>
+      <div class="gc "><kbd class="big">F5</kbd><div><b>내 모습 보기</b><p>뒤에서, 앞에서 봐요.</p></div></div>
+      <div class="gc "><canvas class="ic" data-k="B.WOOL"></canvas><div><b>캐릭터</b><p>시작 화면에서</p><p>10명 중에 골라요.</p></div></div>
+    </div>
   </section>
   </div>
 </div></div>
@@ -54535,9 +54542,12 @@ function drawGuide(){
   guideEl.querySelectorAll('canvas.ic').forEach(cv=>{cv.width=cv.height=32;drawIconTo(cv,icId(cv.dataset.k));});
 }
 const gTabs=[...guideEl.querySelectorAll('#gtabs button[data-p]')],gPages=[...guideEl.querySelectorAll('#gpages section')];
-function showPage(i){gTabs.forEach((b,k)=>b.classList.toggle('on',k===i));gPages.forEach((p,k)=>p.classList.toggle('on',k===i));document.getElementById('gpages').scrollTop=0;}
+const gpEl=document.getElementById('gpages'),moreEl=document.getElementById('morehint');
+const checkMore=()=>{moreEl.style.display=gpEl.scrollHeight-gpEl.clientHeight-gpEl.scrollTop>30?'block':'none';};
+gpEl.addEventListener('scroll',checkMore);
+function showPage(i){gTabs.forEach((b,k)=>b.classList.toggle('on',k===i));gPages.forEach((p,k)=>p.classList.toggle('on',k===i));gpEl.scrollTop=0;setTimeout(checkMore,0);}
 gTabs.forEach((b,i)=>b.onclick=()=>{showPage(i);clickSound();});
-function openGuide(){ensureAudio();guideEl.style.display='flex';if(!guideDrawn){guideDrawn=true;drawGuide();}}
+function openGuide(){ensureAudio();guideEl.style.display='flex';if(!guideDrawn){guideDrawn=true;drawGuide();}setTimeout(checkMore,0);}
 document.getElementById('guidebtn').onclick=openGuide;
 document.getElementById('gclose').onclick=()=>guideEl.style.display='none';
 showPage(0);

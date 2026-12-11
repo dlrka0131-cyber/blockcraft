@@ -1,0 +1,47 @@
+<canvas id="game"></canvas>
+<div id="water"></div>
+<div id="vignette"></div>
+<div id="burn"></div>
+<div id="flash"></div>
+<div id="cross"></div>
+<div id="info"></div>
+<div id="bname"></div>
+<div id="hotbar"></div>
+<div id="hearts"></div>
+<div id="bubbles"></div>
+<div id="hurt"></div>
+<div id="dead"><h2>쓰러졌어요!</h2><p id="deadmsg">도깨비를 조심하세요</p><button id="respawn">다시 시작</button></div>
+<div id="inv"><div id="invp">
+  <div>
+    <h3 id="invtitle">가방</h3>
+    <div id="craftrow"><div class="grid" id="craft"></div><div class="arrow">➜</div><div class="slot" id="result"></div></div>
+    <div id="palwrap"><div class="lbl">모든 블록과 아이템 (자유 모드)</div><div id="palette"></div></div>
+    <div class="lbl">가방</div>
+    <div class="grid" id="main" style="grid-template-columns:repeat(9,56px)"></div>
+    <div class="lbl">손에 드는 칸</div>
+    <div class="grid" id="hbar" style="grid-template-columns:repeat(9,56px)"></div>
+  </div>
+  <div id="recipes"></div>
+</div></div>
+<div id="cursor"><canvas width="64" height="64"></canvas><b></b></div>
+<div id="tip"></div>
+<div id="menu"><div id="panel">
+  <h1>블록크래프트</h1>
+  <div class="sub">끝없이 펼쳐진 네모난 세상</div>
+  <button id="play">클릭해서 시작</button>
+  <div class="keys">
+    <span><b>W A S D</b> 이동</span><span><b>스페이스</b> 점프 · 헤엄</span>
+    <span><b>W 두 번 · Ctrl</b> 달리기</span><span><b>스페이스 두 번</b> 날기 켜기/끄기</span>
+    <span><b>왼쪽 클릭</b> 부수기 · 공격</span><span><b>오른쪽 클릭</b> 놓기 · 쓰기 · 먹기</span>
+    <span><b>E</b> 가방 · 만들기</span><span><b>Q</b> 손에 든 것 버리기</span>
+    <span><b>1~9 · 휠</b> 고르기</span><span><b>R</b> 날씨 바꾸기</span>
+    <span><b>F5</b> 시점 바꾸기</span><span><b>T</b> 시간 빨리 감기</span>
+  </div>
+  <div class="opts">보이는 거리
+    <button data-rd="4">가깝게</button><button data-rd="6">보통</button><button data-rd="8">멀리</button><button data-rd="11">아주 멀리</button>
+  </div>
+  <div class="opts">새 세계 만들기
+    <button id="modebtn" class="mode">모험 모드</button><button id="newworld">자연 세계</button><button id="newflat">평지 세계</button>
+  </div>
+</div></div>
+<div id="loading">세계를 만드는 중…</div>

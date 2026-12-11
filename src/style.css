@@ -14,27 +14,27 @@ canvas#game{display:block;width:100%;height:100%;}
 .slot span{position:absolute;left:4px;top:1px;font-size:11px;color:rgba(255,255,255,.7);}
 #bname{position:fixed;left:50%;bottom:122px;transform:translateX(-50%);color:#fff;font-size:17px;text-shadow:0 1px 4px rgba(0,0,0,.7);opacity:0;transition:opacity .4s;pointer-events:none;}
 #info{position:fixed;left:12px;top:10px;color:rgba(255,255,255,.85);font-size:12px;text-shadow:0 1px 2px #000;line-height:1.5;pointer-events:none;}
-#menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,10,25,.45);backdrop-filter:blur(3px);}
+#menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,10,25,.62);backdrop-filter:blur(6px);}
 #panel{text-align:center;color:#fff;}
 #panel h1{font-family:'OnePop',sans-serif;font-size:84px;margin:0;letter-spacing:2px;background:linear-gradient(#fff 30%,#bfe3ff);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(0,30,80,.55));}
-#panel .sub{font-size:17px;opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.6);margin:6px 0 28px;}
+#panel .sub{font-size:19px;font-weight:600;opacity:1;text-shadow:0 1px 6px rgba(0,0,0,.6);margin:6px 0 28px;}
 #play{font-family:'OnePop',sans-serif;font-size:26px;padding:14px 46px;border-radius:14px;border:none;cursor:pointer;background:linear-gradient(#7fd36b,#4a9c3c);color:#fff;box-shadow:0 6px 0 #2f6d25,0 10px 24px rgba(0,0,0,.35);}
 #play:hover{filter:brightness(1.08);}
 #play:active{transform:translateY(3px);box-shadow:0 3px 0 #2f6d25;}
-.keys{margin:26px auto 0;display:flex;gap:14px;text-align:left;width:max-content;}
-.keys .kg{background:rgba(12,18,32,.82);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 18px 10px;box-shadow:0 8px 24px rgba(0,0,0,.3);}
-.keys h4{margin:0 0 10px;font-size:13px;font-weight:700;color:#9fd0ff;letter-spacing:1px;}
-.keys p{margin:0 0 9px;display:flex;align-items:center;gap:10px;font-size:15px;color:#f4f6fa;white-space:nowrap;}
-.keys .k{display:inline-flex;align-items:center;gap:3px;min-width:112px;}
-.keys .kg:nth-child(2) .k{min-width:96px;}
-.keys .kg:nth-child(3) .k{min-width:30px;}
-.keys kbd{font-family:inherit;font-size:13px;font-weight:800;color:#1c2333;background:linear-gradient(#fff,#dfe5ee);border-radius:6px;padding:3px 0;min-width:24px;text-align:center;box-shadow:0 2px 0 #8d99ad;display:inline-block;}
-.keys kbd.w{padding:3px 10px;}
-.keys kbd.m{padding:3px 9px;background:linear-gradient(#ffe9a6,#f3cf6a);box-shadow:0 2px 0 #b08c2e;}
-.keys i{font-style:normal;font-size:12px;color:#ffd77a;font-weight:700;margin-left:3px;}
-.keys small{font-size:12px;color:#aab4c4;}
-.opts{margin-top:18px;font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,.6);display:flex;gap:8px;justify-content:center;align-items:center;}
-.opts button{background:rgba(12,18,32,.7);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px;}
+.keys{margin:24px auto 0;display:flex;gap:16px;text-align:left;width:max-content;}
+.keys .kg{background:#141b2b;border:2px solid #2c3a55;border-radius:16px;padding:16px 22px 8px;box-shadow:0 10px 28px rgba(0,0,0,.45);}
+.keys h4{margin:0 0 14px;font-size:16px;font-weight:800;color:#8fd0ff;letter-spacing:.5px;padding-bottom:8px;border-bottom:1px solid #2c3a55;}
+.keys p{margin:0 0 12px;display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600;color:#ffffff;white-space:nowrap;}
+.keys .k{display:inline-flex;align-items:center;gap:4px;min-width:132px;}
+.keys .kg:nth-child(2) .k{min-width:116px;}
+.keys .kg:nth-child(3) .k{min-width:38px;}
+.keys kbd{font-family:inherit;font-size:16px;font-weight:800;color:#141b2b;background:linear-gradient(#ffffff,#e4e9f1);border-radius:7px;padding:4px 0;min-width:30px;text-align:center;box-shadow:0 3px 0 #7f8ba0;display:inline-block;line-height:1.2;}
+.keys kbd.w{padding:4px 12px;}
+.keys kbd.m{padding:4px 11px;background:linear-gradient(#ffe9a6,#f3cf6a);box-shadow:0 3px 0 #a8842a;}
+.keys i{font-style:normal;font-size:15px;color:#ffd35a;font-weight:800;margin-left:4px;}
+.keys small{font-size:14px;color:#b9c4d6;font-weight:500;}
+.opts{margin-top:18px;font-size:17px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6);display:flex;gap:8px;justify-content:center;align-items:center;}
+.opts button{background:#141b2b;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 16px;cursor:pointer;font-size:16px;font-weight:700;}
 .opts button.on{background:#fff;color:#123;}
 #hearts{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);display:flex;gap:2px;pointer-events:none;}
 .heart{width:22px;height:20px;image-rendering:pixelated;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5));}
@@ -75,7 +75,7 @@ canvas#game{display:block;width:100%;height:100%;}
 #tip{position:fixed;pointer-events:none;background:rgba(10,10,20,.92);color:#fff;font-size:13px;padding:4px 8px;border-radius:6px;display:none;z-index:21;}
 .opts button.mode{min-width:96px;}
 
-.opts button.charbtn{padding:8px 18px;font-size:14px;background:rgba(255,214,120,.18);border-color:rgba(255,214,120,.6);}
+.opts button.charbtn{padding:10px 24px;font-size:18px;background:rgba(255,214,120,.18);border-color:rgba(255,214,120,.6);}
 #charpick{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,14,24,.72);z-index:60;}
 #cpbox{background:#222a38;border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:20px 24px;text-align:center;color:#fff;max-height:96vh;overflow:auto;}
 #cpbox h2{font-family:'OnePop',sans-serif;font-weight:400;margin:0 0 14px;font-size:26px;}
@@ -87,3 +87,5 @@ canvas#game{display:block;width:100%;height:100%;}
 #cgrid .card b{font-size:16px;margin-top:2px;}
 #cgrid .card small{font-size:12px;opacity:.85;}
 #cpclose{margin-top:14px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:7px 22px;cursor:pointer;font-size:14px;}
+@media (max-height:780px){#panel{transform:scale(.86);}}
+@media (max-height:680px){#panel{transform:scale(.76);}}

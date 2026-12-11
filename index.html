@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:'OnePop';src:url('onepop.woff2') format('woff2');}
+@font-face{font-family:'Maple';src:url('maple.woff') format('woff');}
 html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;user-select:none;}
 canvas#game{display:block;width:100%;height:100%;}
 #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.38) 100%);}
@@ -23,7 +24,10 @@ canvas#game{display:block;width:100%;height:100%;}
 #info{position:fixed;left:12px;top:10px;color:rgba(255,255,255,.85);font-size:12px;text-shadow:0 1px 2px #000;line-height:1.5;pointer-events:none;}
 #menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,10,25,.62);backdrop-filter:blur(6px);}
 #panel{text-align:center;color:#fff;}
-#panel h1{font-family:'OnePop',sans-serif;font-size:84px;margin:0;letter-spacing:2px;background:linear-gradient(#fff 30%,#bfe3ff);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(0,30,80,.55));}
+#panel h1{font-family:'Maple','OnePop',sans-serif;font-size:96px;margin:0;letter-spacing:1px;line-height:1.15;white-space:nowrap;}
+#panel h1 span{display:inline-block;color:transparent;background:repeating-linear-gradient(0deg,rgba(80,40,10,.22) 0 2px,transparent 2px 13px),linear-gradient(#ffe08a 0,#f6b84a 48%,#d9892e 52%,#b86a22 100%);-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 3px 0 #7a3f12) drop-shadow(0 3px 0 #7a3f12) drop-shadow(0 3px 0 #5a2d0c) drop-shadow(0 10px 14px rgba(0,0,0,.5));}
+#panel h1 span:nth-child(odd){translate:0 -3px;}
 #panel .sub{font-size:19px;font-weight:600;opacity:1;text-shadow:0 1px 6px rgba(0,0,0,.6);margin:6px 0 28px;}
 #play{font-family:'OnePop',sans-serif;font-size:26px;padding:14px 46px;border-radius:14px;border:none;cursor:pointer;background:linear-gradient(#7fd36b,#4a9c3c);color:#fff;box-shadow:0 6px 0 #2f6d25,0 10px 24px rgba(0,0,0,.35);}
 #play:hover{filter:brightness(1.08);}
@@ -53173,7 +53177,7 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
 <div id="cursor"><canvas width="64" height="64"></canvas><b></b></div>
 <div id="tip"></div>
 <div id="menu"><div id="panel">
-  <h1>블록크래프트</h1>
+  <h1><span>블</span><span>록</span><span>크</span><span>래</span><span>프</span><span>트</span></h1>
   <div class="sub">끝없이 펼쳐진 네모난 세상</div>
   <button id="play">클릭해서 시작</button>
   <div class="keys">

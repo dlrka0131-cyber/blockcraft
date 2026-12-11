@@ -432,8 +432,8 @@ function updateSky(){
   const up=el>-0.05;
   const lightDir=up?sunDir:sunDir.clone().negate();
   sun.color.copy(up?tmpA.copy(sunSet).lerp(sunDay,smooth(0.0,0.35,el)):moonCol);
-  sun.intensity=(up?2.9*smooth(-0.05,0.18,el):0.9*smooth(-0.05,0.25,-el))*(1-wet*0.75);
-  hemi.intensity=(0.55+0.5*dayF)*(1-wet*0.25)+flash*1.5;hemi.color.copy(skyUni.top.value).lerp(new THREE.Color(1,1,1),0.55);
+  sun.intensity=(up?2.3*smooth(-0.05,0.18,el):0.9*smooth(-0.05,0.25,-el))*(1-wet*0.75);
+  hemi.intensity=(0.55+1.45*dayF)*(1-wet*0.25)+flash*1.5;hemi.color.copy(skyUni.top.value).lerp(new THREE.Color(1,1,1),0.55);
   const center=new THREE.Vector3(Math.round(player.pos.x),Math.round(player.pos.y),Math.round(player.pos.z));
   sun.position.copy(center).addScaledVector(lightDir,160);sun.target.position.copy(center);
   cloudUni.color.value.setRGB(0.1,0.12,0.18).lerp(new THREE.Color(1,1,1),dayF).lerp(new THREE.Color(1,0.78,0.62),setF*0.4*dayF*(1-wet)).lerp(new THREE.Color(0.5,0.53,0.58).multiplyScalar(0.2+0.8*dayF),wet);

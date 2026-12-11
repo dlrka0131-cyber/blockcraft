@@ -482,11 +482,25 @@ function physics(dt){
   else p.airPeak=Math.max(p.airPeak??p.pos.y,p.pos.y);
   if(p.pos.y<-20){p.pos.y=H;p.vel.set(0,0,0);}
 }
+// 화면이 끊기면 보이는 거리를 저절로 한 단계 줄임 (아주 멀리→멀리→보통→가깝게, 다시 늘리지는 않음)
+// 게임 중일 때만 3초마다 재고, 두 번 연속 30 fps 아래면 줄임. 시작 후 10초·줄인 뒤 5초는 쉬어요.
+let arT=0,arN=0,arLow=0,arWait=10;
+function autoRD(r){
+  if(!locked||invOpen||document.hidden||r>1){arT=0;arN=0;return;}
+  if(arWait>0){arWait-=r;return;}
+  arT+=r;arN++;if(arT<3)return;
+  const f=arN/arT;arT=0;arN=0;
+  if(f>=30){arLow=0;return;}
+  if(++arLow<2||RD<=4)return;
+  RD=[4,6,8].filter(v=>v<RD).pop()??4;arLow=0;arWait=5;
+  buildOffsets();applyRD();doSave();
+}
 let last=performance.now();
 function frame(now){
   requestAnimationFrame(frame);
-  let dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;
+  const rawDt=(now-last)/1000;let dt=Math.max(0,Math.min(0.05,rawDt));last=now;
   fpsN++;fpsT+=dt;if(fpsT>0.5){fps=Math.round(fpsN/fpsT);fpsN=0;fpsT=0;}
+  autoRD(rawDt);
   if(alwaysDay){if(Math.abs(dayTime-0.5)>0.004)dayTime=(dayTime+dt*0.12)%1;else dayTime=0.5;}
   else dayTime=(dayTime+dt*timeSpeed/DAY_LEN)%1;
   updateChunks();
@@ -540,6 +554,12 @@ if(!save?.spawn)spawnPt.copy(player.pos);
 for(let i=0;i<8;i++)trySpawn(ANIMALS[i%4],10,40,3);
 select(0);refreshInv();bnameEl.style.opacity=0;
 document.getElementById('loading').style.display='none';
-window.__game={ents,spawnMob,trySpawn,trySpawnCave,hurtPlayer,setView:v=>viewMode=v,player,getBlock,setBlock,chunks,camera,renderer,setTime:t=>dayTime=t,inv,addItem,dropItem,drops,frames,makeFrame,setWeather,openInv,closeInv,act,select,
+// 새로 만들기 직후: 시작 화면 건너뛰고 새 세계를 보여 준 뒤 클릭 한 번으로 시작
+{const cs=document.getElementById('clickstart');let quick=false;try{quick=sessionStorage.getItem('blockcraft-quick')==='1';sessionStorage.removeItem('blockcraft-quick');}catch(e){}
+ if(quick){menu.style.display='none';cs.classList.add('show');
+   cs.onclick=()=>{canvas.requestPointerLock();ensureAudio();};
+   document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement===canvas)cs.classList.remove('show');});
+   addEventListener('keydown',e=>{if(e.key==='Escape'&&cs.classList.contains('show')){cs.classList.remove('show');menu.style.display='flex';}});}}
+window.__game={get RD(){return RD;},ents,spawnMob,trySpawn,trySpawnCave,hurtPlayer,setView:v=>viewMode=v,player,getBlock,setBlock,chunks,camera,renderer,setTime:t=>dayTime=t,inv,addItem,dropItem,drops,frames,makeFrame,setWeather,openInv,closeInv,act,select,
   setTarget:t=>target=t,get target(){return target;},craft,RECIPES,autoFill,matchRecipe,get hp(){return hp;},B,I,skyAt,killMob,hitMob,updateDrops,breakAt,fq,get rainAmt(){return rainAmt;},lookDir,eyePos,buildChunk,getChunk,forceLock:v=>locked=v,removeMob,interactAnimal,makeFriend,get weather(){return weather;},get air(){return air;},get dead(){return dead;}};
 requestAnimationFrame(frame);

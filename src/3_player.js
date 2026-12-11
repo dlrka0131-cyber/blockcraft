@@ -195,13 +195,12 @@ document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockEl
 document.querySelectorAll('[data-rd]').forEach(b=>{b.onclick=()=>{RD=+b.dataset.rd;buildOffsets();applyRD();doSave();};});
 function applyRD(){document.querySelectorAll('[data-rd]').forEach(b=>b.classList.toggle('on',+b.dataset.rd===RD));cloudUni.fadeR.value=Math.max(220,RD*16*1.6);}
 applyRD();
-// 새 세계 고르기: 모드 카드(서바이벌/크리에이티브)·세계 카드(자연/평지)를 눌러 바꾸고, 새 세계 만들기로 적용
+// 새 세계 고르기: 모드 카드(모험/자유)·세계 카드(자연/평지)를 눌러 바꾸고, 새 세계 만들기로 적용
 let newCreative=CREATIVE,newFlat=FLAT;
 const modeBtn=document.getElementById('modebtn'),worldBtn=document.getElementById('worldbtn');
-const modeName=c=>c?'크리에이티브':'서바이벌',worldName=f=>f?'평지 세계':'자연 세계';
+const modeName=c=>c?'자유 모드':'모험 모드',worldName=f=>f?'평지 세계':'자연 세계';
 function showNew(){
   modeBtn.querySelector('b').textContent=modeName(newCreative);modeBtn.classList.toggle('on',newCreative);
-  drawIconTo(modeBtn.querySelector('canvas'),newCreative?B.PLANKS:I.CLUB);
   worldBtn.querySelector('b').textContent=worldName(newFlat);worldBtn.classList.toggle('on',newFlat);
 }
 showNew();
@@ -211,9 +210,9 @@ worldBtn.onclick=()=>{newFlat=!newFlat;showNew();};
 const woodAsk=document.getElementById('woodask');
 const closeAsk=()=>woodAsk.classList.remove('show');
 document.getElementById('newworld').onclick=()=>{
-  document.getElementById('woodmsg').innerHTML=`<em>${worldName(newFlat)}</em> · <em>${modeName(newCreative)}</em> 모드`;
+  document.getElementById('woodmsg').innerHTML=`<em>${worldName(newFlat)}</em> · <em>${modeName(newCreative)}</em>`;
   woodAsk.classList.add('show');};
-document.getElementById('woodyes').onclick=()=>{localStorage.setItem(SAVE_KEY,JSON.stringify({flat:newFlat,creative:newCreative,rd:RD}));noSave=true;location.reload();};
+document.getElementById('woodyes').onclick=()=>{localStorage.setItem(SAVE_KEY,JSON.stringify({flat:newFlat,creative:newCreative,rd:RD}));noSave=true;try{sessionStorage.setItem('blockcraft-quick','1');}catch(e){}location.reload();};
 document.getElementById('woodno').onclick=closeAsk;
 woodAsk.onclick=e=>{if(e.target===woodAsk)closeAsk();};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&woodAsk.classList.contains('show')){closeAsk();e.stopPropagation();}},true);

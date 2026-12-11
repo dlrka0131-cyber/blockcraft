@@ -444,12 +444,17 @@ function buildChar(c){
   return P;
 }
 const ME={bodyYaw:0};
+function drawFace(c){const g=document.getElementById('charface').getContext('2d');const R=(col,x,y,w,h)=>{g.fillStyle=col;g.fillRect(x,y,w,h);};
+  R(c.skin,0,0,8,8);R(c.hair,0,0,8,2);if(c.hs==='long'){R(c.hair,0,2,1,6);R(c.hair,7,2,1,6);R(c.hair,1,2,2,1);R(c.hair,5,2,2,1);}else{R(c.hair,0,2,1,2);R(c.hair,7,2,1,2);R(c.hair,5,2,2,1);}
+  R('#fff',1,4,2,1);R('#fff',5,4,2,1);R(c.eye,2,4,1,1);R(c.eye,5,4,1,1);R('#c98a68',3,5,2,1);R('#8a4a3a',3,6,2,1);R('#f0a0a0',1,5,1,1);R('#f0a0a0',6,5,1,1);
+  if(c.glasses){const G=c.glasses;R(G,1,3,2,1);R(G,5,3,2,1);R(G,0,4,1,1);R(G,3,4,2,1);R(G,7,4,1,1);R(G,1,5,2,1);R(G,5,5,2,1);}
+  if(c.hat==='cap'||c.hat==='wizard'||c.hat==='crown'||c.hat==='hood')R(c.hat==='hood'?c.top:c.hatC,0,0,8,1);if(c.hat==='straw')R('#e8c860',0,0,8,1);if(c.hat==='chef')R('#ffffff',0,0,8,1);}
 function useChar(i){
   charIdx=i;try{localStorage.setItem('blockcraft-char',i);}catch(e){}
   if(ME.root)scene.remove(ME.root);
   const P=buildChar(CHARS[i]);Object.assign(ME,P);ME.root.visible=false;scene.add(ME.root);
   sleeveMat.color.set(P.sleeve);armMat.color.set(CHARS[i].skin);
-  document.getElementById('charbtn').textContent='캐릭터: '+CHARS[i].name;
+  document.querySelector('#charbtn b').textContent=CHARS[i].name;drawFace(CHARS[i]);
   updateHand();
 }
 // 캐릭터 고르기 창

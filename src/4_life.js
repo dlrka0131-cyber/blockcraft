@@ -409,7 +409,7 @@ let dayTime=save?.time??0.3;const DAY_LEN=400;
 // 항상 낮: 켜면 아침이 빨리 와서 낮 12시에 멈춤 (세계가 바뀌어도 기억)
 let alwaysDay=localStorage.getItem('blockcraft-day')==='1';
 const dayBtn=document.getElementById('daybtn');
-const showDay=()=>{dayBtn.textContent='항상 낮: '+(alwaysDay?'켜짐':'꺼짐');dayBtn.classList.toggle('on',alwaysDay);};showDay();
+const showDay=()=>{dayBtn.querySelector('small').textContent=alwaysDay?'켜짐':'꺼짐';dayBtn.classList.toggle('on',alwaysDay);};showDay();
 dayBtn.onclick=()=>{alwaysDay=!alwaysDay;try{localStorage.setItem('blockcraft-day',alwaysDay?'1':'0');}catch(e){}showDay();};
 const C=(h)=>new THREE.Color(h);
 const dayTop=C('#3f7fe0'),dayHor=C('#a8cdf3'),nightTop=C('#0a1430'),nightHor=C('#1c2c52'),setHor=C('#f19a58'),setTop=C('#4a5f9e'),rainTop=C('#5d6676'),rainHor=C('#8a93a0');

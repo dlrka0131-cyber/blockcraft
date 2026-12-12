@@ -446,7 +446,7 @@ function updateSky(){
 // ================= 저장 =================
 function doSave(){if(noSave)return;const e={};for(const [k,m] of editsByChunk)e[k]=[...m];
   try{localStorage.setItem(SAVE_KEY,JSON.stringify({seed,flat:FLAT,creative:CREATIVE,rd:RD,time:dayTime,weather,hp,edits:e,
-    inv:inv.map(s=>s?[s.id,s.n]:null),frames:frames.map(f=>({x:f.x,y:f.y,z:f.z,n:f.n,item:f.item,rot:f.rot})),spawn:[spawnPt.x,spawnPt.y,spawnPt.z],pets:ents.filter(e=>e.friend&&!e.dying).map(e=>({t:e.type,x:+e.pos.x.toFixed(2),y:+e.pos.y.toFixed(2),z:+e.pos.z.toFixed(2),sit:!!e.sit,col:e.col})),
+    gotTable:true,inv:inv.map(s=>s?[s.id,s.n]:null),frames:frames.map(f=>({x:f.x,y:f.y,z:f.z,n:f.n,item:f.item,rot:f.rot})),spawn:[spawnPt.x,spawnPt.y,spawnPt.z],pets:ents.filter(e=>e.friend&&!e.dying).map(e=>({t:e.type,x:+e.pos.x.toFixed(2),y:+e.pos.y.toFixed(2),z:+e.pos.z.toFixed(2),sit:!!e.sit,col:e.col})),
     player:{x:player.pos.x,y:player.pos.y,z:player.pos.z,yaw:player.yaw,pitch:player.pitch}}));}catch(err){}}
 setInterval(doSave,10000);addEventListener('beforeunload',doSave);
 

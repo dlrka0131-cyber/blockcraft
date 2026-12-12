@@ -42,7 +42,7 @@
       <p><span class="k"><kbd>Q</kbd></span>손에 든 것 버리기</p>
     </div>
     <div class="kg"><h4>그 밖에</h4>
-      <p><span class="k"><kbd>E</kbd></span>가방 · 만들기</p>
+      <p><span class="k"><kbd>E</kbd></span>가방</p>
       <p><span class="k"><kbd>F5</kbd></span>시점 바꾸기</p>
       <p><span class="k"><kbd>R</kbd></span>날씨 바꾸기</p>
       <p><span class="k"><kbd>T</kbd></span>시간 빨리 감기</p>
@@ -68,7 +68,7 @@
     <h3>어떤 세계에서 놀까요?</h3>
     <div class="gcards">
       <div class="gc "><canvas class="ic" data-k="B.PLANKS"></canvas><div><b>자유 모드</b><p>블록이 다 있어요.</p><p>마음껏 지어요!</p></div></div>
-      <div class="gc "><canvas class="ic" data-k="I.CLUB"></canvas><div><b>모험 모드</b><p>가방이 비어 있어요.</p><p>캐서 모으고 만들어요.</p></div></div>
+      <div class="gc "><canvas class="ic" data-k="I.CLUB"></canvas><div><b>모험 모드</b><p>제작대 하나만 들고 시작!</p><p>캐서 모으고 만들어요.</p></div></div>
       <div class="gc "><canvas class="ic" data-k="B.GRASS"></canvas><div><b>평지 세계</b><p>땅이 평평해요.</p><p>집 짓기 좋아요.</p></div></div>
       <div class="gc "><canvas class="ic" data-k="B.LOG"></canvas><div><b>자연 세계</b><p>산, 바다, 숲, 동굴!</p><p>탐험하기 좋아요.</p></div></div>
     </div>
@@ -79,9 +79,9 @@
     <h3>모험 모드, 이렇게 해 봐요</h3>
     <ol class="steps">
       <li><span class="n">1</span><div class="sb"><b>나무를 캐요</b><p>나무를 보고 <span class="ms l"></span> 꾹!</p></div><canvas class="ic" data-k="B.LOG"></canvas></li>
-      <li><span class="n">2</span><div class="sb"><b>판자를 만들어요</b><p><kbd>E</kbd> 가방을 열고 원목을 넣어요.</p></div><div class="rg" data-pat="L" data-key="L:B.LOG" data-out="B.PLANKS"></div></li>
-      <li><span class="n">3</span><div class="sb"><b>제작대를 만들어요</b><p>판자 4개를 네모로!</p></div><div class="rg" data-pat="PP,PP" data-key="P:B.PLANKS" data-out="B.TABLE"></div></li>
-      <li><span class="n">4</span><div class="sb"><b>막대기를 만들어요</b><p>판자 2개를 위아래로!</p></div><div class="rg" data-pat="P,P" data-key="P:B.PLANKS" data-out="I.STICK"></div></li>
+      <li><span class="n">2</span><div class="sb"><b>제작대를 놓아요</b><p>처음 받은 제작대를 땅에 <span class="ms r"></span></p></div><canvas class="ic" data-k="B.TABLE"></canvas></li>
+      <li><span class="n">3</span><div class="sb"><b>판자를 만들어요</b><p>제작대에 <span class="ms r"></span> 하고 원목을 넣어요.</p></div><div class="rg" data-pat="L" data-key="L:B.LOG" data-out="B.PLANKS"></div></li>
+            <li><span class="n">4</span><div class="sb"><b>막대기를 만들어요</b><p>판자 2개를 위아래로!</p></div><div class="rg" data-pat="P,P" data-key="P:B.PLANKS" data-out="I.STICK"></div></li>
       <li><span class="n">5</span><div class="sb"><b>횃불을 만들어요</b><p>석탄 위, 막대기 아래!</p></div><div class="rg" data-pat="C,S" data-key="C:I.COAL;S:I.STICK" data-out="B.TORCH"></div></li>
       <li><span class="n">6</span><div class="sb"><b>집에 숨어요</b><p>밤에는 도깨비가 와요.</p></div><canvas class="ic" data-k="B.COBBLE"></canvas></li>
     </ol>
@@ -89,7 +89,7 @@
   <section>
     <h3>제작대 쓰는 법</h3>
     <ol class="steps">
-      <li><span class="n">1</span><div class="sb"><b>만들어요</b><p>판자 4개를 네모로 놓아요.</p></div><div class="rg" data-pat="PP,PP" data-key="P:B.PLANKS" data-out="B.TABLE"></div></li>
+      <li><span class="n">1</span><div class="sb"><b>만들어요</b><p>처음에 1개 받아요.<br>더 필요하면 판자 4개를 네모로!</p></div><div class="rg" data-pat="PP,PP" data-key="P:B.PLANKS" data-out="B.TABLE"></div></li>
       <li><span class="n">2</span><div class="sb"><b>놓아요</b><p>제작대를 들고 땅에 <span class="ms r"></span></p></div><canvas class="ic" data-k="B.TABLE"></canvas></li>
       <li><span class="n">3</span><div class="sb"><b>열어요</b><p>제작대에 <span class="ms r"></span> 하면<br>큰 칸 9개가 열려요.</p></div><div class="nine"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
       <li><span class="n">4</span><div class="sb"><b>골라요</b><p>오른쪽 <em>만드는 법</em>에서<br>만들 것을 눌러요. 재료가 쏙!<br><small>밝은 것만 만들 수 있어요.</small></p></div></li>
@@ -97,7 +97,7 @@
       
     </ol>
     
-    <div class="gnote ex"><div class="rg" data-pat="I I, I " data-key="I:I.IRON" data-out="I.BUCKET"></div><div><b>양동이</b>철 3개를 V 모양으로!<br>제작대에서만 만들어요.</div></div>
+    <div class="gnote ex"><div class="rg" data-pat="I I, I " data-key="I:I.IRON" data-out="I.BUCKET"></div><div><b>양동이</b>철 3개를 V 모양으로!</div></div>
   </section>
   <section>
     <h3>동물과 친구가 돼요</h3>

@@ -29,6 +29,9 @@ function fixSpawnHeight(){const x=Math.floor(player.pos.x),z=Math.floor(player.p
 const inv=new Array(36).fill(null); // 0~8: 손에 드는 칸
 if(save?.inv)save.inv.forEach((s,i)=>{if(s&&(isBlock(s[0])?BL[s[0]]:ITEM[s[0]]))inv[i]={id:s[0],n:s[1]};});
 else if(CREATIVE)START_HOTBAR.forEach((b,i)=>inv[i]={id:b,n:1});
+else inv[0]={id:B.TABLE,n:1}; // 모험 모드는 제작대 1개 들고 시작 (만들기는 제작대에서만)
+// 예전 모험 저장: 제작대를 한 번만 챙겨 줌
+if(save?.inv&&!CREATIVE&&!save.gotTable&&!inv.some(s=>s&&s.id===B.TABLE)){const i=inv.findIndex(s=>!s);if(i>=0)inv[i]={id:B.TABLE,n:1};}
 let sel=0;
 const held=()=>inv[sel];
 function addItem(id,n){
@@ -131,17 +134,17 @@ resultEl.onmousedown=e=>{e.preventDefault();const r=matchRecipe(craft,craftSize)
 function returnCraft(){for(let i=0;i<9;i++)if(craft[i]){const left=addItem(craft[i].id,craft[i].n);if(left)dropItem(craft[i].id,left,player.pos.x,player.pos.y+1,player.pos.z);craft[i]=null;}}
 function canMake(r){const need=new Map();for(const row of r.pat)for(const ch of row)if(ch!==' ')need.set(ch,(need.get(ch)||0)+1);
   for(const [ch,n] of need){const k=r.key[ch];const ids=Array.isArray(k)?k:[k];let have=0;for(const id of ids)have+=countItem(id)+craft.reduce((a,s)=>a+(s&&s.id===id?s.n:0),0);if(have<n)return false;}return true;}
-function autoFill(r){if(r.big&&craftSize<3){showName('제작대에서 만들 수 있어요');return;}
+function autoFill(r){if(craftSize<3)return;
   if(!canMake(r)){blip(160,0.12);return;}
   returnCraft();
   r.pat.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch===' ')return;const k=r.key[ch];const ids=Array.isArray(k)?k:[k];const id=ids.find(i=>countItem(i)>0);takeItem(id,1);craft[y*craftSize+x]={id,n:1};}));
   clickSound();refreshInv();}
 function drawRecipes(){recEl.innerHTML='<h3>만드는 법</h3>';
-  for(const r of RECIPES){const d=document.createElement('div');const ok=canMake(r)&&(!r.big||craftSize>=3);d.className='r'+(ok?'':' no');
+  for(const r of RECIPES){const d=document.createElement('div');const ok=canMake(r);d.className='r'+(ok?'':' no');
     const cv=document.createElement('canvas');cv.width=cv.height=64;drawIconTo(cv,r.out[0]);d.appendChild(cv);
     const ings=new Map();for(const row of r.pat)for(const ch of row)if(ch!==' ')ings.set(ch,(ings.get(ch)||0)+1);
     const txt=[...ings].map(([ch,n])=>{const k=r.key[ch];return nameOf(Array.isArray(k)?k[0]:k)+' '+n;}).join(', ');
-    const t=document.createElement('div');t.innerHTML=`${nameOf(r.out[0])}${r.out[1]>1?' ×'+r.out[1]:''}<small>${txt}${r.big?' · 제작대':''}</small>`;d.appendChild(t);
+    const t=document.createElement('div');t.innerHTML=`${nameOf(r.out[0])}${r.out[1]>1?' ×'+r.out[1]:''}<small>${txt}</small>`;d.appendChild(t);
     d.onclick=()=>autoFill(r);recEl.appendChild(d);}}
 if(CREATIVE)for(const id of ALL_IDS){const el=mkSlot(palEl);drawIconTo(el.querySelector('canvas'),id);
   el.onmousedown=e=>{e.preventDefault();cursor={id,n:e.button===2?1:maxStack(id)};clickSound();refreshInv();};
@@ -152,7 +155,9 @@ function drawInvUI(){
   curEl.style.display=cursor?'block':'none';if(cursor)drawSlot(curEl,cursor);
   drawRecipes();
 }
-function openInv(size){if(invOpen||dead)return;invOpen=true;setupCraft(size);document.getElementById('invtitle').textContent=size===3?'제작대':'가방';invEl.style.display='flex';menu.style.display='none';document.exitPointerLock();refreshInv();fitInv();}
+function openInv(size){if(invOpen||dead)return;invOpen=true;setupCraft(size);document.getElementById('invtitle').textContent=size===3?'제작대':'가방';
+  // 가방(E)은 보관만, 만들기 칸·만드는 법은 제작대에서만
+  const mk=size===3;for(const el of [craftEl,resultEl,document.querySelector('#craftrow .arrow'),recEl])el.style.display=mk?'':'none';invEl.style.display='flex';menu.style.display='none';document.exitPointerLock();refreshInv();fitInv();}
 function fitInv(){const p=document.getElementById('invp');p.style.transform='';const k=Math.min(1,innerHeight*0.96/p.offsetHeight,innerWidth*0.98/p.offsetWidth);p.style.transform=`scale(${k})`;}
 addEventListener('resize',()=>{if(invOpen)fitInv();});
 function closeInv(relock){if(!invOpen)return;invOpen=false;returnCraft();if(cursor){const left=addItem(cursor.id,cursor.n);if(left)dropItem(cursor.id,left,player.pos.x,player.pos.y+1,player.pos.z);cursor=null;}

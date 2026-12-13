@@ -539,5 +539,27 @@ function updateCharacter(dt,hs,sw){
   const amp=player.fly?0.15:Math.min(1,hs/4.3)*(player.onGround?0.9:0.35);
   const s=Math.sin(walkT)*amp;
   ME.legR.rotation.x=s;ME.legL.rotation.x=-s;ME.armL.rotation.x=-s*0.9;
-  ME.armR.rotation.x=s*0.9+sw*1.4+0.25;ME.armR.rotation.z=sw*0.2;
+  ME.armR.rotation.x=s*0.9+sw*1.4+0.25;ME.armR.rotation.z=sw*0.2;ME.armL.rotation.z=0;
+  swimPose(dt,hs);
+}
+// ---------- 수영 모션  ----------
+// 물속에서 앞으로 가면 몸을 눕혀 팔을 젓고 다리를 차요. 가만히 있으면 서서 둥둥 떠요.
+ME.swimK=0;ME.swimT=0;ME.splashT=0;
+function swimPose(dt,hs){
+  const r=ME.root,inW=player.inWater&&!player.fly,swim=inW&&hs>0.6;
+  ME.swimK+=((swim?1:0)-ME.swimK)*Math.min(1,dt*5);const k=ME.swimK;
+  r.rotation.order='YXZ';r.rotation.x=-k*1.45;
+  if(k>0.01){const fx=-Math.sin(ME.bodyYaw),fz=-Math.cos(ME.bodyYaw);r.position.x-=fx*0.85*k;r.position.z-=fz*0.85*k;r.position.y+=0.45*k;
+    ME.headPivot.rotation.x+=k*1.1;}
+  if(!inW)return;
+  ME.swimT+=dt*(swim?5.5:2.2);const T=ME.swimT;
+  if(swim){ // 팔: 머리 위로 뻗었다가 옆으로 크게 젓기, 다리: 위아래로 차기
+    const a=0.5+0.5*Math.sin(T);
+    ME.armL.rotation.x=-Math.PI*(0.55+0.4*a);ME.armR.rotation.x=-Math.PI*(0.55+0.4*a);
+    ME.armL.rotation.z=-0.9*(1-a)-0.15;ME.armR.rotation.z=0.9*(1-a)+0.15;
+    const kick=Math.sin(T*2.2)*0.45;ME.legL.rotation.x=kick;ME.legR.rotation.x=-kick;
+    ME.splashT-=dt;if(ME.splashT<=0&&!player.headWater){ME.splashT=0.35;puffAt(player.pos.x,player.pos.y+0.9,player.pos.z,2);}
+  }else{ // 둥둥 떠 있기: 팔다리를 천천히 저어요
+    const w=Math.sin(T);ME.armL.rotation.x=-0.3+w*0.25;ME.armR.rotation.x=-0.3-w*0.25;ME.armL.rotation.z=-0.5-w*0.15;ME.armR.rotation.z=0.5+w*0.15;
+    ME.legL.rotation.x=w*0.3;ME.legR.rotation.x=-w*0.3;}
 }

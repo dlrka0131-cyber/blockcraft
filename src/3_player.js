@@ -178,7 +178,7 @@ addEventListener('keydown',e=>{
   if(invOpen){if(e.code.startsWith('Digit')){/* 가방에서 숫자: 무시 */}return;}
   keys[e.code]=true;
   if(e.code.startsWith('Digit')){const n=+e.code.slice(5);if(n>=1&&n<=9)select(n-1);}
-  if(e.code==='Space'&&locked&&!e.repeat){const now=performance.now();if(now-lastSpace<300){player.fly=!player.fly;player.vel.y=0;showName(player.fly?'날기 켜짐':'날기 꺼짐');lastSpace=0;}else lastSpace=now;}
+  if(e.code==='Space'&&locked&&!e.repeat){const now=performance.now();if(now-lastSpace<300){if(player.inWater&&!player.fly){player.swim=!player.swim;showName(player.swim?'수영 켜짐':'수영 꺼짐');}else{player.fly=!player.fly;player.swim=false;player.vel.y=0;showName(player.fly?'날기 켜짐':'날기 꺼짐');}lastSpace=0;} /* 물 밖: 날기, 물 안: 수영 */else lastSpace=now;}
   if(e.code==='KeyW'&&!e.repeat){const now=performance.now();if(now-lastW<300)sprintTap=true;lastW=now;}
   if(e.code==='KeyT')timeSpeed=40;
   if(e.code==='KeyR'&&locked&&!e.repeat)cycleWeather();
@@ -543,10 +543,10 @@ function updateCharacter(dt,hs,sw){
   swimPose(dt,hs);
 }
 // ---------- 수영 모션  ----------
-// 물속에서 앞으로 가면 몸을 눕혀 팔을 젓고 다리를 차요. 가만히 있으면 서서 둥둥 떠요.
+// 물속에서 스페이스 두 번으로 수영을 켜고 앞으로 가면 몸을 눕혀 팔을 젓고 다리를 차요. 아니면 서서 둥둥 떠요.
 ME.swimK=0;ME.swimT=0;ME.splashT=0;
 function swimPose(dt,hs){
-  const r=ME.root,inW=player.inWater&&!player.fly,swim=inW&&hs>0.6;
+  const r=ME.root,inW=player.inWater&&!player.fly,swim=inW&&player.swim&&hs>0.6;
   ME.swimK+=((swim?1:0)-ME.swimK)*Math.min(1,dt*5);const k=ME.swimK;
   r.rotation.order='YXZ';r.rotation.x=-k*1.45;
   if(k>0.01){const fx=-Math.sin(ME.bodyYaw),fz=-Math.cos(ME.bodyYaw);r.position.x-=fx*0.85*k;r.position.z-=fz*0.85*k;r.position.y+=0.45*k;

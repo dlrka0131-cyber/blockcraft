@@ -462,7 +462,8 @@ function physics(dt){
   wish.set(0,0,0);if(locked){if(keys.KeyW)wish.add(fwd);if(keys.KeyS)wish.sub(fwd);if(keys.KeyD)wish.add(right);if(keys.KeyA)wish.sub(right);}
   if(wish.lengthSq())wish.normalize();
   p.sprint=(keys.ControlLeft||keys.ControlRight||sprintTap)&&keys.KeyW;
-  let speed=p.fly?(p.sprint?24:11):p.inLava?1.6:p.inWater?(p.sprint?4.2:2.8):p.sprint?6.2:4.3;
+  if(!p.inWater||p.fly)p.swim=false; // 물 밖으로 나오면 수영 꺼짐
+  let speed=p.fly?(p.sprint?24:11):p.inLava?1.6:p.inWater?(p.swim?5:p.sprint?4.2:2.8):p.sprint?6.2:4.3;
   const acc=p.fly?8:p.onGround?14:fluid?6:3.2;
   p.vel.x+=(wish.x*speed-p.vel.x)*Math.min(1,acc*dt);p.vel.z+=(wish.z*speed-p.vel.z)*Math.min(1,acc*dt);
   if(p.fly){const vy=(keys.Space?1:0)-(keys.ShiftLeft?1:0);p.vel.y+=(vy*speed-p.vel.y)*Math.min(1,8*dt);}

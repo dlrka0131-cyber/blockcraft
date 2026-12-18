@@ -56553,12 +56553,14 @@ setIntro(!storyRead());
 
 // ================= 천년누리: 장(퀘스트) =================
 // 장마다 해낼 일 몇 가지. 지금 장의 일을 다 해내면 보상을 받고 다음 장으로.
-let Q=Object.assign({ch:0,done:{},kills:0,trades:0,village:false,started:false,time:0,times:[]},save?.quest||{});
+let Q=Object.assign({ch:0,done:{},kills:0,trades:0,village:false,started:false,time:0,times:[],best:{}},save?.quest||{});if(!Q.best)Q.best={};
+// 한 번이라도 가졌던 가장 많은 개수 (먼저 써 버리거나 땅에 놓아도 해낸 걸로)
+const prog=g=>Math.max(Q.best[g.k]||0,g.cur());
 // 플레이 시간: 게임 화면에서 놀고 있을 때만 흘러요 (메뉴·쓰러짐은 멈춤)
 const fmtT=t=>{t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0');};
 const lapT=i=>Q.times[i]==null?null:Q.times[i]-(Q.times[i-1]||0);
 const fmtK=t=>{t=Math.round(t);const m=Math.floor(t/60),s=t%60;return m?`${m}분 ${s}초`:`${s}초`;};
-let qLastNow=performance.now();
+let qLastNow=performance.now();const csEl=document.getElementById('clickstart');
 function questEvent(k){if(k==='kill')Q.kills++;else if(k==='trade')Q.trades++;else if(k==='village')Q.village=true;dirtySave=true;}
 const hasAny=ids=>ids.some(id=>countItem(id)>0);
 const SWORDS=['IRON','GEM'].map(m=>I['SWORD_'+m]),HOES=TOOL_MATS.map(m=>I['HOE_'+m.key]);
@@ -56599,7 +56601,7 @@ function drawQuest(){
     `<ul class="qtimes">${CHAPTERS.map((cc,i)=>`<li><span>${i+1}장</span>${cc.t}<b>${lapT(i)==null?'-':fmtT(lapT(i))}</b></li>`).join('')}</ul><p class="qhint">모든 장을 해냈어요! 자유롭게 모험해요.</p>`;return;}
   const first=c.goals.find(g=>!Q.done[g.k]);
   qEl.innerHTML=`<div class="qh"><span class="qc">제${Q.ch+1}장</span><b>${c.t}</b><span class="qtime" id="qtime">${fmtT(Q.time)}</span></div><ul>`+c.goals.map(g=>{
-    const ok=Q.done[g.k],n=g.n||1,v=Math.min(n,Math.floor(g.cur()));
+    const ok=Q.done[g.k],n=g.n||1,v=Math.min(n,Math.floor(prog(g)));
     return `<li class="${ok?'ok':''}"><i></i>${g.txt}${n>1?` <span>${ok?n:v}/${n}</span>`:''}</li>`;}).join('')+'</ul>'+
     (first?`<p class="qhint">${first.hint}</p>`:'')+(first?.compass?'<p class="qcomp" id="qcomp"></p>':'');
 }
@@ -56610,7 +56612,9 @@ function showBanner(top,title,say,reward){
 function startChapter(){const c=CHAPTERS[Q.ch];if(!c)return;showBanner(`제${Q.ch+1}장`,c.t,c.say);
   [392,494,587].forEach((f,i)=>setTimeout(()=>blip(f,0.22,'triangle',0.07),i*140));}
 function updateQuest(dt){
-  const vis=locked&&Q.started;if(qEl.hidden===vis)qEl.hidden=!vis;
+  // 메뉴(Esc)가 열렸을 때만 멈춤. 가방·제작대·화로·거래 창을 열어도 시간과 할 일 상자는 그대로
+  const paused=menu.style.display!=='none'||dead||endOpen||csEl.classList.contains('show');
+  const vis=Q.started&&!paused;if(qEl.hidden===vis)qEl.hidden=!vis;
   qBan.style.visibility=locked?'':'hidden';
   const nowT=performance.now(),real=Math.min(1,(nowT-qLastNow)/1000);qLastNow=nowT;
   if(vis&&!dead&&CHAPTERS[Q.ch]){Q.time+=real;const te=document.getElementById('qtime');if(te)te.textContent=fmtT(Q.time);}
@@ -56621,8 +56625,9 @@ function updateQuest(dt){
   // 마을 안에 들어왔는지
   if(!Q.village&&Q.ch>=3)for(const v of villagesNear(player.pos.x,player.pos.z,0))
     if(player.pos.x>v.x0&&player.pos.x<v.x1&&player.pos.z>v.z0&&player.pos.z<v.z1)questEvent('village');
+  for(const cc of CHAPTERS)for(const g of cc.goals){const v=g.cur();if(v>(Q.best[g.k]||0)){Q.best[g.k]=v;dirtySave=true;}}
   let changed=false;
-  for(const g of c.goals)if(!Q.done[g.k]&&g.cur()>=(g.n||1)){Q.done[g.k]=true;changed=true;blip(880,0.12,'triangle',0.07);showName(`${g.txt} 해냈어요!`);}
+  for(const g of c.goals)if(!Q.done[g.k]&&prog(g)>=(g.n||1)){Q.done[g.k]=true;changed=true;blip(880,0.12,'triangle',0.07);showName(`${g.txt} 해냈어요!`);}
   if(changed)dirtySave=true;
   if(chapterDone(c)){
     for(const [id,n] of c.reward)addItem(id,n);refreshInv();

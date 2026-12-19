@@ -53970,7 +53970,7 @@ TOOL_MATS.forEach(m=>TOOL_KINDS.forEach(k=>{ITEM[I[k.key+'_'+m.key]]={name:m.nam
 // ----- 캐기 (마스터): [단단함, 알맞은 도구, 필요한 곡괭이 단계] -----
 // 알맞은 도구: 단단함×1.5÷도구 빠르기 초. 맨손·다른 도구는 그보다 HAND_SLOW배 느림.
 // 곡괭이 단계가 모자라면 훨씬 오래 걸리고(×5÷1.5) 아무것도 나오지 않음.
-const HAND_SLOW=2;
+const HAND_SLOW=1; // 조선 탐험대: 맨손도 덜 답답하게 (통나무 6초→3초)
 const MINE={};
 const setMine=(ids,h,k,r=0)=>{for(const b of ids)MINE[b]=[h,k,r];};
 setMine([B.GRASS,B.SNOW,B.GRAVEL],0.6,'shovel');setMine([B.DIRT,B.SAND],0.5,'shovel');
@@ -56047,9 +56047,11 @@ function updateEntities(dt){
       if(v.houses.every(hs=>{const c=getChunk(Math.floor(hs.doorOut[0]/CS),Math.floor(hs.doorOut[2]/CS));return c&&c.mesh;}))spawnVillage(v);}
     const nA=ents.filter(e=>!e.hostile&&!e.friend&&!e.villager&&!e.guard).length,nH=ents.filter(e=>e.hostile).length;
     if(nA<16&&Math.random()<0.6)trySpawn(Math.random()<0.12?'duck':ANIMALS[Math.floor(Math.random()*4)],22,56,2+Math.floor(Math.random()*3));
-    if(dayF<0.3&&nH<10&&Math.random()<0.55)trySpawn(pickMonster(),16,38,1);
+    // 조선 탐험대: 1장(맨손)에는 괴물이 안 나오고, 2장(나무 도구)에는 조금만
+    const calm=questCalm();
+    if(calm<2&&dayF<0.3&&nH<(calm?4:10)&&Math.random()<(calm?0.2:0.55))trySpawn(pickMonster(),16,38,1);
     const caveH=ents.filter(e=>e.hostile&&e.cave).length;
-    if(caveH<7&&Math.random()<0.45){const t=pickMonster();if(trySpawnCave(t))ents[ents.length-1].cave=true;}
+    if(calm<2&&caveH<(calm?3:7)&&Math.random()<(calm?0.2:0.45)){const t=pickMonster();if(trySpawnCave(t))ents[ents.length-1].cave=true;}
     for(const e of [...ents]){const dd=Math.hypot(e.pos.x-player.pos.x,e.pos.z-player.pos.z);
       if(e.boss)continue;
       if(!e.friend&&!e.playerMade&&(dd>110||(e.cave&&dd>70))){if(e.vid!=null)forgetVillage(e.vid);else removeMob(e,false);}
@@ -56605,11 +56607,13 @@ const fmtT=t=>{t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t/60)%60,
 const lapT=i=>Q.times[i]==null?null:Q.times[i]-(Q.times[i-1]||0);
 const fmtK=t=>{t=Math.round(t);const m=Math.floor(t/60),s=t%60;return m?`${m}분 ${s}초`:`${s}초`;};
 let qLastNow=performance.now();const csEl=document.getElementById('clickstart');
+// 초반 보호: 2=1장(괴물 없음), 1=2장(괴물 조금), 0=보통
+function questCalm(){try{return Q.ch===0?2:Q.ch===1?1:0;}catch(e){return 2;}}
 function questEvent(k){if(k==='kill')Q.kills++;else if(k==='trade')Q.trades++;else if(k==='village')Q.village=true;dirtySave=true;}
 const hasAny=ids=>ids.some(id=>countItem(id)>0);
 const SWORDS=['IRON','GEM'].map(m=>I['SWORD_'+m]),HOES=TOOL_MATS.map(m=>I['HOE_'+m.key]);
 const CHAPTERS=[
-  {t:'빈손의 나그네',say:'맨손으로는 나무 한 그루 베기도 힘들어요. 제작대를 땅에 놓고 오른쪽 클릭하면 만들 것이 보여요!',reward:[[I.APPLE,4]],goals:[
+  {t:'빈손의 나그네',say:'맨손으로는 나무 한 그루 베기도 힘들어요. 제작대를 땅에 놓고 오른쪽 클릭하면 만들 것이 보여요!',reward:[[I.APPLE,4],[I.SWORD_WOOD,1]],goals:[
     {k:'wood',txt:'통나무 모으기',n:4,cur:()=>countItem(B.LOG)+countItem(B.BIRCH),hint:'나무를 왼쪽 꾹 눌러 베어요. 손으로는 느려요!'},
     {k:'wpick',txt:'나무 곡괭이 만들기',cur:()=>countItem(I.PICK_WOOD),hint:'들고 온 작업대를 땅에 놓고 오른쪽 클릭해서 만들어요'},
     {k:'waxe',txt:'나무 도끼 만들기',cur:()=>countItem(I.AXE_WOOD),hint:'도끼가 있으면 나무를 훨씬 빨리 베요'}]},

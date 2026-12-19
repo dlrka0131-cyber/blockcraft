@@ -56690,7 +56690,7 @@ const CHAPTERS=[
   {t:'밤을 지키는 나그네',say:'밤이 되면 도깨비들이 마을로 내려와요. 마을을 지켜 주세요!',reward:[[I.ARROW,16],[I.BREAD,4],[I.GEM,1]],goals:[
     {k:'sword',txt:'철 칼 만들기',cur:()=>SWORDS.reduce((a,id)=>a+countItem(id),0),hint:'철 2개와 막대기 1개를 세로로 놓아요'},
     {k:'bow',txt:'활 만들기',cur:()=>countItem(I.BOW),hint:'막대기 3개와 그림자 실 3개. 어둑시니가 떨어뜨리고, 장사꾼도 팔아요'},
-    {k:'kill',txt:'밤 괴물 물리치기',n:4,cur:()=>Q.kills,hint:'밤에 나오는 괴물을 물리쳐요. 해태 곁이 안전해요'},
+    {k:'kill',txt:'밤 괴물 물리치기',n:4,fresh:1,cur:()=>Q.kills-(Q.killStart??Q.kills),hint:'밤에 나오는 괴물을 물리쳐요. 해태 곁이 안전해요'},
     {k:'horn',txt:'도깨비 뿔 모으기',n:2,cur:()=>countItem(I.HORN),hint:'도깨비가 떨어뜨려요. 장사꾼도 엽전 4개에 팔아요'}]},
   {t:'용오름',say:'이제 이무기를 깨울 차례예요. 용 제단과 부적을 준비해요.',reward:[],goals:[
     {k:'gpick',txt:'보석 곡괭이 만들기',cur:()=>countItem(I.PICK_GEM),hint:'보석은 깊은 동굴 아래쪽에 있어요. 대장장이도 엽전 6개에 팔아요'},
@@ -56715,8 +56715,11 @@ function showBanner(top,title,say,reward){
   qBan.innerHTML=`<small>${top}</small><b>${title}</b>${say?`<p>${say}</p>`:''}${reward?`<em>${reward}</em>`:''}`;
   qBan.classList.remove('show');void qBan.offsetWidth;qBan.classList.add('show');banT=6;
 }
-function startChapter(){const c=CHAPTERS[Q.ch];if(!c)return;showBanner(`제${Q.ch+1}장`,c.t,c.say);
+function startChapter(){const c=CHAPTERS[Q.ch];if(!c)return;freshStart();showBanner(`제${Q.ch+1}장`,c.t,c.say);
   [392,494,587].forEach((f,i)=>setTimeout(()=>blip(f,0.22,'triangle',0.07),i*140));}
+// 5장 괴물 물리치기: 5장이 시작된 뒤에 물리친 것만 세요
+function freshStart(){if(Q.ch===4&&Q.killStart==null){Q.killStart=Q.kills;if(!Q.done.kill)Q.best.kill=0;dirtySave=true;}}
+freshStart(); // 이미 5장인 저장도 지금부터 세기
 function updateQuest(dt){
   // 메뉴(Esc)가 열렸을 때만 멈춤. 가방·제작대·화로·거래 창을 열어도 시간과 할 일 상자는 그대로
   const paused=menu.style.display!=='none'||dead||endOpen||csEl.classList.contains('show');
@@ -56732,7 +56735,8 @@ function updateQuest(dt){
   // 마을 안에 들어왔는지
   if(!Q.village&&Q.ch>=3)for(const v of villagesNear(player.pos.x,player.pos.z,0))
     if(player.pos.x>v.x0&&player.pos.x<v.x1&&player.pos.z>v.z0&&player.pos.z<v.z1)questEvent('village');
-  for(const cc of CHAPTERS)for(const g of cc.goals){const v=g.cur();if(v>(Q.best[g.k]||0)){Q.best[g.k]=v;dirtySave=true;}}
+  for(const cc of CHAPTERS)for(const g of cc.goals){if(g.fresh&&cc!==c)continue; // 괴물 물리치기는 그 장에서 새로
+    const v=g.cur();if(v>(Q.best[g.k]||0)){Q.best[g.k]=v;dirtySave=true;}}
   let changed=false;
   for(const g of c.goals)if(!Q.done[g.k]&&prog(g)>=(g.n||1)){Q.done[g.k]=true;changed=true;blip(880,0.12,'triangle',0.07);showName(`${g.txt} 해냈어요!`);}
   if(changed)dirtySave=true;

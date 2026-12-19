@@ -53549,7 +53549,7 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
   <div class="keys">
     <div class="kg"><h4>움직이기</h4>
       <p><span class="k"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>걷기</p>
-      <p><span class="k"><kbd>W</kbd><i>두 번</i></span>달리기 <small>Ctrl도 돼요</small></p>
+      <p><span class="k"><kbd>W</kbd><i>두 번</i></span>달리기 </p>
       <p><span class="k"><kbd class="w">스페이스</kbd></span>점프 · 헤엄</p>
       <p><span class="k"><kbd class="w">스페이스</kbd><i>두 번</i></span>날기 켜기 · 끄기</p>
     </div>
@@ -55384,6 +55384,8 @@ function doSave(){if(noSave)return;const e={};for(const [k,m] of editsByChunk)e[
     gotTable:true,inv:inv.map(s=>s?[s.id,s.n]:null),frames:frames.map(f=>({x:f.x,y:f.y,z:f.z,n:f.n,item:f.item,rot:f.rot})),spawn:[spawnPt.x,spawnPt.y,spawnPt.z],pets:ents.filter(e=>e.friend&&!e.dying).map(e=>({t:e.type,x:+e.pos.x.toFixed(2),y:+e.pos.y.toFixed(2),z:+e.pos.z.toFixed(2),sit:!!e.sit,col:e.col})),
     player:{x:player.pos.x,y:player.pos.y,z:player.pos.z,yaw:player.yaw,pitch:player.pitch}}));}catch(err){}}
 setInterval(doSave,10000);addEventListener('beforeunload',doSave);
+// 실수로 Ctrl+W·탭 닫기를 눌러도 브라우저가 한 번 물어봐요 (새로 만들기·처음부터는 묻지 않음)
+addEventListener('beforeunload',e=>{if(noSave||window.__quietLeave)return;e.preventDefault();e.returnValue='';});
 
 // ================= 주 루프 =================
 const infoEl=document.getElementById('info'),waterEl=document.getElementById('water');
@@ -55396,7 +55398,7 @@ function physics(dt){
   fwd.set(-Math.sin(p.yaw),0,-Math.cos(p.yaw));right.set(Math.cos(p.yaw),0,-Math.sin(p.yaw));
   wish.set(0,0,0);if(locked){if(keys.KeyW)wish.add(fwd);if(keys.KeyS)wish.sub(fwd);if(keys.KeyD)wish.add(right);if(keys.KeyA)wish.sub(right);}
   if(wish.lengthSq())wish.normalize();
-  p.sprint=(keys.ControlLeft||keys.ControlRight||sprintTap)&&keys.KeyW;
+  p.sprint=sprintTap&&keys.KeyW;
   if(!p.inWater||p.fly)p.swim=false; // 물 밖으로 나오면 수영 꺼짐
   let speed=p.fly?(p.sprint?24:11):p.inLava?1.6:p.inWater?(p.swim?5:p.sprint?4.2:2.8):p.sprint?6.2:4.3;
   const acc=p.fly?8:p.onGround?14:fluid?6:3.2;
@@ -55816,7 +55818,7 @@ document.getElementById('resetbtn').onclick=()=>{const ask=document.getElementBy
   ask.querySelector('h3').textContent='처음부터 할까요?';
   document.getElementById('woodmsg').innerHTML='해낸 문제가 모두 지워지고<br><em>1. 걷기</em>부터 다시 해요.';
   ask.querySelector('.warn').textContent='';
-  yes.textContent='처음부터';yes.onclick=()=>{try{localStorage.removeItem(PKEY);}catch(e){}location.reload();};
+  yes.textContent='처음부터';yes.onclick=()=>{try{localStorage.removeItem(PKEY);}catch(e){}window.__quietLeave=true;location.reload();};
   ask.classList.add('show');clickSound();};
 
 // ---------- 첫 화면 카드 ----------

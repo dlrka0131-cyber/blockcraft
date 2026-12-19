@@ -491,28 +491,38 @@ canvas#game{display:block;width:100%;height:100%;}
 .qcraft .qgrid canvas{width:18px;height:18px;background:rgba(255,255,255,.12);border-radius:3px;image-rendering:pixelated;}
 
 /* 만들기 창: 접히는 쓰는 법 (세 컷 그림) */
-#howto{margin:-2px 0 10px;background:rgba(246,196,90,.08);border:1px dashed rgba(246,196,90,.55);border-radius:10px;font-size:14px;max-width:560px;}
-#howto summary{cursor:pointer;padding:7px 12px;color:#e8dcc0;list-style:none;user-select:none;}
-#howto summary::-webkit-details-marker{display:none;}
-#howto summary::before{content:'▸ ';color:#f6c45a;}
-#howto[open] summary::before{content:'▾ ';}
-#howto summary b{color:#ffd34a;}
-#howto .hcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 10px;}
-#howto .hcut{background:#121827;border-radius:9px;padding:8px 6px 9px;text-align:center;}
-#howto .hn{display:inline-block;background:#f6c45a;color:#2a2418;border-radius:6px;padding:0 8px;font-size:12px;font-weight:900;margin-bottom:6px;}
-#howto .hpic{height:78px;display:flex;align-items:center;justify-content:center;gap:6px;}
-#howto .hs{position:relative;display:inline-block;width:40px;height:40px;border:2px solid #3a4560;border-radius:6px;background:#0d1220;box-sizing:border-box;}
-#howto .hs canvas{position:absolute;inset:4px;width:28px;height:28px;image-rendering:pixelated;}
-#howto .hs b{position:absolute;right:2px;bottom:0;font-size:12px;color:#fff;text-shadow:0 1px 2px #000;}
-#howto .hs.hand{border:2px dashed #f6c45a;}
-#howto .hg{display:grid;grid-template-columns:repeat(3,24px);gap:2px;}
-#howto .hg .hs{width:24px;height:24px;border-width:1px;border-radius:4px;}
-#howto .hg .hs canvas{inset:2px;width:18px;height:18px;}
-#howto .har{color:#8a96b2;font-size:18px;}
-#howto .ms{width:24px;height:32px;margin:0;}
-#howto .hcut p{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#dfe6f3;}
-#howto em{font-style:normal;color:#8ff0a6;}
-#howto .hfoot{margin:8px 12px 10px;font-size:12.5px;color:#cfd8ea;}
+:is(#howto,#fhowto){margin:-2px 0 10px;background:rgba(246,196,90,.08);border:1px dashed rgba(246,196,90,.55);border-radius:10px;font-size:14px;max-width:560px;}
+:is(#howto,#fhowto) summary{cursor:pointer;padding:7px 12px;color:#e8dcc0;list-style:none;user-select:none;}
+:is(#howto,#fhowto) summary::-webkit-details-marker{display:none;}
+:is(#howto,#fhowto) summary::before{content:'▸ ';color:#f6c45a;}
+:is(#howto,#fhowto)[open] summary::before{content:'▾ ';}
+:is(#howto,#fhowto) summary b{color:#ffd34a;}
+:is(#howto,#fhowto) .hcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 10px;}
+:is(#howto,#fhowto) .hcut{background:#121827;border-radius:9px;padding:8px 6px 9px;text-align:center;}
+:is(#howto,#fhowto) .hn{display:inline-block;background:#f6c45a;color:#2a2418;border-radius:6px;padding:0 8px;font-size:12px;font-weight:900;margin-bottom:6px;}
+:is(#howto,#fhowto) .hpic{height:78px;display:flex;align-items:center;justify-content:center;gap:6px;}
+:is(#howto,#fhowto) .hs{position:relative;display:inline-block;width:40px;height:40px;border:2px solid #3a4560;border-radius:6px;background:#0d1220;box-sizing:border-box;}
+:is(#howto,#fhowto) .hs canvas{position:absolute;inset:4px;width:28px;height:28px;image-rendering:pixelated;}
+:is(#howto,#fhowto) .hs b{position:absolute;right:2px;bottom:0;font-size:12px;color:#fff;text-shadow:0 1px 2px #000;}
+:is(#howto,#fhowto) .hs.hand{border:2px dashed #f6c45a;}
+:is(#howto,#fhowto) .hg{display:grid;grid-template-columns:repeat(3,24px);gap:2px;}
+:is(#howto,#fhowto) .hg .hs{width:24px;height:24px;border-width:1px;border-radius:4px;}
+:is(#howto,#fhowto) .hg .hs canvas{inset:2px;width:18px;height:18px;}
+:is(#howto,#fhowto) .har{color:#8a96b2;font-size:18px;}
+:is(#howto,#fhowto) .ms{width:24px;height:32px;margin:0;}
+:is(#howto,#fhowto) .hcut p{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#dfe6f3;}
+:is(#howto,#fhowto) em{font-style:normal;color:#8ff0a6;}
+:is(#howto,#fhowto) .hfoot{margin:8px 12px 10px;font-size:12.5px;color:#cfd8ea;}
+
+#fhowto .hfcol{display:flex;flex-direction:column;align-items:center;gap:3px;}
+#fhowto .hfcol .hs{width:30px;height:30px;}
+#fhowto .hfcol .hs canvas{inset:2px;width:22px;height:22px;}
+#fhowto .hflame{width:14px;height:14px;background:rgba(255,255,255,.15);clip-path:polygon(50% 0,72% 28%,92% 58%,82% 92%,50% 100%,18% 92%,8% 58%,28% 28%);}
+#fhowto .hflame.on{background:linear-gradient(#ffe680,#ff8a1c 60%,#e2400e);}
+#fhowto .harrowbar{width:34px;height:16px;position:relative;background:rgba(255,255,255,.16);clip-path:polygon(0 32%,62% 32%,62% 0,100% 50%,62% 100%,62% 68%,0 68%);}
+#fhowto .harrowbar i{position:absolute;left:0;top:0;bottom:0;width:60%;background:#fff;}
+#fhowto .harrowbar.full i{width:100%;}
+#fhowto .hcut small{display:block;color:#ffd34a;font-size:12px;margin-top:2px;}
 </style>
 <script type="text/plain" id="three-src">/**
  * @license
@@ -53581,6 +53591,14 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
 <div id="inv"><div id="invp">
   <div>
     <h3 id="invtitle">가방</h3>
+    <details id="fhowto" class="howto"><summary>처음이에요? <b>화로 쓰는 법 보기</b></summary>
+      <div class="hcuts">
+        <div class="hcut"><span class="hn">1</span><div class="hpic"><span class="hfcol"><span class="hs"><canvas class="hi" data-k="I.RAW_IRON"></canvas><b>2</b></span><span class="hflame"></span><span class="hs"><canvas class="hi" data-k="I.COAL"></canvas></span></span></div><p><em>위 칸</em>에 철 원석,<br><em>아래 칸</em>에 석탄이나 판자<br><small>Shift + 클릭하면 알아서 쏙!</small></p></div>
+        <div class="hcut"><span class="hn">2</span><div class="hpic"><span class="hfcol"><span class="hs"><canvas class="hi" data-k="I.RAW_IRON"></canvas><b>1</b></span><span class="hflame on"></span><span class="hs"><canvas class="hi" data-k="I.COAL"></canvas></span></span><span class="harrowbar"><i></i></span><span class="hs"><canvas class="hi" data-k="I.IRON"></canvas><b>1</b></span></div><p>불이 붙고 <em>화살표가 차면</em><br>철이 하나씩 생겨요</p></div>
+        <div class="hcut"><span class="hn">3</span><div class="hpic"><span class="harrowbar full"><i></i></span><span class="hs hand"><canvas class="hi" data-k="I.IRON"></canvas><b>2</b></span></div><p><em>오른쪽 칸</em>을 눌러<br>철을 가져가요</p></div>
+      </div>
+      <p class="hfoot">★ 창을 닫아도 화로는 계속 녹여요 · 석탄이 판자보다 훨씬 오래 타요 · 모래 → 유리, 날고기 → 익힌 고기도 돼요</p>
+    </details>
     <details id="howto"><summary>처음이에요? <b>쓰는 법 보기</b></summary>
       <div class="hcuts">
         <div class="hcut"><span class="hn">1</span><div class="hpic"><span class="hs hand"><canvas class="hi" data-k="B.PLANKS"></canvas><b>8</b></span><span class="har">→</span><span class="ms r"></span></div><p><em>왼쪽 클릭</em>으로 판자를 집고,<br>칸마다 <em>오른쪽 클릭</em>으로 하나씩 놓아요</p></div>
@@ -53732,9 +53750,9 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
     <div class="gnote ex"><div class="rg" data-pat="CCC, S , S " data-key="C:B.COBBLE;S:I.STICK" data-out="I.PICK_STONE"></div><div><b>돌 곡괭이</b>조약돌 3개 + 막대 2개!</div></div>
     <div class="gnote ex"><div class="rg" data-pat="CCC,C C,CCC" data-key="C:B.COBBLE" data-out="B.FURNACE"></div><div><b>화로</b>조약돌 8개를 빙 둘러요.</div></div>
     <ol class="steps">
-      <li><span class="n">1</span><div class="sb"><b>화로를 놓고 열어요</b><p>화로에 <span class="ms r"></span></p></div><canvas class="ic" data-k="B.FURNACE"></canvas></li>
-      <li><span class="n">2</span><div class="sb"><b>재료와 땔감을 넣어요</b><p>위 칸에 녹일 것, 아래 칸에 석탄이나 나무!</p></div><canvas class="ic" data-k="I.COAL"></canvas></li>
-      <li><span class="n">3</span><div class="sb"><b>다 되면 꺼내요</b><p>철 원석은 철 주괴, 모래는 유리,<br>날고기는 익힌 고기가 돼요.</p></div><canvas class="ic" data-k="I.IRON"></canvas></li>
+      <li><span class="n">1</span><div class="sb"><b>화로를 놓고 열어요</b><p>화로를 들고 땅에 <span class="ms r"></span>,<br>놓은 화로에 또 <span class="ms r"></span></p></div><canvas class="ic" data-k="B.FURNACE"></canvas></li>
+      <li><span class="n">2</span><div class="sb"><b>재료와 땔감을 넣어요</b><p>위 칸에 녹일 것(철 원석), 아래 칸에 석탄이나 나무!<br><kbd>Shift</kbd>+클릭하면 알아서 맞는 칸으로 가요.</p></div><canvas class="ic" data-k="I.COAL"></canvas></li>
+      <li><span class="n">3</span><div class="sb"><b>다 되면 꺼내요</b><p>화살표가 차면 오른쪽 칸에 생겨요. 눌러서 가져가요.<br>철 원석 → 철, 모래 → 유리, 날고기 → 익힌 고기</p></div><canvas class="ic" data-k="I.IRON"></canvas></li>
     </ol>
   </section>
   <section>
@@ -55058,11 +55076,14 @@ function drawInvUI(){
 }
 function openInv(size){if(invOpen||dead)return;invOpen=true;setupCraft(size);document.getElementById('invtitle').textContent=size===3?'제작대':'가방';
   // 가방(E)은 보관만, 만들기 칸·만드는 법은 제작대에서만
-  const mk=size===3;document.getElementById('howto').style.display=mk?'':'none';for(const el of [craftEl,resultEl,document.querySelector('#craftrow .arrow'),recEl])el.style.display=mk?'':'none';furnRow.style.display='none';invEl.style.display='flex';menu.style.display='none';document.exitPointerLock();refreshInv();fitInv();}
+  const mk=size===3;document.getElementById('howto').style.display=mk?'':'none';document.getElementById('fhowto').style.display='none';for(const el of [craftEl,resultEl,document.querySelector('#craftrow .arrow'),recEl])el.style.display=mk?'':'none';furnRow.style.display='none';invEl.style.display='flex';menu.style.display='none';document.exitPointerLock();refreshInv();fitInv();}
 function fitInv(){const p=document.getElementById('invp');p.style.transform='';const k=Math.min(1,innerHeight*0.96/p.offsetHeight,innerWidth*0.98/p.offsetWidth);p.style.transform=`scale(${k})`;}
 addEventListener('resize',()=>{if(invOpen)fitInv();});
 // 쓰는 법: 아는 학생은 접어 두고, 모르는 학생만 열어요 (한 번 열면 다음에도 열린 채로)
-{const ht=document.getElementById('howto');ht.querySelectorAll('canvas.hi').forEach(cv=>{cv.width=cv.height=32;const [t,n]=cv.dataset.k.split('.');drawIconTo(cv,t==='B'?B[n]:I[n]);});try{ht.open=localStorage.getItem('joseon-howto')==='1';}catch(e){}
+{document.querySelectorAll('#fhowto canvas.hi').forEach(cv=>{cv.width=cv.height=32;const [t,n]=cv.dataset.k.split('.');drawIconTo(cv,t==='B'?B[n]:I[n]);});
+ const fh=document.getElementById('fhowto');try{fh.open=localStorage.getItem('joseon-fhowto')==='1';}catch(e){}
+ fh.addEventListener('toggle',()=>{try{localStorage.setItem('joseon-fhowto',fh.open?'1':'0');}catch(e){}if(invOpen)fitInv();});
+ const ht=document.getElementById('howto');ht.querySelectorAll('canvas.hi').forEach(cv=>{cv.width=cv.height=32;const [t,n]=cv.dataset.k.split('.');drawIconTo(cv,t==='B'?B[n]:I[n]);});try{ht.open=localStorage.getItem('joseon-howto')==='1';}catch(e){}
  ht.addEventListener('toggle',()=>{try{localStorage.setItem('joseon-howto',ht.open?'1':'0');}catch(e){}if(invOpen)fitInv();});}
 function closeInv(relock){if(!invOpen)return;invOpen=false;furnOpen=null;returnCraft();if(cursor){const left=addItem(cursor.id,cursor.n,cursor.d);if(left)dropItem(cursor.id,left,player.pos.x,player.pos.y+1,player.pos.z,null,0.5,cursor.d);cursor=null;}
   invEl.style.display='none';curEl.style.display='none';tipEl.style.display='none';refreshInv();if(relock)canvas.requestPointerLock();else menu.style.display='flex';}
@@ -55093,7 +55114,7 @@ foutEl.onmousedown=e=>{e.preventDefault();const f=furnOpen;if(!f||!f.out)return;
   clickSound();refreshInv();};
 foutEl.onmouseenter=()=>{const s=furnOpen?.out;if(s){tipEl.textContent=nameOf(s.id);tipEl.style.display='block';}};foutEl.onmouseleave=()=>{tipEl.style.display='none';};
 function openFurnace(x,y,z){const k=fkey(x,y,z);if(!furnaces.has(k))furnaces.set(k,{x,y,z,inp:null,fuel:null,out:null,burn:0,burnMax:1,cook:0});
-  furnOpen=furnaces.get(k);openInv(2);furnRow.style.display='flex';document.getElementById('howto').style.display='none';document.getElementById('invtitle').textContent='화로';refreshInv();fitInv();}
+  furnOpen=furnaces.get(k);openInv(2);furnRow.style.display='flex';document.getElementById('howto').style.display='none';document.getElementById('fhowto').style.display='';document.getElementById('invtitle').textContent='화로';refreshInv();fitInv();}
 function drawFurnace(){const f=furnOpen;drawSlot(finEl,f.inp);drawSlot(ffuelEl,f.fuel);drawSlot(foutEl,f.out);
   document.querySelector('#fflame i').style.height=(f.burn>0?Math.ceil(f.burn/f.burnMax*100):0)+'%';
   document.querySelector('#farrow i').style.width=Math.floor(f.cook/COOK_T*100)+'%';}

@@ -53599,7 +53599,7 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
       <p><span class="k"><kbd>Q</kbd></span>손에 든 것 버리기</p>
     </div>
     <div class="kg"><h4>그 밖에</h4>
-      <p><span class="k"><kbd>E</kbd></span>가방</p>
+      <p><span class="k"><kbd>E</kbd></span>가방·만들기</p>
       <p><span class="k"><kbd>F5</kbd></span>시점 바꾸기</p>
       <p><span class="k"><kbd>R</kbd></span>날씨 바꾸기</p>
       <p><span class="k"><kbd>T</kbd></span>시간 빨리 감기</p>
@@ -54384,8 +54384,8 @@ function column(x,z){
   const m=ridged(nB,x*0.0055,z*0.0055,4);
   const d=fbm(nC,x*0.025,z*0.025,3);
   // 조선 탐험대: 대부분 완만한 들판·언덕, 산은 멀리 드문드문 (예전: 산 높이 95)
-  const mount=Math.max(0,c+0.02);
-  let h=SEA+4+c*11+mount*mount*Math.pow(m,2.2)*55+d*2;
+  const mount=Math.max(0,c-0.05);
+  let h=SEA+2.6+c*6+mount*mount*Math.pow(m,2.2)*30+d*1.5;
   h=Math.max(4,Math.min(H-12,Math.floor(h)));
   return h;
 }
@@ -54537,7 +54537,7 @@ function generateChunk(cx,cz){
   }
   // 나무 (경계 넘어가는 것도 포함)
   if(!FLAT)for(let tz=z0-3;tz<z0+CS+3;tz++)for(let tx=x0-3;tx<x0+CS+3;tx++){
-    const fo=forestAt(tx,tz);const dens=fo>0.15?0.035:fo>-0.1?0.008:0.0015;
+    const fo=forestAt(tx,tz);const dens=fo>0.15?0.013:fo>-0.1?0.004:0.001; // 조선 탐험대: 숲을 성기게 (예전 0.035/0.008/0.0015)
     if(hash2(tx,tz,31)>=dens)continue;
     const h=column(tx,tz);if(h<=SEA+1||h>76)continue;
     const slope=Math.max(Math.abs(column(tx+1,tz)-h),Math.abs(column(tx,tz+1)-h));if(slope>=3)continue;
@@ -55082,7 +55082,7 @@ function updateFurnaces(dt){
 const keys={};let locked=false,timeSpeed=1;let lastSpace=0,lastW=0,sprintTap=false;
 addEventListener('keydown',e=>{
   if(tradeOpen||endOpen){if(tradeOpen&&(e.code==='Escape'||e.code==='KeyE')&&!e.repeat)closeTrade();return;}
-  if(e.code==='KeyE'&&!e.repeat){if(invOpen){closeInv(true);return;}if(locked){openInv(2);return;}}
+  if(e.code==='KeyE'&&!e.repeat){if(invOpen){closeInv(true);return;}if(locked){openInv(3);document.getElementById('invtitle').textContent='가방 · 만들기';return;}} // 조선 탐험대: 가방에서도 3×3 만들기
   if(e.code==='Escape'&&invOpen){closeInv(false);return;}
   if(invOpen){if(e.code.startsWith('Digit')){/* 가방에서 숫자: 무시 */}return;}
   keys[e.code]=true;
@@ -56613,9 +56613,9 @@ function questEvent(k){if(k==='kill')Q.kills++;else if(k==='trade')Q.trades++;el
 const hasAny=ids=>ids.some(id=>countItem(id)>0);
 const SWORDS=['IRON','GEM'].map(m=>I['SWORD_'+m]),HOES=TOOL_MATS.map(m=>I['HOE_'+m.key]);
 const CHAPTERS=[
-  {t:'빈손의 나그네',say:'맨손으로는 나무 한 그루 베기도 힘들어요. 제작대를 땅에 놓고 오른쪽 클릭하면 만들 것이 보여요!',reward:[[I.APPLE,4],[I.SWORD_WOOD,1]],goals:[
+  {t:'빈손의 나그네',say:'맨손으로는 나무 한 그루 베기도 힘들어요. E를 눌러 가방을 열면 만들 것이 보여요!',reward:[[I.APPLE,4],[I.SWORD_WOOD,1]],goals:[
     {k:'wood',txt:'통나무 모으기',n:4,cur:()=>countItem(B.LOG)+countItem(B.BIRCH),hint:'나무를 왼쪽 꾹 눌러 베어요. 손으로는 느려요!'},
-    {k:'wpick',txt:'나무 곡괭이 만들기',cur:()=>countItem(I.PICK_WOOD),hint:'들고 온 작업대를 땅에 놓고 오른쪽 클릭해서 만들어요'},
+    {k:'wpick',txt:'나무 곡괭이 만들기',cur:()=>countItem(I.PICK_WOOD),hint:'E를 눌러 가방을 열고 오른쪽 \'지금 만들 것\'을 눌러요'},
     {k:'waxe',txt:'나무 도끼 만들기',cur:()=>countItem(I.AXE_WOOD),hint:'도끼가 있으면 나무를 훨씬 빨리 베요'}]},
   {t:'돌과 불',say:'땅속에는 철이 잠들어 있어요. 불을 피워 녹여야 쓸 수 있지요.',reward:[[B.TORCH,10],[I.COAL,4],[I.BREAD,2]],goals:[
     {k:'spick',txt:'돌 곡괭이 만들기',cur:()=>countItem(I.PICK_STONE),hint:'나무 곡괭이로 돌을 캐면 조약돌이 나와요'},

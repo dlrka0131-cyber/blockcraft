@@ -54991,7 +54991,7 @@ function autoFill(r){if(craftSize<3)return;
   clickSound();refreshInv();}
 // 제작대 위쪽 '지금 할 일': 지금 장에서 만들 것을 순서대로, 놓는 모양과 모자란 재료까지
 const QCRAFT=[
-  {ids:[B.PLANKS,I.STICK,I.PICK_WOOD,I.AXE_WOOD],tip:'통나무 → 판자 → 막대기 → 곡괭이·도끼 순서로 만들어요.'},
+  {ids:[B.PLANKS,I.STICK,I.PICK_WOOD,I.AXE_WOOD],tip:'원목(참나무든 자작나무든) → 판자 → 막대기 → 곡괭이·도끼 순서로 만들어요.'},
   {ids:[I.PICK_STONE,B.FURNACE],tip:'나무 곡괭이로 돌을 캐면 조약돌이 나와요. 화로를 놓고 오른쪽 클릭 → 위 칸에 철광석, 아래 칸에 석탄이나 판자를 넣어요.'},
   {ids:[I.HOE_WOOD,I.BREAD],tip:'괭이로 흙을 눌러 밭을 만들고, 풀을 베면 나오는 씨앗을 심어요.'},
   {ids:[],tip:'이 장은 만들 것이 없어요. 화면 아래 화살표를 따라 초가집 마을을 찾아가요.'},
@@ -55001,7 +55001,10 @@ function lackOf(r){const need=new Map();for(const row of r.pat)for(const ch of r
   for(const [ch,n] of need){const k=r.key[ch];const ids=Array.isArray(k)?k:[k];let have=0;for(const id of ids)have+=countItem(id)+craft.reduce((a,s)=>a+(s&&s.id===id?s.n:0),0);if(have<n)out.push(nameOf(ids[0])+' '+(n-have)+'개');}return out;}
 function drawQuestCraft(){let ch;try{ch=Q.ch;}catch(e){return;}const qc=QCRAFT[ch];if(!qc||!Q.started)return;
   const box=document.createElement('div');box.className='qcraft';box.innerHTML=`<h4>제${ch+1}장 · 지금 만들 것</h4><p>${qc.tip}</p>`;
-  for(const id of qc.ids){const r=RECIPES.find(x=>x.out[0]===id);if(!r)continue;const have=countItem(id)>0,ok=canMake(r),lack=lackOf(r);
+  for(let id of qc.ids){
+    // 판자: 자작나무 원목이 더 많으면 자작나무 판자로 보여 줘요 (판자는 둘 다 '판자'로 쳐요)
+    if(id===B.PLANKS&&countItem(B.BIRCH)>countItem(B.LOG))id=B.BIRCH_PLANKS;
+    const r=RECIPES.find(x=>x.out[0]===id);if(!r)continue;const have=(id===B.PLANKS||id===B.BIRCH_PLANKS)?PL.some(p=>countItem(p)>0):countItem(id)>0,ok=canMake(r),lack=lackOf(r);
     const d=document.createElement('div');d.className='qr'+(have?' have':ok?' ok':'');
     const ic=document.createElement('canvas');ic.width=ic.height=64;drawIconTo(ic,id);d.appendChild(ic);
     const mid=document.createElement('div');mid.className='qtxt';mid.innerHTML=`<b>${nameOf(id)}${r.out[1]>1?' ×'+r.out[1]:''}</b><small>${have?'✔ 이미 있어요':ok?'누르면 재료가 저절로 놓여요':'모자라요: '+lack.join(', ')}</small>`;d.appendChild(mid);

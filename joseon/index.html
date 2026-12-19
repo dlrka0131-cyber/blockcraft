@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>블록크래프트: 조선 탐험대</title>
+<title>블록크래프트 조선 탐험대 (천년누리)</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:'OnePop';src:url('onepop.woff2') format('woff2');}
@@ -53556,7 +53556,7 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
 <div id="menu"><div id="panel">
   <p class="brand">블록크래프트</p>
   <h1 class="nuri"><span>조</span><span>선</span> <span>탐</span><span>험</span><span>대</span></h1>
-  <p class="namemean">빈손의 나그네가 되어 요괴가 사는 조선 땅을 탐험해요</p>
+  <p class="namemean"><b>천년누리</b> · 천 년 동안 이어져 온 조선의 땅<i>빈손의 나그네가 되어 요괴가 사는 천년누리를 탐험해요</i></p>
   <button id="play" class="after">클릭해서 시작</button>
   <div id="intro">
     <button id="scrollopen" class="seal"><span class="sealmark">探</span><b>옛이야기 펼치기</b><small>눌러서 열어요</small></button>
@@ -53620,7 +53620,7 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
       <div class="gc "><canvas class="ic" data-k="I.YEOUIJU"></canvas><div><b>여섯 장의 모험</b><p>오른쪽 위에 지금 할 일이</p><p>나와요. 하나씩 해내요!</p></div></div>
     </div>
     <div class="gnote">한 장을 끝내면 <em>보상</em>을 받고 다음 장이 열려요.<br>마지막 6장에서 이무기를 하늘로 보내면 <em>용오름</em>!</div>
-    <div class="gnote">오른쪽 위 시계는 <em>플레이 시간</em>이에요. 메뉴를 열면 멈춰요.<br><strong>60분 안에 용오름</strong>에 도전해 봐요!</div>
+    <div class="gnote">오른쪽 위 시계는 <em>플레이 시간</em>이에요. 메뉴를 열면 멈춰요.<br><strong>40분 안에 용오름</strong>에 도전해 봐요!</div>
     <div class="gnote">처음부터 다시 하려면 시작 화면의 <em>새로 만들기</em>를 눌러요.<br><strong>지금 세계는 사라져요!</strong></div>
   </section>
   <section>
@@ -55607,7 +55607,7 @@ const MOB={
   chicken:{name:'닭',hp:4,w:0.2,h:0.7,speed:1.1,jump:7.2,drops:()=>[[I.CHICKEN,1],[I.FEATHER,Math.floor(Math.random()*3)]]},
   rabbit:{name:'토끼',hp:3,w:0.2,h:0.5,speed:2.4,jump:6.2,hop:1,drops:()=>[[I.RABBIT,1]]},
   duck:{name:'오리',hp:4,w:0.22,h:0.7,speed:1.1,jump:7.2,swim:1,drops:()=>[[I.FEATHER,1+Math.floor(Math.random()*2)],[I.CHICKEN,Math.random()<0.5?1:0]]},
-  dokkaebi:{name:'도깨비',hp:18,w:0.3,h:1.95,speed:3.1,jump:7.6,hostile:true,dmg:3,drops:()=>[[I.CLUB,1],[I.HORN,Math.random()<0.4?1:0]]},
+  dokkaebi:{name:'도깨비',hp:18,w:0.3,h:1.95,speed:3.1,jump:7.6,hostile:true,dmg:3,drops:()=>[[I.CLUB,1],[I.HORN,Math.random()<0.6?1:0]]},
   wisp:{name:'도깨비불',hp:6,w:0.25,h:0.6,speed:3.4,jump:0,hostile:true,fly:1,dmg:2,drops:()=>[[I.WISP,1]]},
   // ----- 3단계 몹 (마스터) -----
   zombie:{name:'달걀귀신',hp:20,w:0.3,h:1.95,speed:2.5,jump:7.6,hostile:true,dmg:3,burnsSun:1,armsUp:1,
@@ -55619,7 +55619,7 @@ const MOB={
   smith:{name:'대장장이',hp:20,w:0.3,h:1.9,speed:1.6,jump:7.6,villager:1,drops:()=>[]},
   merchant:{name:'장사꾼',hp:20,w:0.3,h:1.9,speed:1.6,jump:7.6,villager:1,drops:()=>[]},
   haetae:{name:'해태',hp:100,w:0.7,h:2.1,speed:2.2,jump:8,guard:1,dmg:4,drops:()=>[[B.STONE,3]]},
-  imugi:{name:'이무기',hp:120,w:0.6,h:1.25,speed:9,jump:0,hostile:true,boss:1,dmg:7,drops:()=>[]},
+  imugi:{name:'이무기',hp:90,w:0.6,h:1.25,speed:9,jump:0,hostile:true,boss:1,dmg:7,drops:()=>[]},
   spider:{name:'어둑시니',hp:16,w:0.65,h:0.9,speed:3.4,jump:7.2,hostile:true,dmg:2,climb:1,drops:()=>[[I.STRING,1+Math.floor(Math.random()*2)]]},
 };
 function buildMob(type){
@@ -56330,7 +56330,7 @@ function lightning(){
 }
 
 // ================= 낮과 밤 =================
-let dayTime=save?.time??0.3;const DAY_LEN=300; // 천년누리: 하루 5분 (밤이 더 자주)
+let dayTime=save?.time??0.3;const DAY_LEN=240; // 조선 탐험대: 하루 4분 (40분 안에 엔딩)
 // 항상 낮: 켜면 아침이 빨리 와서 낮 12시에 멈춤 (세계가 바뀌어도 기억)
 let alwaysDay=false; // 천년누리: 밤이 꼭 와요 (도깨비 뿔·괴물 퀘스트)
 const dayBtn=document.getElementById('daybtn');dayBtn.style.display='none';
@@ -56517,7 +56517,7 @@ requestAnimationFrame(frame);
 // 처음엔 이야기를 끝까지 읽어야 시작 버튼·조작법·세계 만들기가 나와요
 const STORY_KEY='cheonnyeon-nuri-story';
 const TALE=[
-  '아주 먼 옛날 {조선} 땅 어딘가에, 네모난 블록으로 이루어진 산과 마을이 있었어요. 그곳에는 옛이야기 속 요괴들이 아직 살고 있었지요.',
+  '아주 먼 옛날 조선 땅 어딘가에, 네모난 블록으로 이루어진 산과 마을이 있었어요. 사람들은 이곳을 {천년누리}라고 불렀어요. 천 년 동안 이어져 온 세상이라는 뜻이에요.',
   '이 땅 깊은 곳에는 {이무기} 한 마리가 잠들어 있어요. 천 년을 기다리면 용이 되어 하늘로 오를 수 있었지요.',
   '그런데 기다림이 너무 길었던 걸까요? 욕심이 커진 이무기는 자기 힘을 {여의주 구슬} 네 개에 나눠 숨겨 버렸어요.',
   '그 뒤로 밤마다 {도깨비}와 {도깨비불}이 깨어나 초가집 마을을 기웃거려요. 마을을 지키는 {해태} 혼자서는 힘이 부쳐요.',
@@ -56575,25 +56575,25 @@ const hasAny=ids=>ids.some(id=>countItem(id)>0);
 const SWORDS=['IRON','GEM'].map(m=>I['SWORD_'+m]),HOES=TOOL_MATS.map(m=>I['HOE_'+m.key]);
 const CHAPTERS=[
   {t:'빈손의 나그네',say:'맨손으로는 나무 한 그루 베기도 힘들어요. 도구부터 만들어 볼까요?',reward:[[I.APPLE,4]],goals:[
-    {k:'wood',txt:'통나무 모으기',n:6,cur:()=>countItem(B.LOG)+countItem(B.BIRCH),hint:'나무를 왼쪽 꾹 눌러 베어요. 손으로는 느려요!'},
+    {k:'wood',txt:'통나무 모으기',n:4,cur:()=>countItem(B.LOG)+countItem(B.BIRCH),hint:'나무를 왼쪽 꾹 눌러 베어요. 손으로는 느려요!'},
     {k:'wpick',txt:'나무 곡괭이 만들기',cur:()=>countItem(I.PICK_WOOD),hint:'들고 온 작업대를 땅에 놓고 오른쪽 클릭해서 만들어요'},
     {k:'waxe',txt:'나무 도끼 만들기',cur:()=>countItem(I.AXE_WOOD),hint:'도끼가 있으면 나무를 훨씬 빨리 베요'}]},
-  {t:'돌과 불',say:'땅속에는 철이 잠들어 있어요. 불을 피워 녹여야 쓸 수 있지요.',reward:[[B.TORCH,10],[I.COAL,4]],goals:[
+  {t:'돌과 불',say:'땅속에는 철이 잠들어 있어요. 불을 피워 녹여야 쓸 수 있지요.',reward:[[B.TORCH,10],[I.COAL,4],[I.BREAD,2]],goals:[
     {k:'spick',txt:'돌 곡괭이 만들기',cur:()=>countItem(I.PICK_STONE),hint:'나무 곡괭이로 돌을 캐면 조약돌이 나와요'},
     {k:'furn',txt:'화로 만들기',cur:()=>countItem(B.FURNACE),hint:'조약돌 8개를 가운데만 비우고 둘러요'},
-    {k:'iron',txt:'철 녹이기',n:3,cur:()=>countItem(I.IRON),hint:'철광석을 돌 곡괭이로 캐서 화로에 넣어요'}]},
+    {k:'iron',txt:'철 녹이기',n:2,cur:()=>countItem(I.IRON),hint:'철광석을 돌 곡괭이로 캐서 화로에 넣어요'}]},
   {t:'배고픈 나그네',say:'배가 고프면 힘이 나지 않아요. 밭을 일궈 먹을 것을 마련해요.',reward:[[I.CARROT,4]],goals:[
     {k:'hoe',txt:'괭이 만들기',cur:()=>HOES.reduce((a,id)=>a+countItem(id),0),hint:'괭이로 흙을 누르면 밭이 돼요'},
-    {k:'wheat',txt:'밀 모으기',n:9,cur:()=>countItem(I.WHEAT),hint:'씨앗은 풀을 베면 나와요. 물 가까이에 심어요'},
+    {k:'wheat',txt:'밀 모으기',n:6,cur:()=>countItem(I.WHEAT),hint:'씨앗은 풀을 베면 나와요. 물 가까이에 심어요'},
     {k:'bread',txt:'빵 굽기',cur:()=>countItem(I.BREAD),hint:'밀 3개를 가로로 나란히 놓아요'}]},
-  {t:'초가집 마을',say:'근처 어딘가에 초가집 마을이 있대요. 주민들이 엽전으로 물건을 바꿔 준대요.',reward:[[I.YEOPJEON,2]],goals:[
+  {t:'초가집 마을',say:'근처 어딘가에 초가집 마을이 있대요. 주민들이 엽전으로 물건을 바꿔 준대요.',reward:[[I.YEOPJEON,4]],goals:[
     {k:'village',txt:'초가집 마을 찾기',cur:()=>Q.village?1:0,hint:'아래 화살표를 따라가요',compass:1},
     {k:'trade',txt:'주민과 물건 바꾸기',cur:()=>Q.trades,hint:'주민을 오른쪽 클릭해요'},
-    {k:'coin',txt:'엽전 모으기',n:5,cur:()=>countItem(I.YEOPJEON),hint:'농부는 밀 6개, 대장장이는 석탄 5개를 엽전 1개로 바꿔 줘요'}]},
-  {t:'밤을 지키는 나그네',say:'밤이 되면 도깨비들이 마을로 내려와요. 마을을 지켜 주세요!',reward:[[I.ARROW,16],[I.BREAD,4]],goals:[
+    {k:'coin',txt:'엽전 모으기',n:3,cur:()=>countItem(I.YEOPJEON),hint:'농부는 밀 6개, 대장장이는 석탄 5개를 엽전 1개로 바꿔 줘요'}]},
+  {t:'밤을 지키는 나그네',say:'밤이 되면 도깨비들이 마을로 내려와요. 마을을 지켜 주세요!',reward:[[I.ARROW,16],[I.BREAD,4],[I.GEM,1]],goals:[
     {k:'sword',txt:'철 칼 만들기',cur:()=>SWORDS.reduce((a,id)=>a+countItem(id),0),hint:'철 2개와 막대기 1개를 세로로 놓아요'},
     {k:'bow',txt:'활 만들기',cur:()=>countItem(I.BOW),hint:'막대기 3개와 그림자 실 3개. 어둑시니가 떨어뜨리고, 장사꾼도 팔아요'},
-    {k:'kill',txt:'밤 괴물 물리치기',n:6,cur:()=>Q.kills,hint:'밤에 나오는 괴물을 물리쳐요. 해태 곁이 안전해요'},
+    {k:'kill',txt:'밤 괴물 물리치기',n:4,cur:()=>Q.kills,hint:'밤에 나오는 괴물을 물리쳐요. 해태 곁이 안전해요'},
     {k:'horn',txt:'도깨비 뿔 모으기',n:2,cur:()=>countItem(I.HORN),hint:'도깨비가 떨어뜨려요. 장사꾼도 엽전 4개에 팔아요'}]},
   {t:'용오름',say:'이제 이무기를 깨울 차례예요. 용 제단과 부적을 준비해요.',reward:[],goals:[
     {k:'gpick',txt:'보석 곡괭이 만들기',cur:()=>countItem(I.PICK_GEM),hint:'보석은 깊은 동굴 아래쪽에 있어요. 대장장이도 엽전 6개에 팔아요'},

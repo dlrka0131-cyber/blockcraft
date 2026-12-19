@@ -56653,9 +56653,11 @@ const CHAPTERS=[
     {k:'wpick',txt:'나무 곡괭이 만들기',cur:()=>countItem(I.PICK_WOOD),hint:'E를 눌러 가방을 열고 오른쪽 \'지금 만들 것\'을 눌러요'},
     {k:'waxe',txt:'나무 도끼 만들기',cur:()=>countItem(I.AXE_WOOD),hint:'도끼가 있으면 나무를 훨씬 빨리 베요'}]},
   {t:'돌과 불',say:'땅속에는 철이 잠들어 있어요. 불을 피워 녹여야 쓸 수 있지요.',reward:[[B.TORCH,10],[I.COAL,4],[I.BREAD,2]],goals:[
-    {k:'spick',txt:'돌 곡괭이 만들기',cur:()=>countItem(I.PICK_STONE),hint:'나무 곡괭이로 돌을 캐면 조약돌이 나와요'},
+    {k:'cobble',txt:'조약돌 모으기',n:11,cur:()=>countItem(B.COBBLE)+(Q.done.spick?3:0)+(Q.done.furn?8:0),hint:'땅을 3~4칸 파 내려가면 회색 돌이 나와요. 나무 곡괭이로 캐면 조약돌!'},
+    {k:'spick',txt:'돌 곡괭이 만들기',cur:()=>countItem(I.PICK_STONE),hint:'E를 눌러 조약돌 3개 + 막대기 2개로 만들어요'},
     {k:'furn',txt:'화로 만들기',cur:()=>countItem(B.FURNACE),hint:'조약돌 8개를 가운데만 비우고 둘러요'},
-    {k:'iron',txt:'철 녹이기',n:2,cur:()=>countItem(I.IRON),hint:'철광석을 돌 곡괭이로 캐서 화로에 넣어요'}]},
+    {k:'rawiron',txt:'철 원석 캐기',n:2,cur:()=>Math.max(countItem(I.RAW_IRON),countItem(I.IRON)),hint:'살구색 점이 박힌 돌이 철광석이에요. 돌 곡괭이로 캐요'},
+    {k:'iron',txt:'철 녹이기',n:2,cur:()=>countItem(I.IRON),hint:'화로를 놓고 오른쪽 클릭 → 위 칸에 철 원석, 아래 칸에 석탄이나 판자'}]},
   {t:'배고픈 나그네',say:'배가 고프면 힘이 나지 않아요. 밭을 일궈 먹을 것을 마련해요.',reward:[[I.CARROT,4]],goals:[
     {k:'hoe',txt:'괭이 만들기',cur:()=>HOES.reduce((a,id)=>a+countItem(id),0),hint:'괭이로 흙을 누르면 밭이 돼요'},
     {k:'wheat',txt:'밀 모으기',n:6,cur:()=>countItem(I.WHEAT),hint:'씨앗은 풀을 베면 나와요. 물 가까이에 심어요'},

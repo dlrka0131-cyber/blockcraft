@@ -473,6 +473,22 @@ canvas#game{display:block;width:100%;height:100%;}
 #panel h1.nuri{font-size:104px;letter-spacing:4px;}
 #panel h1.nuri span+span{margin-left:2px;}
 .namemean{font-size:20px;}
+
+/* 제작대: 지금 장에서 만들 것 */
+#recipes{width:330px;}
+.qcraft{background:#2a2212;border:2px solid #f6c45a;border-radius:12px;padding:10px 10px 6px;margin-bottom:12px;}
+.qcraft h4{margin:0 0 4px;font-family:'Maple','OnePop',sans-serif;font-weight:400;font-size:17px;color:#ffd34a;}
+.qcraft p{margin:0 0 8px;font-size:13px;line-height:1.45;color:#f3e6c8;}
+.qcraft .qr{display:flex;align-items:center;gap:8px;padding:6px;border-radius:9px;cursor:pointer;background:rgba(0,0,0,.25);margin-bottom:6px;}
+.qcraft .qr:hover{background:rgba(255,255,255,.12);}
+.qcraft .qr.ok{outline:2px solid #8ff0a6;}
+.qcraft .qr.have{opacity:.55;}
+.qcraft .qr>canvas{width:36px;height:36px;image-rendering:pixelated;flex:none;}
+.qcraft .qtxt{flex:1;font-size:14px;}
+.qcraft .qtxt small{display:block;font-size:12px;color:#cfd8ea;margin-top:2px;}
+.qcraft .qr.ok .qtxt small{color:#8ff0a6;}
+.qcraft .qgrid{display:grid;grid-template-columns:repeat(3,18px);gap:2px;flex:none;}
+.qcraft .qgrid canvas{width:18px;height:18px;background:rgba(255,255,255,.12);border-radius:3px;image-rendering:pixelated;}
 </style>
 <script type="text/plain" id="three-src">/**
  * @license
@@ -54367,8 +54383,9 @@ function column(x,z){
   const c=fbm(nA,x*0.0022,z*0.0022,4);
   const m=ridged(nB,x*0.0055,z*0.0055,4);
   const d=fbm(nC,x*0.025,z*0.025,3);
-  const mount=Math.max(0,c+0.15);
-  let h=SEA+5+c*16+mount*mount*Math.pow(m,2.2)*95+d*3;
+  // 조선 탐험대: 대부분 완만한 들판·언덕, 산은 멀리 드문드문 (예전: 산 높이 95)
+  const mount=Math.max(0,c+0.02);
+  let h=SEA+4+c*11+mount*mount*Math.pow(m,2.2)*55+d*2;
   h=Math.max(4,Math.min(H-12,Math.floor(h)));
   return h;
 }
@@ -54972,7 +54989,26 @@ function autoFill(r){if(craftSize<3)return;
   returnCraft();
   r.pat.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch===' ')return;const k=r.key[ch];const ids=Array.isArray(k)?k:[k];const id=ids.find(i=>countItem(i)>0);takeItem(id,1);craft[y*craftSize+x]={id,n:1};}));
   clickSound();refreshInv();}
-function drawRecipes(){recEl.innerHTML='<h3>만드는 법</h3>';
+// 제작대 위쪽 '지금 할 일': 지금 장에서 만들 것을 순서대로, 놓는 모양과 모자란 재료까지
+const QCRAFT=[
+  {ids:[B.PLANKS,I.STICK,I.PICK_WOOD,I.AXE_WOOD],tip:'통나무 → 판자 → 막대기 → 곡괭이·도끼 순서로 만들어요.'},
+  {ids:[I.PICK_STONE,B.FURNACE],tip:'나무 곡괭이로 돌을 캐면 조약돌이 나와요. 화로를 놓고 오른쪽 클릭 → 위 칸에 철광석, 아래 칸에 석탄이나 판자를 넣어요.'},
+  {ids:[I.HOE_WOOD,I.BREAD],tip:'괭이로 흙을 눌러 밭을 만들고, 풀을 베면 나오는 씨앗을 심어요.'},
+  {ids:[],tip:'이 장은 만들 것이 없어요. 화면 아래 화살표를 따라 초가집 마을을 찾아가요.'},
+  {ids:[I.SWORD_IRON,I.BOW,I.ARROW],tip:'그림자 실은 어둑시니가 떨어뜨려요. 마을 장사꾼에게 엽전으로 살 수도 있어요.'},
+  {ids:[I.PICK_GEM,I.BUCKET,B.ALTAR,I.TALISMAN],tip:'양동이로 물을 떠서 깊은 동굴의 용암에 부으면 흑요석이 생겨요.'}];
+function lackOf(r){const need=new Map();for(const row of r.pat)for(const ch of row)if(ch!==' ')need.set(ch,(need.get(ch)||0)+1);const out=[];
+  for(const [ch,n] of need){const k=r.key[ch];const ids=Array.isArray(k)?k:[k];let have=0;for(const id of ids)have+=countItem(id)+craft.reduce((a,s)=>a+(s&&s.id===id?s.n:0),0);if(have<n)out.push(nameOf(ids[0])+' '+(n-have)+'개');}return out;}
+function drawQuestCraft(){let ch;try{ch=Q.ch;}catch(e){return;}const qc=QCRAFT[ch];if(!qc||!Q.started)return;
+  const box=document.createElement('div');box.className='qcraft';box.innerHTML=`<h4>제${ch+1}장 · 지금 만들 것</h4><p>${qc.tip}</p>`;
+  for(const id of qc.ids){const r=RECIPES.find(x=>x.out[0]===id);if(!r)continue;const have=countItem(id)>0,ok=canMake(r),lack=lackOf(r);
+    const d=document.createElement('div');d.className='qr'+(have?' have':ok?' ok':'');
+    const ic=document.createElement('canvas');ic.width=ic.height=64;drawIconTo(ic,id);d.appendChild(ic);
+    const mid=document.createElement('div');mid.className='qtxt';mid.innerHTML=`<b>${nameOf(id)}${r.out[1]>1?' ×'+r.out[1]:''}</b><small>${have?'✔ 이미 있어요':ok?'누르면 재료가 저절로 놓여요':'모자라요: '+lack.join(', ')}</small>`;d.appendChild(mid);
+    const g=document.createElement('div');g.className='qgrid';for(let y=0;y<3;y++)for(let x=0;x<3;x++){const c=document.createElement('canvas');c.width=c.height=32;const chr=(r.pat[y]||'')[x];if(chr&&chr!==' '){const k=r.key[chr];drawIconTo(c,Array.isArray(k)?k[0]:k);}g.appendChild(c);}
+    d.appendChild(g);d.onclick=()=>autoFill(r);box.appendChild(d);}
+  recEl.appendChild(box);}
+function drawRecipes(){recEl.innerHTML='';drawQuestCraft();recEl.insertAdjacentHTML('beforeend','<h3>만드는 법 (전체)</h3>');
   for(const r of RECIPES){const d=document.createElement('div');const ok=canMake(r);d.className='r'+(ok?'':' no');
     const cv=document.createElement('canvas');cv.width=cv.height=64;drawIconTo(cv,r.out[0]);d.appendChild(cv);
     const ings=new Map();for(const row of r.pat)for(const ch of row)if(ch!==' ')ings.set(ch,(ings.get(ch)||0)+1);
@@ -56573,7 +56609,7 @@ function questEvent(k){if(k==='kill')Q.kills++;else if(k==='trade')Q.trades++;el
 const hasAny=ids=>ids.some(id=>countItem(id)>0);
 const SWORDS=['IRON','GEM'].map(m=>I['SWORD_'+m]),HOES=TOOL_MATS.map(m=>I['HOE_'+m.key]);
 const CHAPTERS=[
-  {t:'빈손의 나그네',say:'맨손으로는 나무 한 그루 베기도 힘들어요. 도구부터 만들어 볼까요?',reward:[[I.APPLE,4]],goals:[
+  {t:'빈손의 나그네',say:'맨손으로는 나무 한 그루 베기도 힘들어요. 제작대를 땅에 놓고 오른쪽 클릭하면 만들 것이 보여요!',reward:[[I.APPLE,4]],goals:[
     {k:'wood',txt:'통나무 모으기',n:4,cur:()=>countItem(B.LOG)+countItem(B.BIRCH),hint:'나무를 왼쪽 꾹 눌러 베어요. 손으로는 느려요!'},
     {k:'wpick',txt:'나무 곡괭이 만들기',cur:()=>countItem(I.PICK_WOOD),hint:'들고 온 작업대를 땅에 놓고 오른쪽 클릭해서 만들어요'},
     {k:'waxe',txt:'나무 도끼 만들기',cur:()=>countItem(I.AXE_WOOD),hint:'도끼가 있으면 나무를 훨씬 빨리 베요'}]},

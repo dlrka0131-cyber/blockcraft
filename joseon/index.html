@@ -53645,7 +53645,7 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
     <h2>설명서</h2>
     <button data-p="0" class="on">조선 탐험대</button>
     <button data-p="1">처음 해 보기</button>
-    <button data-p="2">제작대</button>
+    <button data-p="2">만들기</button>
     <button data-p="3">동물 친구</button>
     <button data-p="4">조심해요</button>
     <button data-p="5">도구 · 화로</button>
@@ -53661,7 +53661,7 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
   <section>
     <h3>조선 탐험대는 어떤 세계?</h3>
     <div class="gcards">
-      <div class="gc "><canvas class="ic" data-k="I.CLUB"></canvas><div><b>빈손으로 시작</b><p>작업대 하나만 들고 와요.</p><p>캐서 모으고 만들어요.</p></div></div>
+      <div class="gc "><canvas class="ic" data-k="I.CLUB"></canvas><div><b>빈손으로 시작</b><p>아무것도 없이 시작해요.</p><p>캐서 모으고 가방에서 만들어요.</p></div></div>
       <div class="gc "><canvas class="ic" data-k="B.LOG"></canvas><div><b>산·바다·숲·동굴</b><p>처음 선 곳 근처에</p><p>초가집 마을이 있어요.</p></div></div>
       <div class="gc "><canvas class="ic" data-k="I.HORN"></canvas><div><b>밤이 와요</b><p>밤엔 도깨비가 나와요.</p><p>횃불과 집을 준비해요.</p></div></div>
       <div class="gc "><canvas class="ic" data-k="I.YEOUIJU"></canvas><div><b>여섯 장의 모험</b><p>오른쪽 위에 지금 할 일이</p><p>나와요. 하나씩 해내요!</p></div></div>
@@ -53674,24 +53674,23 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
     <h3>모험 모드, 이렇게 해 봐요</h3>
     <ol class="steps">
       <li><span class="n">1</span><div class="sb"><b>나무를 캐요</b><p>나무를 보고 <span class="ms l"></span> 꾹!</p></div><canvas class="ic" data-k="B.LOG"></canvas></li>
-      <li><span class="n">2</span><div class="sb"><b>제작대를 놓아요</b><p>처음 받은 제작대를 땅에 <span class="ms r"></span></p></div><canvas class="ic" data-k="B.TABLE"></canvas></li>
-      <li><span class="n">3</span><div class="sb"><b>판자를 만들어요</b><p>제작대에 <span class="ms r"></span> 하고 원목을 넣어요.</p></div><div class="rg" data-pat="L" data-key="L:B.LOG" data-out="B.PLANKS"></div></li>
+      <li><span class="n">2</span><div class="sb"><b>가방을 열어요</b><p><kbd>E</kbd> 를 누르면 만들기 칸 9개가 열려요.</p></div><div class="nine"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
+      <li><span class="n">3</span><div class="sb"><b>판자를 만들어요</b><p>만들기 칸에 원목을 넣어요.</p></div><div class="rg" data-pat="L" data-key="L:B.LOG" data-out="B.PLANKS"></div></li>
             <li><span class="n">4</span><div class="sb"><b>막대기를 만들어요</b><p>판자 2개를 위아래로!</p></div><div class="rg" data-pat="P,P" data-key="P:B.PLANKS" data-out="I.STICK"></div></li>
       <li><span class="n">5</span><div class="sb"><b>횃불을 만들어요</b><p>석탄 위, 막대기 아래!</p></div><div class="rg" data-pat="C,S" data-key="C:I.COAL;S:I.STICK" data-out="B.TORCH"></div></li>
       <li><span class="n">6</span><div class="sb"><b>집에 숨어요</b><p>밤에는 도깨비가 와요.</p></div><canvas class="ic" data-k="B.COBBLE"></canvas></li>
     </ol>
   </section>
   <section>
-    <h3>제작대 쓰는 법</h3>
+    <h3>가방에서 만드는 법</h3>
     <ol class="steps">
-      <li><span class="n">1</span><div class="sb"><b>만들어요</b><p>처음에 1개 받아요.<br>더 필요하면 판자 4개를 네모로!</p></div><div class="rg" data-pat="PP,PP" data-key="P:B.PLANKS" data-out="B.TABLE"></div></li>
-      <li><span class="n">2</span><div class="sb"><b>놓아요</b><p>제작대를 들고 땅에 <span class="ms r"></span></p></div><canvas class="ic" data-k="B.TABLE"></canvas></li>
-      <li><span class="n">3</span><div class="sb"><b>열어요</b><p>제작대에 <span class="ms r"></span> 하면<br>큰 칸 9개가 열려요.</p></div><div class="nine"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
-      <li><span class="n">4</span><div class="sb"><b>골라요</b><p>오른쪽 <em>만드는 법</em>에서<br>만들 것을 눌러요. 재료가 쏙!<br><small>밝은 것만 만들 수 있어요.</small></p></div></li>
-      <li><span class="n">5</span><div class="sb"><b>가져가요</b><p>화살표 옆 칸을 눌러요.<br>다 하면 <kbd>E</kbd> 로 닫아요.</p></div><span class="arrowpic">→<i></i></span></li>
+      <li><span class="n">1</span><div class="sb"><b>열어요</b><p><kbd>E</kbd> 를 누르면 가방과<br>만들기 칸 9개가 열려요.</p></div><div class="nine"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
+      <li><span class="n">2</span><div class="sb"><b>골라요</b><p>오른쪽 <em>지금 만들 것</em>이나 <em>만드는 법</em>에서<br>만들 것을 눌러요. 재료가 쏙!<br><small>밝은 것만 만들 수 있어요.</small></p></div></li>
+      <li><span class="n">3</span><div class="sb"><b>가져가요</b><p>화살표 옆 칸을 눌러요.<br>다 하면 <kbd>E</kbd> 로 닫아요.</p></div><span class="arrowpic">→<i></i></span></li>
       
     </ol>
     
+    <div class="gnote ex"><div class="rg" data-pat="PP,PP" data-key="P:B.PLANKS" data-out="B.TABLE"></div><div><b>제작대 (꼭 필요하진 않아요)</b>판자 4개를 네모로! 집에 놓고 오른쪽 클릭해도 똑같이 만들 수 있어요.</div></div>
     <div class="gnote ex"><div class="rg" data-pat="I I, I " data-key="I:I.IRON" data-out="I.BUCKET"></div><div><b>양동이</b>철 3개를 V 모양으로!</div></div>
   </section>
   <section>
@@ -54882,9 +54881,7 @@ function fixSpawnHeight(){const x=Math.floor(player.pos.x),z=Math.floor(player.p
 // ================= 가방 =================
 const inv=new Array(36).fill(null); // 0~8: 손에 드는 칸
 if(save?.inv)save.inv.forEach((s,i)=>{if(s&&(isBlock(s[0])?BL[s[0]]:ITEM[s[0]]))inv[i]=s[2]?{id:s[0],n:s[1],d:s[2]}:{id:s[0],n:s[1]};});
-else if(!CREATIVE)inv[0]={id:B.TABLE,n:1}; // 자유 모드는 빈손으로 시작(마인크래프트처럼) // 모험 모드는 제작대 1개 들고 시작 (만들기는 제작대에서만)
-// 예전 모험 저장: 제작대를 한 번만 챙겨 줌
-if(save?.inv&&!CREATIVE&&!save.gotTable&&!inv.some(s=>s&&s.id===B.TABLE)){const i=inv.findIndex(s=>!s);if(i>=0)inv[i]={id:B.TABLE,n:1};}
+// 조선 탐험대: 빈손으로 시작 — 만들기는 가방(E)에서 바로 (제작대는 원하면 판자 4개로 만들어 놓을 수 있어요)
 let sel=0;
 const held=()=>inv[sel];
 function addItem(id,n,d){ // d: 도구가 닳은 정도

@@ -55042,7 +55042,7 @@ const QCRAFT=[
   {ids:[I.PICK_STONE,B.FURNACE],tip:'나무 곡괭이로 돌을 캐면 조약돌이 나와요. 화로를 놓고 오른쪽 클릭 → 위 칸에 철광석, 아래 칸에 석탄이나 판자를 넣어요.'},
   {ids:[I.HOE_WOOD,I.BREAD],tip:'괭이로 흙을 눌러 밭을 만들고, 풀을 베면 나오는 씨앗을 심어요.'},
   {ids:[],tip:'이 장은 만들 것이 없어요. 화면 아래 화살표를 따라 초가집 마을을 찾아가요.'},
-  {ids:[I.SWORD_IRON,I.BOW,I.ARROW],tip:'그림자 실은 어둑시니가 떨어뜨려요. 마을 장사꾼에게 엽전으로 살 수도 있어요.'},
+  {ids:[I.SWORD_IRON,I.BOW,I.ARROW],tip:'철 칼은 철 2개 + 막대기 1개. 철이 모자라면 땅속 철광석(살구색 점)을 돌 곡괭이로 캐서 화로에 녹여요. 그림자 실은 어둑시니가 떨어뜨리고, 장사꾼도 팔아요.'},
   {ids:[I.PICK_GEM,I.BUCKET,B.ALTAR,I.TALISMAN],tip:'양동이로 물을 떠서 깊은 동굴의 용암에 부으면 흑요석이 생겨요.'}];
 function lackOf(r){const need=new Map();for(const row of r.pat)for(const ch of row)if(ch!==' ')need.set(ch,(need.get(ch)||0)+1);const out=[];
   for(const [ch,n] of need){const k=r.key[ch];const ids=Array.isArray(k)?k:[k];let have=0;for(const id of ids)have+=countItem(id)+craft.reduce((a,s)=>a+(s&&s.id===id?s.n:0),0);if(have<n)out.push(nameOf(ids[0])+' '+(n-have)+'개');}return out;}
@@ -56688,7 +56688,7 @@ const CHAPTERS=[
     {k:'trade',txt:'주민과 물건 바꾸기',cur:()=>Q.trades,hint:'주민을 오른쪽 클릭해요'},
     {k:'coin',txt:'엽전 모으기',n:3,cur:()=>countItem(I.YEOPJEON),hint:'농부는 밀 6개, 대장장이는 석탄 5개를 엽전 1개로 바꿔 줘요'}]},
   {t:'밤을 지키는 나그네',say:'밤이 되면 도깨비들이 마을로 내려와요. 마을을 지켜 주세요!',reward:[[I.ARROW,16],[I.BREAD,4],[I.GEM,1]],goals:[
-    {k:'sword',txt:'철 칼 만들기',cur:()=>SWORDS.reduce((a,id)=>a+countItem(id),0),hint:'철 2개와 막대기 1개를 세로로 놓아요'},
+    {k:'sword',txt:'철 칼 만들기',cur:()=>SWORDS.reduce((a,id)=>a+countItem(id),0),hint:'철 2개 + 막대기 1개를 세로로! 철이 없으면: 살구색 점 박힌 돌(철광석)을 돌 곡괭이로 캐서 화로 위 칸에 넣고 녹여요'},
     {k:'bow',txt:'활 만들기',cur:()=>countItem(I.BOW),hint:'막대기 3개와 그림자 실 3개. 어둑시니가 떨어뜨리고, 장사꾼도 팔아요'},
     {k:'kill',txt:'밤 괴물 물리치기',n:4,fresh:1,cur:()=>Q.kills-(Q.killStart??Q.kills),hint:'밤에 나오는 괴물을 물리쳐요. 해태 곁이 안전해요'},
     {k:'horn',txt:'도깨비 뿔 모으기',n:2,cur:()=>countItem(I.HORN),hint:'도깨비가 떨어뜨려요. 장사꾼도 엽전 4개에 팔아요'}]},

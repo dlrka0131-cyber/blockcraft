@@ -578,6 +578,69 @@ canvas#game{display:block;width:100%;height:100%;}
 #dex .bar{width:96px;height:44px;background:#fff;clip-path:polygon(0 30%,62% 30%,62% 0,100% 50%,62% 100%,62% 70%,0 70%);}
 #dex .dmore{font-size:22px;margin:30px 0 0;}
 #dex .deal>span:not(.lab):not(.got){display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
+
+/* ===== 첫 화면 새 디자인 (제미나이 그림, 12-22) — 좌표는 1900×814 그림 기준 ===== */
+#menu{--s:1;overflow:hidden;background:#3b2a3a;backdrop-filter:none;padding:0;}
+#menu #panel{position:absolute;left:50%;top:50%;width:1900px;height:814px;flex:none;transform:translate(-50%,-50%) scale(var(--s));
+  background:url(title_bg.webp) 0 0/1900px 814px no-repeat;}
+#panel>.brand,#panel>h1,#panel>.namemean{display:none;}
+/* 그림에서 오려 낸 단추·카드: --x --y 는 그림 속 자리 */
+#panel #play,#panel .mtabs button,#panel .qlist li,#panel .iconrow .ibtn{position:absolute;left:calc(var(--x)*1px);top:calc(var(--y)*1px);width:calc(var(--w)*1px);height:calc(var(--h)*1px);
+  box-sizing:border-box;margin:0;padding:0;border:0;background:url(title_ui.webp) calc(var(--x)*-1px) calc(var(--y)*-1px)/1900px 814px no-repeat;
+  border-radius:12px;box-shadow:0 6px 14px rgba(40,20,5,.35);transition:translate .12s,box-shadow .12s,filter .12s;}
+#panel #play:hover,#panel .mtabs button:hover,#panel .iconrow .ibtn:hover{translate:0 -3px;transform:none;filter:brightness(1.07);box-shadow:0 0 0 3px #ffd56a,0 10px 18px rgba(40,20,5,.35);}
+#panel #play:active,#panel .mtabs button:active,#panel .iconrow .ibtn:active{translate:0 2px;transform:none;}
+#panel #play{--x:826;--y:297;--w:248;--h:77;font:42px 'Maple','OnePop',sans-serif;letter-spacing:1px;padding-top:4px;color:#fff2d0;text-shadow:0 3px 0 #3f200a,0 4px 8px rgba(0,0,0,.4);}
+#panel .mtabs{display:contents;}
+#panel .mtabs button{--y:394;--h:46;font-size:0;color:transparent;}
+#panel .mtabs button[data-m=story]{--x:690;--w:108;}
+#panel .mtabs button[data-m=keys]{--x:809;--w:83;}
+#panel .mtabs button#dexbtn{--x:904;--w:141;}
+#panel .mtabs button#retell{--x:1056;--w:154;border-style:none;}
+#panel .mtabs button.on{box-shadow:0 0 0 3px #ffc53d,0 0 16px 3px rgba(255,197,61,.55);}
+#panel .story:not(.hide){display:contents;}
+#panel #menutime{position:absolute;left:1092px;top:318px;margin:0;padding:6px 14px;border-radius:12px;background:rgba(62,32,12,.82);color:#ffeac0;font-size:17px;font-weight:700;white-space:nowrap;}
+#panel #menutime:empty{display:none;}
+#panel #menutime b{font-size:20px;}
+#panel .story .qlist{display:contents;}
+#panel .story .qlist li{--w:243;--h:87;opacity:1;text-align:left;}
+#panel .story .qlist li:nth-child(1){--x:572;--y:461;}
+#panel .story .qlist li:nth-child(2){--x:828;--y:461;--w:244;}
+#panel .story .qlist li:nth-child(3){--x:1085;--y:461;}
+#panel .story .qlist li:nth-child(4){--x:572;--y:560;}
+#panel .story .qlist li:nth-child(5){--x:828;--y:560;--w:244;}
+#panel .story .qlist li:nth-child(6){--x:1085;--y:560;}
+/* 글씨는 그림에 있으니 화면에서만 숨김 (읽어 주기용으로는 남김) */
+#panel .story .qlist li>.n,#panel .story .qlist li>b,#panel .story .qlist li>p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0;}
+#panel .story .qlist li .ltime{position:absolute;left:22px;top:51px;margin:0;font-size:15px;font-weight:800;color:#3f7a35;}
+#panel .story .qlist li.done::after{content:'완료';position:absolute;right:-9px;top:-11px;width:46px;height:34px;display:flex;align-items:center;justify-content:center;
+  border:3px solid #c0392b;border-radius:8px;color:#c0392b;font:17px 'Maple','OnePop',sans-serif;rotate:-12deg;background:rgba(255,248,230,.75);}
+#panel .story .qlist li.now{box-shadow:0 0 0 4px #ffb52e,0 0 22px 7px rgba(255,190,60,.6);}
+#panel .story .qlist li.now .ltime{color:#a4540c;}
+#panel .keys{position:absolute;left:950px;top:452px;margin:0;transform:translateX(-50%);gap:12px;}
+#panel .keys .kg{background:rgba(52,28,12,.93);border-color:#c99a55;padding:10px 18px 2px;}
+#panel .keys h4{color:#ffd56a;border-bottom-color:#8a5a2c;margin-bottom:8px;padding-bottom:5px;}
+#panel .keys p{margin-bottom:6px;font-size:16px;}
+#panel .iconrow{display:contents;}
+#panel .iconrow .newset{display:contents;}
+#panel #daybtn,#panel #modebtn,#panel #worldbtn{display:none;}
+#panel .iconrow .ibtn{--y:668;--h:104;--w:113;overflow:visible;}
+#panel #guidebtn{--x:766;}
+#panel #charbtn{--x:893;}
+#panel #newworld{--x:1020;--w:114;}
+#panel .iconrow .ibtn>.svgi{display:none;}
+#panel .iconrow .ibtn>b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+#panel #charbtn canvas{position:absolute;left:30px;top:14px;width:52px;height:52px;margin:0;}
+#panel #charbtn small{top:-10px;right:-10px;background:#6b3a1a;color:#ffeac0;}
+#panel #intro{position:absolute;left:0;top:292px;width:1900px;}
+#panel #intro .seal{margin-top:40px;}
+#panel #tale{margin-top:8px;}
+#panel #quests{margin-top:6px;}
+#panel #quests li{background:rgba(52,28,12,.93);border-color:#c99a55;}
+#panel #quests li p{color:#f0dcb8;}
+#clubHome{background:linear-gradient(#8f5429,#6a3818)!important;border:3px solid #d8a456!important;box-shadow:0 6px 0 #3c1e0a,0 12px 18px rgba(0,0,0,.3)!important;text-shadow:0 2px 0 #3c1e0a!important;}
+#menu #footer{bottom:3px;font-size:15px;}
+#panel #quests h4{width:max-content;margin:0 auto 8px;padding:4px 20px 2px;border-radius:12px;background:rgba(52,28,12,.9);}
 </style>
 <script type="text/plain" id="three-src">/**
  * @license
@@ -56862,9 +56925,13 @@ function updateQuest(dt){
 // 시작 화면 '해야 할 일' 카드에 장별 기록
 function drawMenuTimes(){document.querySelectorAll('.qlist li').forEach((li,i)=>{const ok=i<Q.ch;li.classList.toggle('done',ok);li.classList.toggle('now',i===Q.ch&&Q.started);
   let t=li.querySelector('.ltime');if(!t){t=document.createElement('span');t.className='ltime';li.appendChild(t);}
-  t.textContent=ok?(lapT(i)==null?'해냈어요':`해냈어요 · ${fmtT(lapT(i))}`):i===Q.ch&&Q.started?'지금 하는 장':'';});
+  t.textContent=ok?(lapT(i)==null?'':`걸린 시간 ${fmtT(lapT(i))}`):i===Q.ch&&Q.started?'지금 하는 장':'';});
   const tt=document.getElementById('menutime');if(tt)tt.innerHTML=Q.started?`플레이 시간 <b>${fmtT(Q.time)}</b>`:'';}
 qEl.style.display='';qEl.hidden=true;drawQuest();drawMenuTimes();
+
+// 첫 화면 그림(1900×814)을 창에 꽉 차게 — 남는 쪽은 잘리고 단추는 가운데라 늘 보여요
+function fitMenu(){document.getElementById('menu').style.setProperty('--s',Math.max(innerWidth/1900,innerHeight/814));}
+addEventListener('resize',fitMenu);fitMenu();
 
 // ================= 친구·요괴 도감 + 화로 안내 =================
 // 첫 이야기 뒤에 한 번, 그리고 첫 화면의 '친구·요괴 도감' 단추로 다시 볼 수 있어요

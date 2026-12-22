@@ -523,6 +523,61 @@ canvas#game{display:block;width:100%;height:100%;}
 #fhowto .harrowbar i{position:absolute;left:0;top:0;bottom:0;width:60%;background:#fff;}
 #fhowto .harrowbar.full i{width:100%;}
 #fhowto .hcut small{display:block;color:#ffd34a;font-size:12px;margin-top:2px;}
+
+/* ================= 친구·요괴 도감 + 화로 안내 ================= */
+#dex{position:fixed;inset:0;z-index:40;background:#141b2b;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;font-family:'Maple','OnePop',sans-serif;word-break:keep-all;text-align:center;}
+#dex[hidden]{display:none;}
+#dexstage{width:1366px;height:700px;flex:none;position:relative;}
+#dex[data-page=list] #dexfurn,#dex[data-page=furn] .dexlist{display:none;}
+#dex button{font-family:inherit;cursor:pointer;color:#fff;}
+#dex h2{font-weight:400;font-size:40px;color:#ffd34a;margin:0;padding-top:14px;}
+#dex .dsub{font-size:19px;color:#b9c4da;margin:4px 0 0;}
+#dex .dexrow{display:flex;gap:26px;padding:10px 36px 0;text-align:left;}
+#dex .dleft{width:780px;}
+#dex h4{font-weight:400;font-size:22px;color:#8ff0a6;margin:4px 0 8px;}
+#dex .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+#dex .tile{background:#222c44;border:4px solid transparent;border-radius:16px;height:148px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+#dex .tile:hover{background:#2b3754;}
+#dex .tile.on{border-color:#f6c45a;background:#2f3b5c;}
+#dex .tile img{width:108px;height:108px;}
+#dex .tile b{font-weight:400;font-size:21px;}
+#dexdetail{flex:1;height:520px;background:#f3e2bd;color:#3a2410;border-radius:18px;text-align:center;padding:4px 16px;box-sizing:border-box;}
+#dex .dpic{height:178px;display:flex;align-items:center;justify-content:center;}
+#dex .dpic img{width:184px;height:184px;}
+#dex .dpic.spider{background:radial-gradient(circle,#4a4470,transparent 68%);}
+#dex h3{font-weight:400;font-size:36px;color:#b5361f;margin:0;}
+#dex .who{font-size:18px;margin:0 0 4px;}
+#dex .deal{display:flex;align-items:center;gap:8px;background:#fff6dc;border-radius:12px;padding:4px 10px;margin-top:7px;min-height:52px;font-size:18px;text-align:left;}
+#dex .lab{font-size:14px;color:#8a5a24;width:68px;flex:none;}
+#dex .deal em{font-style:normal;color:#b5361f;}
+#dex .got{display:inline-flex;align-items:center;gap:5px;margin-right:4px;white-space:nowrap;}
+#dex .got canvas{width:32px;height:32px;image-rendering:pixelated;}
+#dex .when{font-size:19px;margin:10px 0 0;line-height:1.35;}
+#dex .when b{font-weight:400;color:#b5361f;}
+#dex .wispart{display:block;width:108px;height:108px;position:relative;filter:drop-shadow(0 0 14px rgba(74,184,255,.8));}
+#dex .wispart::before{content:'';position:absolute;inset:6% 18%;background:linear-gradient(#2a72e8,#4ab8ff 55%,#8fe0ff);clip-path:polygon(50% 0,62% 22%,76% 14%,74% 38%,90% 56%,84% 82%,66% 97%,34% 97%,16% 82%,10% 56%,26% 38%,24% 14%,38% 22%);}
+#dex .wispart::after{content:'';position:absolute;left:34%;top:48%;width:32%;height:32%;background:#eafcff;}
+#dex .dpic .wispart{width:170px;height:170px;}
+#dex .dgo{position:absolute;right:36px;bottom:16px;font-size:26px;border:0;border-radius:14px;padding:12px 30px;background:#f6c45a;color:#3a2410;box-shadow:0 5px 0 #a9761f;}
+#dex .dgo.back{left:36px;right:auto;background:#3a4560;color:#fff;box-shadow:0 5px 0 #222a3d;}
+#dexclose{position:absolute;right:30px;top:20px;font-size:20px;border:0;border-radius:12px;padding:8px 18px;background:#3a4560;z-index:2;}
+#dexclose[hidden]{display:none;}
+#dex .cuts{list-style:none;display:flex;gap:26px;justify-content:center;margin:26px 0 0;padding:0;}
+#dex .cuts li{width:400px;background:#222c44;border-radius:20px;padding:16px 10px 20px;}
+#dex .num{display:inline-block;background:#f6c45a;color:#2a2418;border-radius:10px;font-size:26px;padding:0 18px;}
+#dex .art{height:230px;display:flex;align-items:center;justify-content:center;gap:16px;}
+#dex .cuts p{font-size:25px;line-height:1.5;margin:0;}
+#dex .cuts em{font-style:normal;color:#8ff0a6;}
+#dex canvas.furn{width:150px;height:150px;image-rendering:pixelated;}
+#dex .art .ms{width:52px;height:74px;margin:0;}
+#dex .col{display:flex;flex-direction:column;align-items:center;gap:6px;}
+#dex .art .slot{position:relative;width:84px;height:84px;border:3px solid #4a587a;border-radius:10px;background:#0d1220;box-sizing:border-box;display:flex;align-items:center;justify-content:center;}
+#dex .art .slot canvas{width:60px;height:60px;image-rendering:pixelated;}
+#dex .art .slot b{position:absolute;right:6px;bottom:2px;font-weight:400;font-size:20px;}
+#dex .fire{width:30px;height:36px;background:linear-gradient(#ffe680,#ff8a1c 60%,#e2400e);clip-path:polygon(50% 0,72% 28%,92% 58%,82% 92%,50% 100%,18% 92%,8% 58%,28% 28%);}
+#dex .bar{width:96px;height:44px;background:#fff;clip-path:polygon(0 30%,62% 30%,62% 0,100% 50%,62% 100%,62% 70%,0 70%);}
+#dex .dmore{font-size:22px;margin:30px 0 0;}
+#dex .deal>span:not(.lab):not(.got){display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
 </style>
 <script type="text/plain" id="three-src">/**
  * @license
@@ -53633,7 +53688,7 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
     <div id="quests" class="hide"><h4>나그네가 해낼 여섯 장</h4><ol><li><span class="n">1장</span><b>빈손의 나그네</b><p>나무를 베어 첫 도구를 만들어요</p></li><li><span class="n">2장</span><b>돌과 불</b><p>화로에 철을 녹여요</p></li><li><span class="n">3장</span><b>배고픈 나그네</b><p>밭을 일궈 빵을 구워요</p></li><li><span class="n">4장</span><b>초가집 마을</b><p>마을에서 엽전으로 물건을 바꿔요</p></li><li><span class="n">5장</span><b>밤을 지키는 나그네</b><p>칼과 활로 도깨비를 물리쳐요</p></li><li><span class="n">6장</span><b>용오름</b><p>여의주를 깨뜨려 이무기를 하늘로!</p></li></ol>
       <button id="ready">모험 준비 끝!</button></div>
   </div>
-  <div class="after mtabs"><button data-m="story" class="on">해야 할 일</button><button data-m="keys">조작법</button><button id="retell">이야기 다시 보기</button></div>
+  <div class="after mtabs"><button data-m="story" class="on">해야 할 일</button><button data-m="keys">조작법</button><button id="dexbtn">친구·요괴 도감</button><button id="retell">이야기 다시 보기</button></div>
   <div class="after story"><p id="menutime"></p><ol class="qlist"><li><span class="n">1장</span><b>빈손의 나그네</b><p>나무를 베어 첫 도구를 만들어요</p></li><li><span class="n">2장</span><b>돌과 불</b><p>화로에 철을 녹여요</p></li><li><span class="n">3장</span><b>배고픈 나그네</b><p>밭을 일궈 빵을 구워요</p></li><li><span class="n">4장</span><b>초가집 마을</b><p>마을에서 엽전으로 물건을 바꿔요</p></li><li><span class="n">5장</span><b>밤을 지키는 나그네</b><p>칼과 활로 도깨비를 물리쳐요</p></li><li><span class="n">6장</span><b>용오름</b><p>여의주를 깨뜨려 이무기를 하늘로!</p></li></ol></div>
   <div class="after keys hide">
     <div class="kg"><h4>움직이기</h4>
@@ -53848,6 +53903,28 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
     </div>
   </section>
   </div>
+</div></div>
+<div id="dex" hidden data-page="list"><div id="dexstage">
+  <button id="dexclose">닫기 ✕</button>
+  <section class="dexlist">
+    <h2>천년누리에서 만나는 친구와 요괴</h2><p class="dsub">궁금한 얼굴을 눌러 보세요</p>
+    <div class="dexrow">
+      <div class="dleft"><h4>마을</h4><div class="tiles"><button class="tile" data-d="farmer"></button><button class="tile" data-d="smith"></button><button class="tile" data-d="merchant"></button><button class="tile" data-d="haetae"></button></div>
+        <h4>요괴</h4><div class="tiles"><button class="tile" data-d="dokkaebi"></button><button class="tile" data-d="spider"></button><button class="tile" data-d="skeleton"></button><button class="tile" data-d="wisp"></button><button class="tile" data-d="zombie"></button><button class="tile" data-d="imugi"></button></div></div>
+      <div id="dexdetail"></div>
+    </div>
+    <button id="dexnext" class="dgo">다음: 화로 쓰는 법 ▶</button>
+  </section>
+  <section id="dexfurn">
+    <h2>화로는 이렇게 써요</h2><p class="dsub">철은 화로에 녹여야 쓸 수 있어요</p>
+    <ol class="cuts">
+      <li><span class="num">1</span><div class="art"><canvas class="furn" width="64" height="64" data-k="B.FURNACE"></canvas><span class="ms r"></span></div><p>화로를 땅에 놓고<br><em>오른쪽 클릭</em>해서 열어요</p></li>
+      <li><span class="num">2</span><div class="art"><span class="col"><span class="slot"><canvas width="64" height="64" data-k="I.RAW_IRON"></canvas><b>2</b></span><span class="fire"></span><span class="slot"><canvas width="64" height="64" data-k="I.COAL"></canvas><b>1</b></span></span></div><p><em>위 칸</em>에 철 원석<br><em>아래 칸</em>에 석탄이나 판자</p></li>
+      <li><span class="n3 num">3</span><div class="art"><span class="slot"></span><span class="bar"></span><span class="slot"><canvas width="64" height="64" data-k="I.IRON"></canvas><b>1</b></span></div><p>화살표가 차면<br><em>오른쪽 칸</em>의 철을 가져가요</p></li>
+    </ol>
+    <p class="dmore"><span class="got"><canvas width="64" height="64" data-k="B.SAND"></canvas>모래</span> ➜ <span class="got"><canvas width="64" height="64" data-k="B.GLASS"></canvas>유리</span>　　<span class="got"><canvas width="64" height="64" data-k="I.PORK"></canvas>날고기</span> ➜ <span class="got"><canvas width="64" height="64" data-k="I.COOKED_PORK"></canvas>익힌 고기</span></p>
+    <button id="dexback" class="dgo back">◀ 친구 다시 보기</button><button id="dexok" class="dgo">알겠어요!</button>
+  </section>
 </div></div>
 <div id="charpick"><div id="cpbox"><h2>캐릭터 고르기</h2><div id="cgrid"></div><button id="cpclose">닫기</button></div></div>
 <div id="woodask"><div class="board"><i class="nail a"></i><i class="nail b"></i><i class="nail c"></i><i class="nail d"></i>
@@ -55105,7 +55182,7 @@ function fitInv(){const p=document.getElementById('invp');p.style.transform='';c
 addEventListener('resize',()=>{if(invOpen)fitInv();});
 // 쓰는 법: 아는 학생은 접어 두고, 모르는 학생만 열어요 (한 번 열면 다음에도 열린 채로)
 {document.querySelectorAll('#fhowto canvas.hi').forEach(cv=>{cv.width=cv.height=32;const [t,n]=cv.dataset.k.split('.');drawIconTo(cv,t==='B'?B[n]:I[n]);});
- const fh=document.getElementById('fhowto');try{fh.open=localStorage.getItem('joseon-fhowto')==='1';}catch(e){}
+ const fh=document.getElementById('fhowto');try{fh.open=localStorage.getItem('joseon-fhowto')!=='0';}catch(e){}
  fh.addEventListener('toggle',()=>{try{localStorage.setItem('joseon-fhowto',fh.open?'1':'0');}catch(e){}if(invOpen)fitInv();});
  const ht=document.getElementById('howto');ht.querySelectorAll('canvas.hi').forEach(cv=>{cv.width=cv.height=32;const [t,n]=cv.dataset.k.split('.');drawIconTo(cv,t==='B'?B[n]:I[n]);});try{ht.open=localStorage.getItem('joseon-howto')==='1';}catch(e){}
  ht.addEventListener('toggle',()=>{try{localStorage.setItem('joseon-howto',ht.open?'1':'0');}catch(e){}if(invOpen)fitInv();});}
@@ -56651,7 +56728,7 @@ function showTalePage(i){
   // 글자마다 span을 만들어 두고 하나씩 보이게 (자리 흔들림 없음)
   tText.innerHTML=TALE[i].replace(/\{(.+?)\}/g,(m,w)=>'\u0001'+w+'\u0002').split('').map(c=>c==='\u0001'?'<em>':c==='\u0002'?'</em>':`<span>${c}</span>`).join('');
   taleChars=[...tText.querySelectorAll('span')];taleK=0;
-  tNext.classList.remove('ready');tNext.textContent=i===TALE.length-1?'할 일 보기 ▶':'다음 ▶';
+  tNext.classList.remove('ready');tNext.textContent=i===TALE.length-1?'친구 만나기 ▶':'다음 ▶';
   clearInterval(taleTimer);
   taleTimer=setInterval(()=>{
     if(taleK>=taleChars.length){clearInterval(taleTimer);tNext.classList.add('ready');return;}
@@ -56665,15 +56742,16 @@ tNext.onclick=()=>{
   if(taleK<taleChars.length){finishTyping();return;}
   blip(660,0.08,'triangle',0.06);
   if(taleI<TALE.length-1)showTalePage(taleI+1);
-  else{taleEl.classList.add('hide');questsEl.classList.remove('hide');
-    [...questsEl.querySelectorAll('li')].forEach((li,k)=>{li.style.animationDelay=(k*0.18)+'s';});}
+  else{taleEl.classList.add('hide');openDex(showQuests);}
 };
+function showQuests(){questsEl.classList.remove('hide');
+  [...questsEl.querySelectorAll('li')].forEach((li,k)=>{li.style.animationDelay=(k*0.18)+'s';});}
 sealBtn.onclick=()=>{ensureAudio();[392,523,659].forEach((f,i)=>setTimeout(()=>blip(f,0.25,'triangle',0.07),i*120));
   sealBtn.classList.add('hide');taleEl.classList.remove('hide');showTalePage(0);};
 document.getElementById('ready').onclick=()=>{try{localStorage.setItem(STORY_KEY,'1');}catch(e){}
   [523,659,784].forEach((f,i)=>setTimeout(()=>blip(f,0.2,'triangle',0.08),i*110));setIntro(false);};
 document.getElementById('retell').onclick=()=>{setIntro(true);questsEl.classList.add('hide');taleEl.classList.add('hide');sealBtn.classList.remove('hide');};
-addEventListener('keydown',e=>{if(!panelEl.classList.contains('intro')||taleEl.classList.contains('hide'))return;
+addEventListener('keydown',e=>{if(!document.getElementById('dex').hidden||!panelEl.classList.contains('intro')||taleEl.classList.contains('hide'))return;
   if(e.code==='Space'||e.code==='Enter'||e.code==='ArrowRight'){e.preventDefault();tNext.click();}});
 setIntro(!storyRead());
 
@@ -56787,6 +56865,64 @@ function drawMenuTimes(){document.querySelectorAll('.qlist li').forEach((li,i)=>
   t.textContent=ok?(lapT(i)==null?'해냈어요':`해냈어요 · ${fmtT(lapT(i))}`):i===Q.ch&&Q.started?'지금 하는 장':'';});
   const tt=document.getElementById('menutime');if(tt)tt.innerHTML=Q.started?`플레이 시간 <b>${fmtT(Q.time)}</b>`:'';}
 qEl.style.display='';qEl.hidden=true;drawQuest();drawMenuTimes();
+
+// ================= 친구·요괴 도감 + 화로 안내 =================
+// 첫 이야기 뒤에 한 번, 그리고 첫 화면의 '친구·요괴 도감' 단추로 다시 볼 수 있어요
+const dexEl=document.getElementById('dex'),dexStage=document.getElementById('dexstage'),dexDetail=document.getElementById('dexdetail');
+const got=(k,t)=>`<span class="got"><canvas width="64" height="64" data-k="${k}"></canvas>${t}</span>`;
+const coin=n=>got('I.YEOPJEON','엽전 '+n);
+const deal=(lab,a,b)=>`<div class="deal"><span class="lab">${lab}</span>${a}<em>➜</em>${b}</div>`;
+const fact=(lab,txt)=>`<div class="deal"><span class="lab">${lab}</span><span>${txt}</span></div>`;
+const DEX={
+  farmer:{n:'농부',who:'밭을 가꾸는 마을 사람',rows:[deal('내가 팔기',got('I.WHEAT','밀 6'),coin(1)),deal('내가 사기',coin(1),got('I.BREAD','빵 3')),deal('내가 사기',coin(1),got('I.SEEDS','씨앗 8'))],when:'<b>4장</b> 엽전을 모을 때 만나요'},
+  smith:{n:'대장장이',who:'쇠를 다루는 마을 사람',rows:[deal('내가 팔기',got('I.COAL','석탄 5'),coin(1)),deal('내가 사기',coin(5),got('I.PICK_IRON','철 곡괭이')),deal('내가 사기',coin(6),got('I.GEM','보석 1'))],when:'<b>철 곡괭이</b>가 있어야 금과 보석을 캐요'},
+  merchant:{n:'장사꾼',who:'귀한 물건을 파는 마을 사람',rows:[deal('내가 사기',coin(4),got('I.HORN','도깨비 뿔')),deal('내가 사기',coin(1),got('I.STRING','그림자 실 3')),deal('내가 사기',coin(3),got('I.GOLD','금 1'))],when:'요괴를 <b>못 만났을 때</b> 엽전으로 사요'},
+  haetae:{n:'해태',who:'마을을 지키는 돌 짐승',rows:[fact('좋은 점','요괴를 들이받아 날려요'),fact('조심해요','해태나 주민을 때리면 화를 내요'),fact('내 해태',`${got('B.STONE','돌')}과 ${got('I.GEM','보석')}으로 석상 만들기`)],when:'밤에는 <b>해태 곁</b>이 안전해요'},
+  dokkaebi:{n:'도깨비',who:'방망이를 든 붉은 요괴',rows:[fact('나오는 때','밤, 그리고 어두운 동굴'),fact('조심해요','방망이로 때려요'),fact('물리치면',got('I.HORN','도깨비 뿔')+' 안 나올 때도 있어요')],when:'<b>5장</b>에 뿔 2개, <b>6장</b> 부적에 또 써요. 버리지 마요!'},
+  spider:{n:'어둑시니',who:'어둠이 뭉쳐 생긴 요괴',rows:[fact('나오는 때','밤, 그리고 어두운 동굴'),fact('조심해요','쳐다보면 커져요. 눈을 돌려요!'),fact('물리치면',got('I.STRING','그림자 실 1~2'))],when:'<b>5장</b> 활을 만들 때 써요'},
+  skeleton:{n:'허수아비 궁수',s:'허수아비',who:'활을 쏘는 허수아비',rows:[fact('나오는 때','밤, 그리고 어두운 동굴'),fact('조심해요','멀리서 화살을 쏴요'),fact('물리치면',got('I.BONE','볏짚')+got('I.ARROW','화살')+' 안 나올 때도')],when:'<b>6장</b> 부적에 볏짚을 써요'},
+  wisp:{n:'도깨비불',who:'둥둥 떠다니는 파란 불',rows:[fact('나오는 때','밤, 그리고 동굴 (드물어요)'),fact('조심해요','닿으면 뜨거워요'),fact('물리치면',got('I.WISP','도깨비불 조각'))],when:'<b>6장</b> 부적에 꼭 필요해요. 보이면 잡아요!'},
+  zombie:{n:'달걀귀신',who:'얼굴이 없는 흰 귀신',rows:[fact('나오는 때','밤, 그리고 어두운 동굴'),fact('조심해요','가까이 와서 때려요. 해가 뜨면 불타요'),fact('물리치면',got('I.ROTTEN','상한 달걀'))],when:'장사꾼에게 <b>5개를 팔면 엽전 1개</b>'},
+  imugi:{n:'이무기',who:'용이 되고 싶은 커다란 뱀',rows:[fact('만나는 법','용 제단에 부적을 들고 오른쪽 클릭'),fact('먼저','기둥 위 구슬 4개를 활로 깨요'),fact('그다음','내려앉으면 칼로!')],when:'<b>6장</b> 마지막 모험이에요'}};
+const WISPH='<span class="wispart"></span>';
+let shots=null;
+// 게임 속 모습을 그대로 찍어요 (처음 열 때 한 번만)
+function takeShots(){
+  shots={};
+  try{
+    const r=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});r.setSize(400,400);
+    const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xffffff,0x887766,2.2));const d=new THREE.DirectionalLight(0xffffff,1.4);d.position.set(-2,4,-3);sc.add(d);
+    const cam=new THREE.PerspectiveCamera(24,1,0.01,100);
+    for(const t in DEX){if(t==='wisp')continue;
+      const m=buildMob(t);sc.add(m.root);const box=new THREE.Box3().setFromObject(m.root),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3());
+      const R=Math.max(s.x,s.y,s.z)*2.7;cam.position.set(c.x-R*0.45,c.y+R*0.22,c.z-R*0.87);cam.lookAt(c);
+      r.render(sc,cam);shots[t]=r.domElement.toDataURL();sc.remove(m.root);m.root.traverse(o=>{if(o.isMesh)o.geometry.dispose();});}
+    r.dispose();r.forceContextLoss();
+  }catch(e){console.warn('dex shots',e);}
+}
+const dexPic=t=>t==='wisp'?WISPH:`<img src="${shots[t]||''}" alt="">`;
+function drawIcons(root){root.querySelectorAll('canvas[data-k]').forEach(cv=>{const [t,n]=cv.dataset.k.split('.');drawIconTo(cv,t==='B'?B[n]:I[n]);});}
+function showDex(k){const d=DEX[k];
+  dexDetail.innerHTML=`<div class="dpic ${k}">${dexPic(k)}</div><h3>${d.n}</h3><p class="who">${d.who}</p>${d.rows.join('')}<p class="when">${d.when}</p>`;drawIcons(dexDetail);
+  dexStage.querySelectorAll('.tile').forEach(x=>x.classList.toggle('on',x.dataset.d===k));}
+let dexDone=null;
+function fitDex(){dexStage.style.transform=`scale(${Math.min(innerWidth/1366,innerHeight/700,1.3)})`;}
+function dexPage(p){dexEl.dataset.page=p;}
+function openDex(done){
+  if(!shots)takeShots();dexDone=done||null;
+  dexStage.querySelectorAll('.tile').forEach(x=>{const k=x.dataset.d;x.innerHTML=`${dexPic(k)}<b>${DEX[k].s||DEX[k].n}</b>`;});
+  drawIcons(document.getElementById('dexfurn'));
+  document.getElementById('dexclose').hidden=!!done;document.getElementById('dexok').textContent=done?'알겠어요! 할 일 보기 ▶':'알겠어요!';
+  showDex('farmer');dexPage('list');dexEl.hidden=false;fitDex();
+}
+function closeDex(){dexEl.hidden=true;const f=dexDone;dexDone=null;if(f)f();}
+dexStage.querySelectorAll('.tile').forEach(x=>x.onclick=()=>{blip(660,0.06,'triangle',0.05);showDex(x.dataset.d);});
+document.getElementById('dexnext').onclick=()=>{blip(760,0.08,'triangle',0.06);dexPage('furn');};
+document.getElementById('dexback').onclick=()=>dexPage('list');
+document.getElementById('dexok').onclick=closeDex;
+document.getElementById('dexclose').onclick=closeDex;
+document.getElementById('dexbtn').onclick=()=>openDex();
+addEventListener('resize',()=>{if(!dexEl.hidden)fitDex();});
 </script>
 <script src="/coding-club/home.js" data-when="#menu"></script>
 </body>

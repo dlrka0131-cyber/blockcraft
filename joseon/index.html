@@ -335,6 +335,7 @@ canvas#game{display:block;width:100%;height:100%;}
 #bossbar b{font-size:20px;letter-spacing:2px;}
 #bossbar .bb{width:420px;height:14px;border:2px solid #111;border-radius:7px;background:#3a1a1a;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.5);}
 #bossbar .bb i{display:block;height:100%;width:100%;background:linear-gradient(#e05a8a,#a02a5a);transition:width .2s;}
+#bossbar.yong b{color:#ffe27a;font-size:24px;}#bossbar.yong .bb{width:520px;}#bossbar.yong .bb i{background:linear-gradient(#ffd45a,#e8502e);}
 #bossbar span{font-size:15px;color:#ffe27a;}
 
 /* 설명서 탭이 많아져서 조금 작게 (마스터) */
@@ -53748,11 +53749,11 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
       <p id="ttext"></p>
       <div class="tnav"><span class="thint">글을 누르면 바로 다 보여요</span><button id="tnext">다음 ▶</button></div>
     </div>
-    <div id="quests" class="hide"><h4>나그네가 해낼 여섯 장</h4><ol><li><span class="n">1장</span><b>빈손의 나그네</b><p>나무를 베어 첫 도구를 만들어요</p></li><li><span class="n">2장</span><b>돌과 불</b><p>화로에 철을 녹여요</p></li><li><span class="n">3장</span><b>배고픈 나그네</b><p>밭을 일궈 빵을 구워요</p></li><li><span class="n">4장</span><b>초가집 마을</b><p>마을에서 엽전으로 물건을 바꿔요</p></li><li><span class="n">5장</span><b>밤을 지키는 나그네</b><p>칼과 활로 도깨비를 물리쳐요</p></li><li><span class="n">6장</span><b>용오름</b><p>여의주를 깨뜨려 이무기를 하늘로!</p></li></ol>
+    <div id="quests" class="hide"><h4>나그네가 해낼 여섯 장</h4><ol><li><span class="n">1장</span><b>빈손의 나그네</b><p>나무를 베어 첫 도구를 만들어요</p></li><li><span class="n">2장</span><b>돌과 불</b><p>화로에 철을 녹여요</p></li><li><span class="n">3장</span><b>배고픈 나그네</b><p>밭을 일궈 빵을 구워요</p></li><li><span class="n">4장</span><b>초가집 마을</b><p>마을에서 엽전으로 물건을 바꿔요</p></li><li><span class="n">5장</span><b>밤을 지키는 나그네</b><p>칼과 활로 도깨비를 물리쳐요</p></li><li><span class="n">6장</span><b>용오름</b><p>여의주로 용을 불러 겨뤄요!</p></li></ol>
       <button id="ready">모험 준비 끝!</button></div>
   </div>
   <div class="after mtabs"><button data-m="story" class="on">해야 할 일</button><button data-m="keys">조작법</button><button id="dexbtn">친구·요괴 도감</button><button id="retell">이야기 다시 보기</button></div>
-  <div class="after story"><p id="menutime"></p><ol class="qlist"><li><span class="n">1장</span><b>빈손의 나그네</b><p>나무를 베어 첫 도구를 만들어요</p></li><li><span class="n">2장</span><b>돌과 불</b><p>화로에 철을 녹여요</p></li><li><span class="n">3장</span><b>배고픈 나그네</b><p>밭을 일궈 빵을 구워요</p></li><li><span class="n">4장</span><b>초가집 마을</b><p>마을에서 엽전으로 물건을 바꿔요</p></li><li><span class="n">5장</span><b>밤을 지키는 나그네</b><p>칼과 활로 도깨비를 물리쳐요</p></li><li><span class="n">6장</span><b>용오름</b><p>여의주를 깨뜨려 이무기를 하늘로!</p></li></ol></div>
+  <div class="after story"><p id="menutime"></p><ol class="qlist"><li><span class="n">1장</span><b>빈손의 나그네</b><p>나무를 베어 첫 도구를 만들어요</p></li><li><span class="n">2장</span><b>돌과 불</b><p>화로에 철을 녹여요</p></li><li><span class="n">3장</span><b>배고픈 나그네</b><p>밭을 일궈 빵을 구워요</p></li><li><span class="n">4장</span><b>초가집 마을</b><p>마을에서 엽전으로 물건을 바꿔요</p></li><li><span class="n">5장</span><b>밤을 지키는 나그네</b><p>칼과 활로 도깨비를 물리쳐요</p></li><li><span class="n">6장</span><b>용오름</b><p>여의주로 용을 불러 겨뤄요!</p></li></ol></div>
   <div class="after keys hide">
     <div class="kg"><h4>움직이기</h4>
       <p><span class="k"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>걷기</p>
@@ -53789,7 +53790,7 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
     <button data-p="7">배고픔 · 농사</button>
     <button data-p="8">무기 · 몹</button>
     <button data-p="9">마을</button>
-    <button data-p="10">이무기</button>
+    <button data-p="10">이무기 · 용</button>
     <button data-p="11">더 해 보기</button>
     <div class="mlegend"><p><span class="ms l"></span>왼쪽 클릭</p><p><span class="ms r"></span>오른쪽 클릭</p></div>
     <button id="gclose">닫기</button>
@@ -53803,7 +53804,7 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
       <div class="gc "><canvas class="ic" data-k="I.HORN"></canvas><div><b>밤이 와요</b><p>밤엔 도깨비가 나와요.</p><p>횃불과 집을 준비해요.</p></div></div>
       <div class="gc "><canvas class="ic" data-k="I.YEOUIJU"></canvas><div><b>여섯 장의 모험</b><p>오른쪽 위에 지금 할 일이</p><p>나와요. 하나씩 해내요!</p></div></div>
     </div>
-    <div class="gnote">한 장을 끝내면 <em>보상</em>을 받고 다음 장이 열려요.<br>마지막 6장에서 이무기를 하늘로 보내면 <em>용오름</em>!</div>
+    <div class="gnote">한 장을 끝내면 <em>보상</em>을 받고 다음 장이 열려요.<br>마지막 6장에서 용을 이기면 <em>용오름</em>!</div>
     <div class="gnote">오른쪽 위 시계는 <em>플레이 시간</em>이에요. 메뉴를 열면 멈춰요.<br><strong>40분 안에 용오름</strong>에 도전해 봐요!</div>
     <div class="gnote">처음부터 다시 하려면 시작 화면의 <em>새로 만들기</em>를 눌러요.<br><strong>지금 세계는 사라져요!</strong></div>
   </section>
@@ -53943,16 +53944,18 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
     <div class="gnote ex"><div class="rg" data-pat="SGS,SSS,S S" data-key="S:B.STONE;G:I.GEM" data-out="I.HAETAE"></div><div><b>해태 석상</b>땅에 놓으면 내 해태가 깨어나<br>우리 집을 지켜요.</div></div>
   </section>
   <section>
-    <h3>마지막 모험: 이무기</h3>
+    <h3>마지막 모험: 이무기와 용</h3>
     <ol class="steps">
       <li><span class="n">1</span><div class="sb"><b>흑요석을 모아요</b><p>물과 용암이 만나면 생겨요.<br>보석 곡괭이로 캐요.</p></div><canvas class="ic" data-k="B.OBSIDIAN"></canvas></li>
       <li><span class="n">2</span><div class="sb"><b>용 제단을 만들어요</b><p>금 2 · 보석 1 · 흑요석 2</p></div><div class="rg" data-pat="GEG,O O" data-key="G:I.GOLD;E:I.GEM;O:B.OBSIDIAN" data-out="B.ALTAR"></div></li>
       <li><span class="n">3</span><div class="sb"><b>용 부르는 부적을 만들어요</b><p>도깨비불 조각 · 도깨비 뿔 2 · 금 · 볏짚</p></div><div class="rg" data-pat=" W ,HGH, B " data-key="W:I.WISP;H:I.HORN;G:I.GOLD;B:I.BONE" data-out="I.TALISMAN"></div></li>
       <li><span class="n">4</span><div class="sb"><b>이무기를 깨워요</b><p>제단을 놓고, 부적을 들고 제단에 <span class="ms r"></span></p></div><canvas class="ic" data-k="B.ALTAR"></canvas></li>
-      <li><span class="n">5</span><div class="sb"><b>여의주 구슬을 부숴요</b><p>기둥 위 구슬 4개가 이무기를 지켜요.<br>활로 쏘아 깨요!</p></div><canvas class="ic" data-k="B.ORB"></canvas></li>
+      <li><span class="n">5</span><div class="sb"><b>여의주 구슬을 부숴요</b><p>기둥 위 구슬 6개가 이무기를 지켜요.<br>활로 쏘아 깨요!</p></div><canvas class="ic" data-k="B.ORB"></canvas></li>
       <li><span class="n">6</span><div class="sb"><b>이무기를 물리쳐요</b><p>제단에 내려앉았을 때 칼로!<br>불덩이를 조심해요.</p></div><canvas class="ic" data-k="I.SWORD_IRON"></canvas></li>
+      <li><span class="n">7</span><div class="sb"><b>여의주로 용을 불러요</b><p>이무기가 남긴 여의주와 돌려받은 부적을 둘 다 가지고,<br>여의주를 든 채 제단에 <span class="ms r"></span></p></div><canvas class="ic" data-k="I.YEOUIJU"></canvas></li>
+      <li><span class="n">8</span><div class="sb"><b>가장 센 용을 이겨요</b><p>땅에 빛나는 동그라미가 생기면 벼락이 떨어져요. 얼른 피해요!<br>날 때는 활, 제단에 내려앉으면 칼!</p></div><canvas class="ic" data-k="I.BOW"></canvas></li>
     </ol>
-    <div class="gnote">이기면 이무기가 <em>용</em>이 되어 하늘로 올라가요. 무엇을 남길까요?</div>
+    <div class="gnote">용을 이기면 용이 하늘로 올라가는 <em>용오름</em>을 볼 수 있어요! 지더라도 여의주와 부적은 돌려받아요.</div>
   </section>
   <section>
     <h3>더 해 봐요</h3>
@@ -53999,14 +54002,14 @@ export { ACESFilmicToneMapping, AddEquation, AddOperation, AdditiveAnimationBlen
   <div class="wbtns"><button id="tclose" class="brown">닫기</button></div>
 </div></div>
 <div id="ending"><div class="board"><i class="nail a"></i><i class="nail b"></i><i class="nail c"></i><i class="nail d"></i>
-  <h3>용오름! 이무기가 용이 되었어요</h3>
-  <p>이무기를 물리치자 천 년 묵은 욕심이 사라지고,</p><p>이무기는 바라던 대로 <em>용</em>이 되어 하늘로 올라갔어요.</p>
-  <p>용이 고맙다며 <em>여의주</em>를 남겼어요.</p>
+  <h3>용오름! 용이 하늘로 올라갔어요</h3>
+  <p>여의주를 문 이무기는 바라던 대로 <em>용</em>이 되었어요.</p><p>당신과 겨루고 나자 천 년 묵은 욕심도 사라졌지요.</p>
+  <p>용은 고맙다고 인사하며 <em>여의주</em>와 함께 하늘로 올라갔어요.</p>
   <p id="endtime"></p>
   <p class="warn">끝까지 해낸 당신은 조선 탐험대의 영웅! 모험은 계속돼요.</p>
   <div class="wbtns"><button id="endok">계속 모험하기</button></div>
 </div></div>
-<div id="bossbar"><b>이무기</b><div class="bb"><i id="bossfill"></i></div><span id="bossorb"></span></div>
+<div id="bossbar"><b id="bossname">이무기</b><div class="bb"><i id="bossfill"></i></div><span id="bossorb"></span></div>
 <div id="clickstart"><div class="cboard"><i class="nail a"></i><i class="nail b"></i><b>화면을 클릭하면 시작!</b><small>새 세계가 준비됐어요</small></div></div>
 <div id="loading">세계를 만드는 중…</div>
 <script type="module">
@@ -55492,9 +55495,11 @@ function act(btn){
   if(eh&&te<=tb&&te<=tf&&eh.e.villager&&!eh.e.dying){openTrade(eh.e);swing();return;}
   if(eh&&te<=tb&&te<=tf&&eh.e.guard&&!eh.e.dying){if(eh.e.angryT>0)showName('해태가 화가 났어요');else{heartsAt(eh.e,1);showName('해태가 마을을 지켜요');}swing();return;}
   if(eh&&te<=tb&&te<=tf&&!eh.e.hostile&&!eh.e.dying&&interactAnimal(eh.e,hid)){swing();return;}
-  // 용 제단: 부적을 들고 누르면 이무기가 깨어남
+  // 용 제단: 부적을 들고 누르면 이무기가, 여의주와 부적이 둘 다 있으면 용이 나타남
   if(target&&target.b===B.ALTAR&&(hid===I.TALISMAN||!hid||!isBlock(hid))){
-    if(hid===I.TALISMAN){if(summonBoss(target.x,target.y,target.z))useHeld();}else showName('용 부르는 부적을 들고 눌러요');swing();return;}
+    if((hid===I.TALISMAN||hid===I.YEOUIJU)&&countItem(I.TALISMAN)&&countItem(I.YEOUIJU))summonYong(target.x,target.y,target.z);
+    else if(hid===I.YEOUIJU)showName('여의주만으로는 안 돼요. 용 부르는 부적도 있어야 해요');
+    else if(hid===I.TALISMAN){if(summonBoss(target.x,target.y,target.z))useHeld();}else showName('용 부르는 부적을 들고 눌러요');swing();return;}
   // 해태 석상 세우기
   if(hid===I.HAETAE&&target){const t=placeSpot();if(!t)return;const p=new THREE.Vector3(t[0]+0.5,t[1],t[2]+0.5);
     if(eCollides(p,MOB.haetae.w,MOB.haetae.h)){showName('자리가 좁아요');return;}
@@ -55875,6 +55880,7 @@ const MOB={
   merchant:{name:'장사꾼',hp:20,w:0.3,h:1.9,speed:1.6,jump:7.6,villager:1,drops:()=>[]},
   haetae:{name:'해태',hp:100,w:0.7,h:2.1,speed:2.2,jump:8,guard:1,dmg:4,drops:()=>[[B.STONE,3]]},
   imugi:{name:'이무기',hp:90,w:0.6,h:1.25,speed:9,jump:0,hostile:true,boss:1,dmg:7,drops:()=>[]},
+  yong:{name:'용',hp:200,w:0.9,h:1.8,speed:11,jump:0,hostile:true,boss:1,dmg:8,drops:()=>[]},
   spider:{name:'어둑시니',hp:16,w:0.65,h:0.9,speed:3.4,jump:7.2,hostile:true,dmg:2,climb:1,drops:()=>[[I.STRING,1+Math.floor(Math.random()*2)]]},
 };
 function buildMob(type){
@@ -55957,6 +55963,18 @@ function buildMob(type){
     box(1.4,1.4,0.4,dark,-2.5,1,-20.2,head);box(1.4,1.4,0.4,dark,2.5,1,-20.2,head);
     box(1,1,14,gold,-6.5,-2,-25,head);box(1,1,14,gold,6.5,-2,-25,head);
     box(3,3,3,fin,-5,7.5,2,head);box(3,3,3,fin,5,7.5,2,head);box(2,6,16,fin,0,8,5,head);
+  }else if(type==='yong'){ // 용 머리: 사슴 뿔, 붉은 갈기, 긴 수염, 입에 문 여의주 (몸통은 makeBody)
+    const sc=lam('#2f6fd0'),sc2=lam('#4a90e8'),belly=lam('#f4dc9a'),gold=lam('#ffcf4a'),horn=lam('#f3e6c4'),mane=lam('#e8502e'),mane2=lam('#ff8a3a'),dark=lam('#101a30'),mouth=lam('#8a1c22'),wh=lam('#fffaf0');
+    head=pivot(0,15,0);
+    box(24,16,26,sc,0,0,0,head);box(17,8,15,sc2,0,-0.5,-20,head);box(18,2,3,sc2,0,2.5,-26,head);box(16,3,13,belly,0,-9.5,-18,head);box(14,2,12,mouth,0,-6.5,-19,head);
+    for(const x of [-7,7]){box(1.6,4,1.6,wh,x,-6.5,-26.5,head);box(1.6,1,0.6,dark,x*0.45,2.4,-27.7,head);
+      box(9,9,8,sc,x*1.05,9,-10,head);box(7,6,1.2,wh,x*1.05,9,-14.4,head);box(4,5,0.6,glow('#ffb400'),x*1.05,8.8,-15.2,head);box(1.6,4.4,0.5,dark,x*1.05,8.8,-15.7,head);const br=box(10,2.6,4,gold,x*1.1,13.6,-13.6,head);br.rotation.z=x>0?0.25:-0.25; // 눈과 금빛 눈썹
+      box(1.4,1.4,20,gold,x*1.5,-1,-34,head);box(1.4,8,1.4,gold,x*1.5,-4.5,-43.5,head); // 긴 수염
+      box(3,12,3,horn,x,13,5,head);box(3,3,12,horn,x,18,10,head);box(2.4,8,2.4,horn,x*1.25,22,15,head);box(2.4,7,2.4,horn,x*1.3,20,6,head); // 뿔
+      box(3,14,12,mane,x*1.95,1,10,head);box(2,9,10,mane2,x*2.2,-3,16,head);}
+    box(16,6,14,mane,0,10,10,head);box(24,18,6,mane,0,1,15,head);box(18,12,5,mane2,0,1,19,head);
+    box(8,7,3,mane2,0,-13.5,-14,head);box(4,5,3,mane,0,-18,-14,head); // 턱수염
+    box(7,7,7,glow('#d8f6ff'),0,-6.5,-29,head);
   }else if(type==='zombie'){ // 달걀귀신: 흰 소복, 긴 머리, 눈·코·입이 없는 달걀 얼굴
     const face=lam('#f4f1e6'),faceD=lam('#dcd8ca'),robe=lam('#ecebe4'),robeD=lam('#c9c7bd'),hair=lam('#121014'),hand=lam('#e8e4d6');
     const body=pivot(0,0,0);box(9,16,6,robe,0,14,0,body);box(11,8,8,robe,0,5,0,body);box(11.4,1,8.4,robeD,0,1.2,0,body);
@@ -56073,28 +56091,66 @@ function skelShoot(e){const o=new THREE.Vector3(e.pos.x,e.pos.y+1.45,e.pos.z);o.
   shootArrow(o,v,'mob',e.dmg);blip(260,0.15,'triangle',0.06);}
 // ================= 이무기 (마스터) =================
 let bossEnt=null,bossAltar=null,endingSeen=!!save?.ending;
-const bossBar=document.getElementById('bossbar'),bossFill=document.getElementById('bossfill'),bossOrbEl=document.getElementById('bossorb');
+const bossBar=document.getElementById('bossbar'),bossFill=document.getElementById('bossfill'),bossOrbEl=document.getElementById('bossorb'),bossNameEl=document.getElementById('bossname');
+const BOSS_ORBS=6; // 이무기 체력을 채워 주는 구슬 개수
 const goldMat=new THREE.MeshBasicMaterial({color:0xffd86a}),orbMat=new THREE.MeshBasicMaterial({color:0x9ad8ff});
 function roar(){noiseSound(1.1,'lowpass',180,0.5,1);blip(70,0.9,'sawtooth',0.12);setTimeout(()=>blip(55,0.7,'sawtooth',0.1),250);}
 function summonBoss(x,y,z){
-  if(bossEnt){showName('이무기가 이미 깨어 있어요');return false;}
+  if(bossEnt){showName('이미 깨어 있어요');return false;}
   bossAltar={x,y,z,orbs:[]};
-  for(const [dx,dz] of [[12,0],[-12,0],[0,12],[0,-12]]){const px=x+dx,pz=z+dz;let gy=topOf(px,pz);if(gy<0)gy=y-1;
+  for(let k=0;k<BOSS_ORBS;k++){const a=k/BOSS_ORBS*Math.PI*2,px=x+Math.round(Math.cos(a)*12),pz=z+Math.round(Math.sin(a)*12);let gy=topOf(px,pz);if(gy<0)gy=y-1;
+    for(let q=0;q<40&&gy>1;q++){const b=getBlock(px,gy,pz);if(b!==B.STONE_BRICK&&b!==B.ORB)break;gy--;} // 지난번 기둥 위에 또 쌓이지 않게
     for(let k=1;k<=6;k++)setBlock(px,gy+k,pz,B.STONE_BRICK,true);setBlock(px,gy+7,pz,B.ORB,true);bossAltar.orbs.push({x:px,y:gy+7,z:pz});}
   flushRebuild();
-  const e=spawnMob('imugi',x+0.5,y+22,z+0.5);e.maxHp=e.hp;e.st='rise';e.stT=3;e.ang=Math.random()*6.28;e.cyc=0;e.lastOrbs=4;e.root.rotation.order='YXZ';
-  e.bodyG=new THREE.Group();scene.add(e.bodyG);e.segs=[];
-  const scA=new THREE.MeshLambertMaterial({color:0x24524c}),scB=new THREE.MeshLambertMaterial({color:0x2e6a60}),finM=new THREE.MeshLambertMaterial({color:0x7fc8b0});
-  for(const m of [scA,scB,finM]){m.userData.base=m.color.clone();e.mats.push(m);}
-  for(let k=0;k<18;k++){const s=Math.max(0.35,1.05*(1-k/22));const m=new THREE.Mesh(new THREE.BoxGeometry(s,s*0.9,s*1.25),k%2?scB:scA);
-    const f=new THREE.Mesh(new THREE.BoxGeometry(0.1,s*0.4,s*0.8),finM);f.position.y=s*0.6;m.add(f);m.castShadow=true;e.bodyG.add(m);
-    e.segs.push({mesh:m,size:s,pos:new THREE.Vector3(x+0.5,y+22+k*0.9,z+0.5)});}
+  const e=spawnMob('imugi',x+0.5,y+22,z+0.5);e.maxHp=e.hp;e.st='rise';e.stT=3;e.ang=Math.random()*6.28;e.cyc=0;e.lastOrbs=BOSS_ORBS;
+  makeBody(e,x,y,z,18,1.05,[0x24524c,0x2e6a60,0x7fc8b0]);
   e.beams=bossAltar.orbs.map(()=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:0xffd86a,transparent:true,opacity:0.85}));scene.add(l);return l;});
-  bossEnt=e;bossBar.classList.add('show');
+  bossEnt=e;bossNameEl.textContent='이무기';bossBar.classList.remove('yong');bossBar.classList.add('show');
   if(weather!=='storm')setWeather('storm');
   roar();showName('이무기가 깨어났어요! 여의주 구슬부터 부수세요');
   return true;
 }
+// 긴 몸통: 네모 마디가 머리를 따라옴
+function makeBody(e,x,y,z,n,size,cols){
+  e.root.rotation.order='YXZ';e.bodyG=new THREE.Group();scene.add(e.bodyG);e.segs=[];
+  const [scA,scB,finM]=cols.map(c=>new THREE.MeshLambertMaterial({color:c}));
+  for(const m of [scA,scB,finM]){m.userData.base=m.color.clone();e.mats.push(m);}
+  for(let k=0;k<n;k++){const s=Math.max(size*0.33,size*(1-k/(n*1.22)));const m=new THREE.Mesh(new THREE.BoxGeometry(s,s*0.9,s*1.25),k%2?scB:scA);
+    const f=new THREE.Mesh(new THREE.BoxGeometry(0.1,s*0.4,s*0.8),finM);f.position.y=s*0.6;m.add(f);m.castShadow=true;e.bodyG.add(m);
+    e.segs.push({mesh:m,size:s,pos:new THREE.Vector3(x+0.5,y+22+k*0.9,z+0.5)});}
+}
+// ----- 용: 여의주와 부적을 함께 바치면 나타나는 가장 센 보스 -----
+function offerItem(id){if(CREATIVE)return;const i=inv.findIndex(s=>s&&s.id===id);if(i<0)return;if(--inv[i].n<=0)inv[i]=null;refreshInv();}
+function giveSafe(id){const left=addItem(id,1);if(left)dropItem(id,1,player.pos.x,player.pos.y+1,player.pos.z);refreshInv();}
+function summonYong(x,y,z){
+  if(bossEnt){showName('이미 깨어 있어요');return false;}
+  offerItem(I.YEOUIJU);offerItem(I.TALISMAN);
+  bossAltar={x,y,z,orbs:[]};
+  const e=spawnMob('yong',x+0.5,y+26,z+0.5);e.maxHp=e.hp;e.st='rise';e.stT=4;e.ang=Math.random()*6.28;e.cyc=0;e.lastOrbs=0;e.beams=[];e.strikeT=8;e.atkCd=4;
+  makeBody(e,x,y,z,26,1.5,[0x2f6fd0,0x4a90e8,0xe8502e]);
+  // 배 비늘과 네 발
+  const bel=new THREE.MeshLambertMaterial({color:0xf4dc9a}),leg=new THREE.MeshLambertMaterial({color:0x2a5fb8}),claw=new THREE.MeshLambertMaterial({color:0xffcf4a});
+  for(const m of [bel,leg,claw]){m.userData.base=m.color.clone();e.mats.push(m);}
+  e.segs.forEach((s,k)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(s.size*0.7,0.12,s.size*1.1),bel);b.position.y=-s.size*0.48;s.mesh.add(b);
+    if(k===5||k===14)for(const sx of [-1,1]){const l=new THREE.Mesh(new THREE.BoxGeometry(0.4,1.2,0.45),leg);l.position.set(sx*s.size*0.6,-s.size*0.75,0);l.rotation.z=sx*0.35;s.mesh.add(l);
+      for(const c of [-0.17,0,0.17]){const t=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.16,0.45),claw);t.position.set(c,-0.62,0.25);l.add(t);}}});
+  bossEnt=e;bossNameEl.textContent='용';bossBar.classList.add('show','yong');
+  setWeather('storm');puffAt(x+0.5,y+1.5,z+0.5,40,goldMat);lightning();
+  roar();setTimeout(roar,700);showBanner('여의주와 부적이 빛나요!','용이 나타났어요!','이무기가 여의주를 물고 용이 되었어요. 땅에 빛나는 동그라미가 생기면 얼른 피해요!');
+  return true;
+}
+// 벼락: 땅에 동그라미가 먼저 보이고 조금 뒤에 떨어져요
+const strikes=[],ringMat=new THREE.MeshBasicMaterial({color:0xfff27a,transparent:true,opacity:0.75,side:THREE.DoubleSide,depthWrite:false}),ringGeo=new THREE.RingGeometry(1.5,1.9,28),discGeo=new THREE.CircleGeometry(1.5,28),
+  discMat=new THREE.MeshBasicMaterial({color:0xffd23a,transparent:true,opacity:0.28,side:THREE.DoubleSide,depthWrite:false}),zapGeo=new THREE.BoxGeometry(0.45,26,0.45);
+function callStrike(x,z){const bx=Math.floor(x),bz=Math.floor(z);const gy=topOf(bx,bz);if(gy<0)return;
+  const g=new THREE.Group();g.add(new THREE.Mesh(ringGeo,ringMat),new THREE.Mesh(discGeo,discMat));for(const c of g.children)c.rotation.x=-Math.PI/2;
+  g.position.set(x,gy+1.06,z);scene.add(g);strikes.push({x,y:gy+1,z,g,t:1.3,zap:null});}
+function updateStrikes(dt){
+  for(let i=strikes.length-1;i>=0;i--){const s=strikes[i];s.t-=dt;
+    if(!s.zap){s.g.scale.setScalar(1+Math.sin(s.t*18)*0.05);
+      if(s.t<=0){s.zap=new THREE.Mesh(zapGeo,boltMat);s.zap.position.y=13;s.g.add(s.zap);s.t=0.22;noiseSound(0.7,'lowpass',900,0.45,1);puffAt(s.x,s.y+0.3,s.z,14,goldMat);
+        const p=player.pos;if(!dead&&Math.hypot(p.x-s.x,p.z-s.z)<1.9&&Math.abs(p.y-s.y)<3)hurtPlayer(5,{x:s.x,z:s.z},'yong');}}
+    else if(s.t<=0){scene.remove(s.g);strikes.splice(i,1);}}}
 function breakOrb(x,y,z){if(getBlock(x,y,z)!==B.ORB)return;setBlock(x,y,z,0);puffAt(x+0.5,y+0.5,z+0.5,20,orbMat);
   noiseSound(0.4,'highpass',3000,0.35,1);blip(1500,0.2,'sine',0.08);}
 function bossHit(e,dmg){if(e.dying)return;
@@ -56105,9 +56161,15 @@ function bossHit(e,dmg){if(e.dying)return;
 function bossDefeated(e){e.dying=true;e.ascT=0;e.hp=0;bossFill.style.width='0%';bossOrbEl.textContent='';
   if(bossAltar)for(const o of bossAltar.orbs)if(getBlock(o.x,o.y,o.z)===B.ORB)breakOrb(o.x,o.y,o.z);
   for(const l of e.beams||[])l.visible=false;
-  roar();showName('이무기를 물리쳤어요!');
-  const left=addItem(I.YEOUIJU,1);if(left)dropItem(I.YEOUIJU,1,player.pos.x,player.pos.y+1,player.pos.z);}
-function bossLeave(e){removeMob(e,true);addItem(I.TALISMAN,1);refreshInv();showName('이무기가 달아났어요. 부적을 돌려받았어요');}
+  roar();dirtySave=true;
+  if(e.type==='yong'){for(const s of strikes)scene.remove(s.g);strikes.length=0;showName('용을 이겼어요!');return;}
+  giveSafe(I.YEOUIJU);if(!CREATIVE)giveSafe(I.TALISMAN); // 부적은 용을 부를 때 한 번 더 써요
+  showBanner('이무기를 물리쳤어요!','여의주를 얻었어요!','여의주와 부적이 함께 빛나요. 여의주를 들고 용 제단을 오른쪽 클릭해 봐요!');}
+function bossLeave(e){const y=e.type==='yong';removeMob(e,true);for(const s of strikes)scene.remove(s.g);strikes.length=0;
+  if(!CREATIVE){giveSafe(I.TALISMAN);if(y)giveSafe(I.YEOUIJU);}
+  showName(y?'용이 구름 속으로 사라졌어요. 여의주와 부적을 돌려받았어요':'이무기가 달아났어요. 부적을 돌려받았어요');}
+// 싸우다가 창을 닫아도 바친 물건을 잃지 않게
+if(save?.bossBack)for(const id of save.bossBack)addItem(id,1);
 function showEnding(){endingSeen=true;dirtySave=true;endOpen=true;if(invOpen)closeInv(false);if(tradeOpen)closeTrade();
   document.exitPointerLock();document.getElementById('ending').classList.add('show');
   [523,659,784,1047].forEach((f,i)=>setTimeout(()=>blip(f,0.35,'triangle',0.09),i*220));
@@ -56117,17 +56179,26 @@ const fireballs=[];
 function spitFire(e){const o=new THREE.Vector3(e.pos.x,e.pos.y+0.6,e.pos.z).addScaledVector(fwdE.set(-Math.sin(e.yaw),0,-Math.cos(e.yaw)),1.2);
   const t=new THREE.Vector3(player.pos.x+player.vel.x*0.5,player.pos.y+0.9,player.pos.z+player.vel.z*0.5);
   const v=t.sub(o).normalize().multiplyScalar(15);const s=new THREE.Sprite(fireMat);s.scale.set(1.3,1.6,1);s.position.copy(o);scene.add(s);
-  fireballs.push({pos:s.position,vel:v,s,age:0});noiseSound(0.5,'lowpass',500,0.35,1);}
+  fireballs.push({pos:s.position,vel:v,s,age:0,by:e.type});
+  if(e.type==='yong')for(const a of [-0.22,0.22]){const s2=new THREE.Sprite(fireMat);s2.scale.set(1.3,1.6,1);s2.position.copy(o);scene.add(s2);
+    fireballs.push({pos:s2.position,vel:v.clone().applyAxisAngle(new THREE.Vector3(0,1,0),a),s:s2,age:0,by:e.type});}
+  noiseSound(0.5,'lowpass',500,0.35,1);}
 function updateFireballs(dt){
   for(let i=fireballs.length-1;i>=0;i--){const f=fireballs[i];f.age+=dt;f.pos.addScaledVector(f.vel,dt);let gone=f.age>7;
     const p=player.pos;if(!dead&&Math.abs(f.pos.x-p.x)<0.9&&Math.abs(f.pos.z-p.z)<0.9&&f.pos.y>p.y-0.3&&f.pos.y<p.y+PH+0.3){
-      hurtPlayer(5,{x:f.pos.x-f.vel.x,z:f.pos.z-f.vel.z},'imugi');player.burnT=Math.max(player.burnT,3);gone=true;}
+      hurtPlayer(f.by==='yong'?4:5,{x:f.pos.x-f.vel.x,z:f.pos.z-f.vel.z},f.by||'imugi');player.burnT=Math.max(player.burnT,3);gone=true;}
     else if(solidAt(Math.floor(f.pos.x),Math.floor(f.pos.y),Math.floor(f.pos.z))){puffAt(f.pos.x,f.pos.y,f.pos.z,12,smokeMat);noiseSound(0.4,'lowpass',400,0.3,2);gone=true;}
     if(gone){scene.remove(f.s);fireballs.splice(i,1);}}}
-const _bt=new THREE.Vector3();
+const _bt=new THREE.Vector3(),_grey=new THREE.Color(0.55,0.6,0.62);
 function updateBoss(e,dt){
-  const A=bossAltar;e.age+=dt;e.atkCd-=dt;e.hurtT-=dt;e.hintT=(e.hintT||0)-dt;
-  if(e.dying){e.ascT+=dt;e.vel.set(Math.sin(e.ascT*2)*4,4+e.ascT*3,Math.cos(e.ascT*2)*4);e.pos.addScaledVector(e.vel,dt);
+  const A=bossAltar,Y=e.type==='yong',mad=Y&&e.hp<e.maxHp*0.5;e.age+=dt;e.atkCd-=dt;e.hurtT-=dt;e.hintT=(e.hintT||0)-dt;
+  if(e.dying&&!Y){ // 이무기: 힘이 빠져 스르르 내려앉다가 안개가 되어 사라짐
+    e.ascT+=dt;e.vel.set(Math.sin(e.ascT*3)*2,-3,Math.cos(e.ascT*3)*2);const g=topOf(Math.floor(e.pos.x),Math.floor(e.pos.z));
+    if(g>=0&&e.pos.y<g+1.3){e.pos.y=g+1.3;e.vel.set(0,0,0);}e.pos.addScaledVector(e.vel,dt);
+    for(const m of e.mats){m.emissive.setRGB(0,0,0);m.color.copy(m.userData.base).lerp(_grey,Math.min(1,e.ascT/2.5));}
+    if(Math.random()<dt*25){const s=e.segs[Math.floor(Math.random()*e.segs.length)];puffAt(s.pos.x,s.pos.y,s.pos.z,3,smokeMat);}
+    if(e.ascT>4){for(const s of e.segs)puffAt(s.pos.x,s.pos.y,s.pos.z,4,goldMat);removeMob(e,true);if(weather==='storm')setWeather('clear');return;}
+  }else if(e.dying){e.ascT+=dt;e.vel.set(Math.sin(e.ascT*2)*4,4+e.ascT*3,Math.cos(e.ascT*2)*4);e.pos.addScaledVector(e.vel,dt);
     for(const m of e.mats){m.emissive.setRGB(0.9,0.7,0.15);m.color.setRGB(1,0.85,0.4);}
     if(Math.random()<dt*20){const s=e.segs[Math.floor(Math.random()*e.segs.length)];puffAt(s.pos.x,s.pos.y,s.pos.z,3,goldMat);}
     if(e.ascT>5){removeMob(e,false);showEnding();return;}
@@ -56135,23 +56206,26 @@ function updateBoss(e,dt){
     if(dead||!A||Math.hypot(player.pos.x-A.x,player.pos.z-A.z)>90){bossLeave(e);return;}
     let orbs=0;A.orbs.forEach((o,k)=>{const alive=getBlock(o.x,o.y,o.z)===B.ORB;if(alive)orbs++;const l=e.beams[k];l.visible=alive;
       if(alive){const a=l.geometry.attributes.position.array;a[0]=o.x+0.5;a[1]=o.y+0.5;a[2]=o.z+0.5;a[3]=e.pos.x;a[4]=e.pos.y+0.6;a[5]=e.pos.z;l.geometry.attributes.position.needsUpdate=true;}});
+    if(mad&&!e.mad){e.mad=true;roar();lightning();showName('용이 화가 났어요! 더 빨라져요');}
+    if(Y&&(e.strikeT-=dt)<=0&&e.st!=='perch'){e.strikeT=mad?3.5:5.5;const p=player.pos;callStrike(p.x,p.z);
+      for(let k=0;k<(mad?3:1);k++){const a=Math.random()*6.28,r=3+Math.random()*3;callStrike(p.x+Math.cos(a)*r,p.z+Math.sin(a)*r);}}
     if(orbs<e.lastOrbs)showName(orbs?`여의주 구슬을 깼어요! 남은 구슬 ${orbs}개`:'구슬을 다 깼어요! 이제 이무기를 공격하세요');e.lastOrbs=orbs;
     if(orbs)e.hp=Math.min(e.maxHp,e.hp+orbs*0.5*dt);
-    bossFill.style.width=(e.hp/e.maxHp*100).toFixed(1)+'%';bossOrbEl.textContent=orbs?`여의주 구슬 ${orbs}개가 이무기를 지켜요`:'';
+    bossFill.style.width=(e.hp/e.maxHp*100).toFixed(1)+'%';bossOrbEl.textContent=orbs?`여의주 구슬 ${orbs}개가 이무기를 지켜요`:Y?(e.st==='perch'?'제단에 내려앉았어요! 지금 칼로 공격해요':'멀리 있을 땐 활로 쏘아요'):'';
     const P=player.pos;e.stT-=dt;let tgt;
     const circ=(r,hh)=>_bt.set(A.x+0.5+Math.cos(e.ang)*r,A.y+hh+Math.sin(e.age*0.8)*3,A.z+0.5+Math.sin(e.ang)*r);
     if(e.st==='circle'){e.ang+=dt*0.5;tgt=circ(18,15);
-      if(e.atkCd<=0&&e.pos.distanceTo(P)<60){e.atkCd=2.2+Math.random()*1.5;spitFire(e);}
+      if(e.atkCd<=0&&e.pos.distanceTo(P)<60){e.atkCd=(mad?1.8:2.2)+Math.random()*1.5;spitFire(e);}
       if(e.stT<=0){e.cyc++;if(e.cyc%3===0){e.st='perch';e.stT=7;}else{e.st='dive';e.stT=4;roar();}}}
     else if(e.st==='dive'){tgt=_bt.set(P.x,P.y+0.6,P.z);
-      if(e.pos.distanceTo(P)<2&&!dead){hurtPlayer(e.dmg,e.pos,'imugi');e.st='rise';e.stT=2.5;}
+      if(e.pos.distanceTo(P)<(Y?2.4:2)&&!dead){hurtPlayer(e.dmg,e.pos,e.type);e.st='rise';e.stT=2.5;}
       if(e.stT<=0){e.st='rise';e.stT=2.5;}}
     else if(e.st==='perch'){tgt=_bt.set(A.x+0.5,A.y+1.6,A.z+0.5); // 제단에 내려앉아 쉼: 가까이서 때릴 기회
       if(e.pos.distanceTo(tgt)<2.5){e.vel.multiplyScalar(0.8);
-        if(e.pos.distanceTo(P)<3.2&&e.atkCd<=0&&!dead){e.atkCd=1.6;hurtPlayer(4,e.pos,'imugi');}}
+        if(e.pos.distanceTo(P)<3.2&&e.atkCd<=0&&!dead){e.atkCd=1.6;hurtPlayer(4,e.pos,e.type);}}
       if(e.stT<=0){e.st='rise';e.stT=2.5;roar();}}
     else{e.ang+=dt*0.5;tgt=circ(14,20);if(e.stT<=0){e.st='circle';e.stT=9+Math.random()*5;}}
-    const sp=e.st==='dive'?13:e.st==='perch'?7:e.st==='rise'?10:9;
+    const sp=e.st==='dive'?13:e.st==='perch'?7:e.st==='rise'?10:mad?12:9;
     const want=tgt.clone().sub(e.pos);const L=want.length();
     if(e.st==='perch'&&L<1.2)want.set(0,0,0);else if(L>0.01)want.multiplyScalar(sp/L);
     e.vel.lerp(want,Math.min(1,dt*(e.st==='dive'?2.2:1.6)));
@@ -56163,7 +56237,7 @@ function updateBoss(e,dt){
   else if(hs>0.3||Math.abs(e.vel.y)>0.3){e.yaw=Math.atan2(-e.vel.x,-e.vel.z);e.root.rotation.x=Math.atan2(e.vel.y,Math.max(0.01,hs))*0.8;}
   e.root.position.copy(e.pos);e.root.rotation.y=e.yaw;e.root.visible=true;
   // 몸통 마디가 머리를 따라옴
-  let prev=_bt.set(e.pos.x,e.pos.y+0.6,e.pos.z).clone(),gap=0.95;
+  let prev=_bt.set(e.pos.x,e.pos.y+(Y?0.9:0.6),e.pos.z).clone(),gap=Y?1.5:0.95;
   for(const s of e.segs){const d=s.pos.clone().sub(prev);const L=d.length()||1;s.pos.copy(prev).addScaledVector(d,gap/L);
     s.mesh.position.copy(s.pos);s.mesh.lookAt(prev);prev=s.pos;gap=s.size*0.85;}
   if(!e.dying){const red=e.hurtT>0?0.7:0;for(const m of e.mats){m.emissive.setRGB(red,0,0);m.color.copy(m.userData.base);}}
@@ -56493,7 +56567,7 @@ function drawFood(){[...foodEl.children].forEach((h,i)=>{const v=food-i*2;h.src=
 drawFood();
 function eatFood(f,s){food=Math.min(20,food+f);sat=Math.min(food,sat+s);drawFood();}
 function exhaust(n){if(CREATIVE||dead)return;exh+=n;while(exh>=4){exh-=4;if(sat>0)sat=Math.max(0,sat-1);else{food=Math.max(0,food-1);drawFood();}}}
-const DEATH={haetae:'해태를 화나게 했어요',imugi:'이무기에게 당했어요',zombie:'달걀귀신에게 당했어요',skeleton:'허수아비 궁수의 화살에 맞았어요',spider:'어둑시니에게 삼켜졌어요',fall:'높은 곳에서 떨어졌어요',dokkaebi:'도깨비에게 당했어요',wisp:'도깨비불에 데었어요',drown:'물에 빠졌어요',lava:'용암에 빠졌어요',fire:'불에 탔어요'};
+const DEATH={haetae:'해태를 화나게 했어요',imugi:'이무기에게 당했어요',yong:'용에게 당했어요',zombie:'달걀귀신에게 당했어요',skeleton:'허수아비 궁수의 화살에 맞았어요',spider:'어둑시니에게 삼켜졌어요',fall:'높은 곳에서 떨어졌어요',dokkaebi:'도깨비에게 당했어요',wisp:'도깨비불에 데었어요',drown:'물에 빠졌어요',lava:'용암에 빠졌어요',fire:'불에 탔어요'};
 function hurtPlayer(n,from,cause){
   if(dead||n<=0)return;if(player.fly&&cause!=='lava'&&cause!=='drown')return;if(CREATIVE&&cause!=='fall'&&cause!=='lava'&&cause!=='drown'&&cause!=='fire')return;
   hp=Math.max(0,hp-n);drawHearts();hurtFlash=1;blip(220,0.2);regenT=0;
@@ -56629,7 +56703,7 @@ function updateSky(){
 function doSave(){if(noSave)return;const e={};for(const [k,m] of editsByChunk)e[k]=[...m];
   try{localStorage.setItem(SAVE_KEY,JSON.stringify({seed,flat:FLAT,creative:CREATIVE,rd:RD,time:dayTime,weather,hp,edits:e,food,sat:+sat.toFixed(2),
     farms:[...farms.values()].map(f=>[f.x,f.y,f.z]),canes:[...canes.values()].map(c=>[c.x,c.y,c.z]),
-    gotTable:true,ending:endingSeen,quest:Q,guards:ents.filter(e=>e.playerMade&&!e.dying).map(e=>[+e.pos.x.toFixed(2),+e.pos.y.toFixed(2),+e.pos.z.toFixed(2),...e.home]),inv:inv.map(s=>s?(s.d?[s.id,s.n,s.d]:[s.id,s.n]):null),
+    gotTable:true,ending:endingSeen||(bossEnt?.type==='yong'&&bossEnt.dying),bossBack:bossEnt&&!bossEnt.dying&&!CREATIVE?(bossEnt.type==='yong'?[I.TALISMAN,I.YEOUIJU]:[I.TALISMAN]):null,quest:Q,guards:ents.filter(e=>e.playerMade&&!e.dying).map(e=>[+e.pos.x.toFixed(2),+e.pos.y.toFixed(2),+e.pos.z.toFixed(2),...e.home]),inv:inv.map(s=>s?(s.d?[s.id,s.n,s.d]:[s.id,s.n]):null),
     furnaces:[...furnaces.values()].map(f=>({x:f.x,y:f.y,z:f.z,inp:f.inp&&[f.inp.id,f.inp.n],fuel:f.fuel&&[f.fuel.id,f.fuel.n],out:f.out&&[f.out.id,f.out.n],burn:+f.burn.toFixed(2),burnMax:f.burnMax,cook:+f.cook.toFixed(2)})),frames:frames.map(f=>({x:f.x,y:f.y,z:f.z,n:f.n,item:f.item,rot:f.rot})),spawn:[spawnPt.x,spawnPt.y,spawnPt.z],pets:ents.filter(e=>e.friend&&!e.dying).map(e=>({t:e.type,x:+e.pos.x.toFixed(2),y:+e.pos.y.toFixed(2),z:+e.pos.z.toFixed(2),sit:!!e.sit,col:e.col})),
     player:{x:player.pos.x,y:player.pos.y,z:player.pos.z,yaw:player.yaw,pitch:player.pitch}}));}catch(err){}}
 setInterval(doSave,10000);addEventListener('beforeunload',doSave);
@@ -56699,7 +56773,7 @@ function frame(now){
   physics(dt);
   updateEntities(dt);updateQuest(dt);updateHearts(dt);updateHealth(dt);updateFluids(dt);updateDrops(dt);
   const sprint=player.sprint&&Math.hypot(player.vel.x,player.vel.z)>4.5;
-  if(!locked)bowDraw=null;if(bowDraw)bowDraw.t+=dt;atkCdP=Math.max(0,atkCdP-dt);updateArrows(dt);updateFireballs(dt);
+  if(!locked)bowDraw=null;if(bowDraw)bowDraw.t+=dt;atkCdP=Math.max(0,atkCdP-dt);updateArrows(dt);updateFireballs(dt);updateStrikes(dt);
   const bowZ=bowDraw?Math.min(1,bowDraw.t)*12:0;
   camera.fov+=((sprint?84:75)-bowZ-camera.fov)*Math.min(1,dt*8);camera.updateProjectionMatrix();
   const bobA=Math.sin(walkT)*0.05,bobB=Math.abs(Math.cos(walkT))*0.06;
@@ -56761,7 +56835,7 @@ window.__game={get RD(){return RD;},ents,spawnMob,trySpawn,trySpawnCave,hurtPlay
   get food(){return food;},get sat(){return sat;},setFood:v=>{food=v;drawFood();},farms,canes,updateFarm,toggleDoor,placeDoor,eatCake,exhaust,DOOR_B,isDoor,
   get dayF(){return dayF;},villagerAI,
   villagesNear,vSpawned,spawnVillage,TRADES,openTrade,closeTrade,doTrade,get tradeOpen(){return tradeOpen;},
-  summonBoss,get bossEnt(){return bossEnt;},get bossAltar(){return bossAltar;},bossHit,breakOrb,fireballs,showEnding,
+  summonBoss,summonYong,strikes,updateBoss,updateStrikes,updateFireballs,doSave,countItem,get Q(){return Q;},get bossEnt(){return bossEnt;},get bossAltar(){return bossAltar;},bossHit,breakOrb,fireballs,showEnding,
   arrows,shootArrow,pickMonster,get bowDraw(){return bowDraw;},releaseBow,canSee,
   furnaces,openFurnace,
 
@@ -56776,7 +56850,7 @@ const STORY_KEY='cheonnyeon-nuri-story';
 const TALE=[
   '아주 먼 옛날 조선 땅 어딘가에, 네모난 블록으로 이루어진 산과 마을이 있었어요. 사람들은 이곳을 {천년누리}라고 불렀어요. 천 년 동안 이어져 온 세상이라는 뜻이에요.',
   '이 땅 깊은 곳에는 {이무기} 한 마리가 잠들어 있어요. 천 년을 기다리면 용이 되어 하늘로 오를 수 있었지요.',
-  '그런데 기다림이 너무 길었던 걸까요? 욕심이 커진 이무기는 자기 힘을 {여의주 구슬} 네 개에 나눠 숨겨 버렸어요.',
+  '그런데 기다림이 너무 길었던 걸까요? 욕심이 커진 이무기는 자기 힘을 {여의주 구슬} 여섯 개에 나눠 숨겨 버렸어요.',
   '그 뒤로 밤마다 {도깨비}와 {도깨비불}이 깨어나 초가집 마을을 기웃거려요. 마을을 지키는 {해태} 혼자서는 힘이 부쳐요.',
   '바로 그때, 빈손의 나그네 한 명이 이 땅에 도착했어요. 그 나그네가 바로… {여러분}이에요!',
   '마을을 돕고, 여의주 구슬을 깨뜨려 이무기가 용이 되어 하늘로 오르게 해 주세요. 사람들은 그 순간을 {용오름}이라고 불러요.'];
@@ -56862,7 +56936,8 @@ const CHAPTERS=[
     {k:'obsid',txt:'흑요석 모으기',n:2,cur:()=>countItem(B.OBSIDIAN),hint:'깊은 동굴의 고인 용암에 물 양동이를 부어요'},
     {k:'altar',txt:'용 제단 만들기',cur:()=>countItem(B.ALTAR),hint:'금 2 · 보석 1 · 흑요석 2'},
     {k:'tali',txt:'용 부르는 부적 만들기',cur:()=>countItem(I.TALISMAN),hint:'도깨비불 조각 · 도깨비 뿔 2 · 금 · 볏짚'},
-    {k:'end',txt:'이무기를 하늘로 보내기',cur:()=>endingSeen?1:0,hint:'제단을 놓고 부적을 든 채 오른쪽 클릭! 구슬부터 깨요'}]}];
+    {k:'yeoui',txt:'이무기를 물리치고 여의주 얻기',cur:()=>endingSeen?1:countItem(I.YEOUIJU),hint:'제단을 놓고 부적을 든 채 오른쪽 클릭! 기둥 위 구슬 6개부터 깨요'},
+    {k:'end',txt:'용을 불러내 이기기',cur:()=>endingSeen?1:0,hint:'여의주와 부적을 둘 다 가지고, 여의주를 든 채 용 제단을 오른쪽 클릭! 빛나는 동그라미는 피해요'}]}];
 const qEl=document.getElementById('quest'),qBan=document.getElementById('qbanner');
 let qT=0,banT=0;
 function chapterDone(c){return c.goals.every(g=>Q.done[g.k]);}
@@ -56950,7 +57025,7 @@ const DEX={
   skeleton:{n:'허수아비 궁수',s:'허수아비',who:'활을 쏘는 허수아비',rows:[fact('나오는 때','밤, 그리고 어두운 동굴'),fact('조심해요','멀리서 화살을 쏴요'),fact('물리치면',got('I.BONE','볏짚')+got('I.ARROW','화살')+' 안 나올 때도')],when:'<b>6장</b> 부적에 볏짚을 써요'},
   wisp:{n:'도깨비불',who:'둥둥 떠다니는 파란 불',rows:[fact('나오는 때','밤, 그리고 동굴 (드물어요)'),fact('조심해요','닿으면 뜨거워요'),fact('물리치면',got('I.WISP','도깨비불 조각'))],when:'<b>6장</b> 부적에 꼭 필요해요. 보이면 잡아요!'},
   zombie:{n:'달걀귀신',who:'얼굴이 없는 흰 귀신',rows:[fact('나오는 때','밤, 그리고 어두운 동굴'),fact('조심해요','가까이 와서 때려요. 해가 뜨면 불타요'),fact('물리치면',got('I.ROTTEN','상한 달걀'))],when:'장사꾼에게 <b>5개를 팔면 엽전 1개</b>'},
-  imugi:{n:'이무기',who:'용이 되고 싶은 커다란 뱀',rows:[fact('만나는 법','용 제단에 부적을 들고 오른쪽 클릭'),fact('먼저','기둥 위 구슬 4개를 활로 깨요'),fact('그다음','내려앉으면 칼로!')],when:'<b>6장</b> 마지막 모험이에요'}};
+  imugi:{n:'이무기',who:'용이 되고 싶은 커다란 뱀',rows:[fact('만나는 법','용 제단에 부적을 들고 오른쪽 클릭'),fact('먼저','기둥 위 구슬 6개를 활로 깨요'),fact('그다음','내려앉으면 칼로!'),fact('물리치면',got('I.YEOUIJU','여의주')+' 부적과 함께 쓰면 용이 나타나요')],when:'<b>6장</b> 마지막 모험이에요'}};
 const WISPH='<span class="wispart"></span>';
 let shots=null;
 // 게임 속 모습을 그대로 찍어요 (처음 열 때 한 번만)

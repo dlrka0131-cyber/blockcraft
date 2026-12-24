@@ -463,6 +463,9 @@ body.aim.hit #cross{transform:translate(-50%,-50%) scale(2.1);}
 /* 5번 만들기 카드: 1인칭 + 가운데 조준점 + 위쪽 블록 칸 */
 body.build:not(.aim) #cross{display:block!important;mix-blend-mode:normal;filter:drop-shadow(0 0 2px rgba(0,0,0,.9));}
 body.build #hotbar{display:flex!important;bottom:auto;top:14px;}
+
+/* 화면이 좁으면 안내 상자를 왼쪽에 붙여 오른쪽 키 그림과 겹치지 않게 */
+@media (max-width:1650px){#chat{left:14px;transform:none;width:min(860px,calc(100% - 390px));}}
 </style>
 <script type="text/plain" id="three-src">/**
  * @license

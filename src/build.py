@@ -12,7 +12,7 @@ a=html.index('<style>')+len('<style>');b=html.index('</style>')
 html=html[:a]+'\n'+css+html[b:]
 a=html.index('<body>')+len('<body>');b=html.index('<script type="module">')
 html=html[:a]+'\n'+body+html[b:]
-a=html.index('<script type="module">')+len('<script type="module">');b=html.rindex('</script>')
+a=html.index('<script type="module">')+len('<script type="module">');b=html.index('</script>',a)  # 뒤에 있는 처음으로 버튼 태그는 남김
 html=html[:a]+'\n'+js+html[b:]
 (root/'index.html').write_text(html,encoding='utf-8')
 print('built',len(html))
